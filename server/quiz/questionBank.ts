@@ -27,6 +27,7 @@ export interface OrderQuestion extends QuestionBase {
   subject: string;
   items: Option[];
   correctOrder: string[]; // ids en el orden correcto
+  steps: { text: string; detail: string }[]; // en el orden correcto, para explicar y traducir
 }
 
 export type QuizQuestion = ChoiceQuestion | OrderQuestion;
@@ -175,6 +176,7 @@ function orderQuestions(m: KbModality): OrderQuestion[] {
       subject: m.full_name,
       items: seededShuffle(steps.map((s) => option(s.text)), id),
       correctOrder: steps.map((s) => option(s.text).id),
+      steps: steps.map((s) => ({ text: s.text, detail: s.detail })),
       explanation: steps.map((s, i) => `${i + 1}. ${s.text}: ${s.detail}`).join(' '),
     },
   ];
