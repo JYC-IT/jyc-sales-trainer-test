@@ -24,6 +24,11 @@ import {
   getAllUsersWithStats,
   toggleUserBlock
 } from "./server/db";
+import { getCallActivity } from "./server/quiz/callActivity";
+import { loadKnowledgeBase } from "./server/quiz/knowledgeBase";
+import { createQuizRepository } from "./server/quiz/quizRepository";
+import { registerQuizRoutes } from "./server/quiz/quizRoutes";
+import { createQuizService } from "./server/quiz/quizService";
 
 dotenv.config();
 
@@ -941,6 +946,26 @@ Devuelve ÚNICAMENTE un objeto JSON válido con este esquema:
       console.error("Error retrieving audio file:", error);
       res.status(500).json({ error: "Error al reproducir archivo de audio." });
     }
+  });
+
+  // ==========================================
+  // Study Quiz (preguntas generadas desde la Base Maestra de JYC Medical)
+  // ==========================================
+  const quizLimiter = createRateLimiter({
+    windowMs: 60 * 1000,
+    maxRequests: 30,
+    message: "Demasiados intentos de quiz en poco tiempo. Espera un momento."
+  });
+  registerQuizRoutes(app, {
+    service: createQuizService({
+      repo: createQuizRepository(),
+      loadKb: () => loadKnowledgeBase(),
+      callActivity: getCallActivity,
+      listUsers: getAllUsers
+    }),
+    requireAuth,
+    requireAdmin,
+    limiter: quizLimiter
   });
 
   // Rutas /api/* inexistentes: 404 JSON (no el HTML de la SPA)
