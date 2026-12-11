@@ -165,6 +165,67 @@ export interface Translations {
   admin_alert_sub: string;
   admin_podium_title: string;
   admin_podium_sub: string;
+
+  // Study Quiz
+  quiz_nav_label: string;
+  quiz_nav_desc: string;
+  quiz_new_badge: string;
+  quiz_title: string;
+  quiz_subtitle: string;
+  quiz_lessons_heading: string;
+  quiz_questions_n: string;
+  quiz_start: string;
+  quiz_continue_lesson: string;
+  quiz_not_started: string;
+  quiz_best: string;
+  quiz_loading: string;
+  quiz_error_load: string;
+  quiz_error_submit: string;
+  quiz_retry: string;
+  quiz_exit: string;
+  quiz_progress: string;
+  quiz_check: string;
+  quiz_continue: string;
+  quiz_finish: string;
+  quiz_pick_first: string;
+  quiz_order_hint: string;
+  quiz_move_up: string;
+  quiz_move_down: string;
+  quiz_correct: string;
+  quiz_incorrect: string;
+  quiz_correct_answer: string;
+  quiz_prompt_why: string;
+  quiz_prompt_jargon: string;
+  quiz_prompt_deal: string;
+  quiz_prompt_order: string;
+  quiz_asked_so_far: string;
+  quiz_prospect_say: string;
+  quiz_result_title: string;
+  quiz_result_xp: string;
+  quiz_result_accuracy: string;
+  quiz_result_streak: string;
+  quiz_days: string;
+  quiz_result_ranking: string;
+  quiz_you: string;
+  quiz_repeat_no_xp: string;
+  quiz_practice_call: string;
+  quiz_back_lessons: string;
+  quiz_try_again: string;
+  quiz_admin_title: string;
+  quiz_admin_sub: string;
+  quiz_admin_col_rep: string;
+  quiz_admin_col_lessons: string;
+  quiz_admin_col_accuracy: string;
+  quiz_admin_col_last: string;
+  quiz_admin_col_streak: string;
+  quiz_admin_col_xp: string;
+  quiz_admin_modality: string;
+  quiz_admin_all: string;
+  quiz_admin_from: string;
+  quiz_admin_to: string;
+  quiz_admin_export: string;
+  quiz_admin_empty: string;
+  quiz_admin_never: string;
 }
 
 export const TRANSLATIONS: Record<Language, Translations> = {
@@ -332,7 +393,68 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     admin_alert_title: 'Critical Team Bottleneck · For Upcoming Sales Meeting',
     admin_alert_sub: 'Recommended Action: Guided practice on Playbook',
     admin_podium_title: 'Weekly Podium & Commercial Divisions',
-    admin_podium_sub: 'Ranked by weekly XP. Leagues: Bronze (<250 XP), Silver (250-499 XP), Gold (500+ XP).'
+    admin_podium_sub: 'Ranked by weekly XP. Leagues: Bronze (<250 XP), Silver (250-499 XP), Gold (500+ XP).',
+
+    // Study Quiz
+    quiz_nav_label: 'Study Quiz',
+    quiz_nav_desc: 'Learn imaging equipment by modality with short lessons',
+    quiz_new_badge: 'New',
+    quiz_title: 'Study Quiz',
+    quiz_subtitle: 'Short lessons by modality. Earn XP and keep your streak.',
+    quiz_lessons_heading: 'Choose a lesson',
+    quiz_questions_n: '{n} questions',
+    quiz_start: 'Start lesson',
+    quiz_continue_lesson: 'Practice again',
+    quiz_not_started: 'Not started',
+    quiz_best: 'Best: {score}/{total}',
+    quiz_loading: 'Loading lesson…',
+    quiz_error_load: 'Could not load the quiz. Check your connection and try again.',
+    quiz_error_submit: 'Could not save your attempt. Try again.',
+    quiz_retry: 'Try again',
+    quiz_exit: 'Exit lesson',
+    quiz_progress: 'Question {current} of {total}',
+    quiz_check: 'Check',
+    quiz_continue: 'Continue',
+    quiz_finish: 'See results',
+    quiz_pick_first: 'Choose an answer first',
+    quiz_order_hint: 'Use the arrows to put the steps in order',
+    quiz_move_up: 'Move up',
+    quiz_move_down: 'Move down',
+    quiz_correct: 'Correct!',
+    quiz_incorrect: 'Not quite',
+    quiz_correct_answer: 'Correct answer',
+    quiz_prompt_why: 'Why does this question matter?',
+    quiz_prompt_jargon: 'What does this term mean?',
+    quiz_prompt_deal: 'Which Deal-Breaker topic is still missing?',
+    quiz_prompt_order: 'Put the steps in order',
+    quiz_asked_so_far: 'You have already asked about:',
+    quiz_prospect_say: 'We are looking at selling a used {modality}. What do you need from us?',
+    quiz_result_title: 'Lesson complete',
+    quiz_result_xp: 'XP earned',
+    quiz_result_accuracy: 'Accuracy',
+    quiz_result_streak: 'Streak',
+    quiz_days: '{n} business days',
+    quiz_result_ranking: 'Team ranking this week',
+    quiz_you: 'You',
+    quiz_repeat_no_xp: 'You already earned XP for this lesson today, so this attempt adds none.',
+    quiz_practice_call: 'Practice this modality in a simulated call',
+    quiz_back_lessons: 'Back to lessons',
+    quiz_try_again: 'Retry lesson',
+    quiz_admin_title: 'Study Quiz progress',
+    quiz_admin_sub: 'Lessons, accuracy and streak for each rep.',
+    quiz_admin_col_rep: 'Rep',
+    quiz_admin_col_lessons: 'Lessons',
+    quiz_admin_col_accuracy: 'Accuracy',
+    quiz_admin_col_last: 'Last attempt',
+    quiz_admin_col_streak: 'Streak',
+    quiz_admin_col_xp: 'Weekly XP',
+    quiz_admin_modality: 'Modality',
+    quiz_admin_all: 'All modalities',
+    quiz_admin_from: 'From',
+    quiz_admin_to: 'To',
+    quiz_admin_export: 'Export CSV',
+    quiz_admin_empty: 'No reps to show yet.',
+    quiz_admin_never: 'No attempts'
   },
 
   es: {
@@ -499,6 +621,67 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     admin_alert_title: 'Punto Crítico del Equipo · Para la Próxima Reunión Comercial',
     admin_alert_sub: 'Acción recomendada: Práctica guiada en Playbook',
     admin_podium_title: 'Podio Semanal & Divisiones Comerciales',
-    admin_podium_sub: 'Clasificación basada en XP semanal por calidad de llamadas. Ligas: Bronce (<250 XP), Plata (250-499 XP), Oro (500+ XP).'
+    admin_podium_sub: 'Clasificación basada en XP semanal por calidad de llamadas. Ligas: Bronce (<250 XP), Plata (250-499 XP), Oro (500+ XP).',
+
+    // Study Quiz
+    quiz_nav_label: 'Study Quiz',
+    quiz_nav_desc: 'Aprende equipos de imagen por modalidad con lecciones cortas',
+    quiz_new_badge: 'Nuevo',
+    quiz_title: 'Study Quiz',
+    quiz_subtitle: 'Lecciones cortas por modalidad. Gana XP y mantén tu racha.',
+    quiz_lessons_heading: 'Elige una lección',
+    quiz_questions_n: '{n} preguntas',
+    quiz_start: 'Empezar lección',
+    quiz_continue_lesson: 'Practicar de nuevo',
+    quiz_not_started: 'Sin empezar',
+    quiz_best: 'Mejor: {score}/{total}',
+    quiz_loading: 'Cargando lección…',
+    quiz_error_load: 'No se pudo cargar el quiz. Revisa tu conexión e inténtalo de nuevo.',
+    quiz_error_submit: 'No se pudo guardar tu intento. Inténtalo de nuevo.',
+    quiz_retry: 'Reintentar',
+    quiz_exit: 'Salir de la lección',
+    quiz_progress: 'Pregunta {current} de {total}',
+    quiz_check: 'Comprobar',
+    quiz_continue: 'Continuar',
+    quiz_finish: 'Ver resultado',
+    quiz_pick_first: 'Elige una respuesta primero',
+    quiz_order_hint: 'Usa las flechas para poner los pasos en orden',
+    quiz_move_up: 'Subir',
+    quiz_move_down: 'Bajar',
+    quiz_correct: '¡Correcto!',
+    quiz_incorrect: 'Casi',
+    quiz_correct_answer: 'Respuesta correcta',
+    quiz_prompt_why: '¿Por qué importa esta pregunta?',
+    quiz_prompt_jargon: '¿Qué significa este término?',
+    quiz_prompt_deal: '¿Qué Deal-Breaker falta preguntar?',
+    quiz_prompt_order: 'Ordena los pasos',
+    quiz_asked_so_far: 'Ya preguntaste sobre:',
+    quiz_prospect_say: 'Estamos pensando en vender un equipo usado de {modality}. ¿Qué necesitas de nosotros?',
+    quiz_result_title: 'Lección completada',
+    quiz_result_xp: 'XP ganado',
+    quiz_result_accuracy: 'Precisión',
+    quiz_result_streak: 'Racha',
+    quiz_days: '{n} días hábiles',
+    quiz_result_ranking: 'Ranking semanal del equipo',
+    quiz_you: 'Tú',
+    quiz_repeat_no_xp: 'Hoy ya ganaste XP con esta lección, así que este intento no suma más.',
+    quiz_practice_call: 'Practicar esta modalidad en una llamada simulada',
+    quiz_back_lessons: 'Volver a las lecciones',
+    quiz_try_again: 'Repetir lección',
+    quiz_admin_title: 'Avance del Study Quiz',
+    quiz_admin_sub: 'Lecciones, precisión y racha de cada asesor.',
+    quiz_admin_col_rep: 'Asesor',
+    quiz_admin_col_lessons: 'Lecciones',
+    quiz_admin_col_accuracy: 'Precisión',
+    quiz_admin_col_last: 'Último intento',
+    quiz_admin_col_streak: 'Racha',
+    quiz_admin_col_xp: 'XP semanal',
+    quiz_admin_modality: 'Modalidad',
+    quiz_admin_all: 'Todas las modalidades',
+    quiz_admin_from: 'Desde',
+    quiz_admin_to: 'Hasta',
+    quiz_admin_export: 'Exportar CSV',
+    quiz_admin_empty: 'Aún no hay asesores para mostrar.',
+    quiz_admin_never: 'Sin intentos'
   }
 };
