@@ -32,18 +32,22 @@ export default function HistoryDashboard({
   const isAdmin = currentUser?.role === 'admin';
 
   const traineesList = useMemo(() => {
-    const map = new Map<string, { name: string; count: number; totalScore: number }>();
+    const map = new Map<string, { name: string; count: number; scoredCount: number; totalScore: number }>();
     for (const item of history) {
       const name = item.userName || (language === 'en' ? 'Sales Rep' : 'Vendedor');
-      const existing = map.get(name) || { name, count: 0, totalScore: 0 };
+      const existing = map.get(name) || { name, count: 0, scoredCount: 0, totalScore: 0 };
       existing.count += 1;
-      existing.totalScore += (item.score || 0);
+      // Las llamadas con 0 puntos (cortadas o sin evaluación) no cuentan en el promedio
+      if ((item.score || 0) > 0) {
+        existing.scoredCount += 1;
+        existing.totalScore += item.score;
+      }
       map.set(name, existing);
     }
     return Array.from(map.values()).map(t => ({
       name: t.name,
       count: t.count,
-      avgScore: Math.round(t.totalScore / t.count)
+      avgScore: t.scoredCount > 0 ? Math.round(t.totalScore / t.scoredCount) : 0
     }));
   }, [history, language]);
 
@@ -56,7 +60,7 @@ export default function HistoryDashboard({
 
   if (selectedItem) {
     return (
-      <div className="flex-1 overflow-y-auto bg-[#F8F9FA]">
+      <div className="flex-1 overflow-y-auto bg-[#ECEAE5]">
         <div className="bg-white px-4 sm:px-6 py-3 border-b border-slate-200 flex items-center justify-between no-print">
           <button 
             onClick={() => setSelectedItem(null)}
@@ -86,18 +90,20 @@ export default function HistoryDashboard({
           conversationId={selectedItem.conversationId}
           scenarioTitle={`${selectedItem.companyName} (${selectedItem.contactName})`}
           difficulty={selectedItem.difficulty || selectedItem.evaluation?.difficulty}
+          durationSeconds={selectedItem.durationSeconds}
         />
       </div>
     );
   }
 
   const totalCalls = filteredHistory.length;
-  const averageScore = totalCalls > 0 
-    ? Math.round(filteredHistory.reduce((acc, curr) => acc + curr.score, 0) / totalCalls) 
+  const scoredCalls = filteredHistory.filter(item => item.score > 0);
+  const averageScore = scoredCalls.length > 0
+    ? Math.round(scoredCalls.reduce((acc, curr) => acc + curr.score, 0) / scoredCalls.length)
     : 0;
-  const passedCalls = filteredHistory.filter(item => item.score >= 70).length;
-  const passRate = totalCalls > 0 
-    ? Math.round((passedCalls / totalCalls) * 100) 
+  const passedCalls = scoredCalls.filter(item => item.score >= 70).length;
+  const passRate = scoredCalls.length > 0
+    ? Math.round((passedCalls / scoredCalls.length) * 100)
     : 0;
 
   // 10 most recent calls ordered chronologically
@@ -123,7 +129,7 @@ export default function HistoryDashboard({
   };
 
   return (
-    <div className="flex-1 w-full max-w-5xl mx-auto p-4 sm:p-6 lg:p-8 bg-[#F8F9FA] overflow-y-auto space-y-6 text-left text-slate-900">
+    <div className="flex-1 w-full max-w-5xl mx-auto p-4 sm:p-6 lg:p-8 bg-[#ECEAE5] overflow-y-auto space-y-6 text-left text-slate-900">
       
       {/* Banner Principal */}
       <div className="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">

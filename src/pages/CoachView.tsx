@@ -156,10 +156,16 @@ export default function CoachView({ voiceEnabled, onResetRef }: CoachViewProps) 
       });
 
       const systemInstruction = getSystemInstruction('Coach');
-      const botResponse = await api.sendChatMessage(apiMessages, systemInstruction);
+      const botResponse = await api.streamChatMessage(
+        apiMessages,
+        systemInstruction,
+        (partial) => setMessages([...newMessages, { role: 'model' as const, content: partial }])
+      );
 
-      const updated = [...newMessages, { role: 'model' as const, content: botResponse }];
-      setMessages(updated);
+      if (!botResponse.trim()) {
+        throw new Error(language === 'en' ? 'The coach returned an empty answer.' : 'El coach devolvió una respuesta vacía.');
+      }
+      setMessages([...newMessages, { role: 'model' as const, content: botResponse }]);
       speakText(botResponse);
     } catch (err: any) {
       console.error(err);
@@ -185,7 +191,7 @@ export default function CoachView({ voiceEnabled, onResetRef }: CoachViewProps) 
   };
 
   return (
-    <div className="flex-1 flex flex-col lg:flex-row min-h-0 h-full overflow-hidden bg-[#F8F9FA]">
+    <div className="flex-1 flex flex-col lg:flex-row min-h-0 h-full overflow-hidden bg-[#ECEAE5]">
       
       {/* Selector Móvil */}
       <div className="lg:hidden bg-white border-b border-slate-200 px-4 py-2.5 flex items-center justify-between">
@@ -273,7 +279,7 @@ export default function CoachView({ voiceEnabled, onResetRef }: CoachViewProps) 
             </div>
           ))}
 
-          {loading && (
+          {loading && messages[messages.length - 1]?.role === 'user' && (
             <div className="flex gap-3 max-w-2xl mr-auto items-center">
               <div className="w-8 h-8 rounded-xl bg-slate-900 text-amber-400 flex items-center justify-center">
                 <Bot className="w-4 h-4" />

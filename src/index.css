@@ -2,8 +2,21 @@
 
 @theme {
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Space Grotesk", "Inter", sans-serif;
+  --font-display: "Barlow Condensed", "Inter", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Neutros cálidos de taller: concreto → acero → grafito (reemplazan el slate azulado) */
+  --color-slate-50: #f7f6f3;
+  --color-slate-100: #eeede9;
+  --color-slate-200: #e0ded8;
+  --color-slate-300: #c8c5bd;
+  --color-slate-400: #9c9a93;
+  --color-slate-500: #6f6e69;
+  --color-slate-600: #55565a;
+  --color-slate-700: #3f4247;
+  --color-slate-800: #2a2d32;
+  --color-slate-900: #1f2328;
+  --color-slate-950: #14171b;
 }
 
 :root {
@@ -15,8 +28,27 @@ body {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: #f4f6f9;
-  color: #0f172a;
+  background-color: #eceae5;
+  color: #1f2328;
+}
+
+/* Titulares condensados: más peso visual sin ocupar ancho */
+.font-display {
+  letter-spacing: 0.005em;
+}
+
+/* Foco visible y consistente para teclado */
+:focus-visible {
+  outline: 2px solid #1f2328;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* Custom Subtle Scrollbars */

@@ -64,7 +64,7 @@ export default function HomeView({
   const certs = getCertifications(history);
 
   return (
-    <div className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 bg-[#F8F9FA] text-left">
+    <div className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 bg-[#ECEAE5] text-left">
       <div className="max-w-5xl mx-auto space-y-6">
 
         {/* Encabezado Principal con Indicadores de Gamificación Duolingo B2B */}
@@ -106,15 +106,6 @@ export default function HomeView({
               <span className="text-xs font-mono font-semibold ml-1">({weeklyXP} XP)</span>
             </div>
 
-            {/* Botón Principal CTA */}
-            <button
-              type="button"
-              onClick={() => onStartPractice(suggestedScenario.id)}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-600 hover:bg-amber-700 active:scale-95 text-white font-bold text-sm shadow-sm transition-all cursor-pointer"
-            >
-              <PhoneCall className="w-4 h-4" />
-              <span>{t('home_cta_practice')}</span>
-            </button>
           </div>
         </div>
 
@@ -156,51 +147,51 @@ export default function HomeView({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
 
           {/* Bloque 1: Tu Próxima Práctica Sugerida (6 columnas) */}
-          <div className="lg:col-span-6 bg-white rounded-2xl p-6 border-2 border-amber-500/80 shadow-sm flex flex-col justify-between space-y-5 relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-amber-500/5 rounded-bl-full pointer-events-none" />
+          <div className="lg:col-span-6 bg-slate-900 text-slate-50 rounded-2xl p-6 border border-slate-800 shadow-sm flex flex-col justify-between space-y-5 relative overflow-hidden">
+            <div className="absolute inset-y-0 left-0 w-1.5 bg-amber-400 pointer-events-none" />
 
-            <div className="space-y-3.5">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-lg">
+            <div className="space-y-4 pl-2">
+              <div className="flex items-center justify-between gap-3 pb-3 border-b border-dashed border-slate-600">
+                <span className="text-sm font-display font-bold tracking-wide text-amber-300">
                   {t('home_block1_tag')}
                 </span>
-                <span className="text-xs text-slate-500 font-medium">
+                <span className="text-xs text-slate-300 font-medium">
                   {t('home_block1_badge')}
                 </span>
               </div>
 
               <div>
-                <h2 className="text-xl font-display font-bold text-slate-900 leading-tight">
+                <h2 className="text-3xl font-display font-bold text-white leading-none">
                   {language === 'en' ? (suggestedScenario.titleEn || suggestedScenario.title) : suggestedScenario.title}
                 </h2>
-                <p className="text-sm font-medium text-amber-800 mt-1">
+                <p className="text-sm font-medium text-slate-300 mt-2">
                   {t('home_block1_machinery')}: {language === 'en' ? (suggestedScenario.machineryEn || suggestedScenario.machinery) : suggestedScenario.machinery}
                 </p>
               </div>
 
               {/* Razón de la sugerencia */}
-              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 space-y-1">
-                <div className="flex items-center gap-1.5 font-semibold text-slate-900 text-xs">
-                  <Target className="w-3.5 h-3.5 text-amber-600" />
+              <div className="p-3.5 rounded-xl bg-slate-800 border border-slate-700 text-sm space-y-1">
+                <div className="flex items-center gap-1.5 font-semibold text-slate-100 text-xs">
+                  <Target className="w-3.5 h-3.5 text-amber-300" />
                   <span>{t('home_block1_why')}</span>
                 </div>
-                <p className="text-sm leading-relaxed text-slate-600">
+                <p className="text-sm leading-relaxed text-slate-300">
                   {suggestedReason}
                 </p>
               </div>
 
               {/* Meta operativa */}
-              <div className="text-xs text-slate-500 leading-relaxed">
-                <span className="font-semibold text-slate-700">{t('home_block1_objective')}: </span>
+              <div className="text-sm text-slate-300 leading-relaxed">
+                <span className="font-semibold text-slate-100">{t('home_block1_objective')}: </span>
                 {language === 'en' ? (suggestedScenario.objectiveEn || suggestedScenario.objective) : suggestedScenario.objective}
               </div>
             </div>
 
-            <div className="pt-2">
+            <div className="pt-2 pl-2">
               <button
                 type="button"
                 onClick={() => onStartPractice(suggestedScenario.id)}
-                className="w-full py-3.5 px-4 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98"
+                className="w-full py-3.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98"
               >
                 <PhoneCall className="w-4 h-4" />
                 <span>{t('home_block1_btn')}</span>

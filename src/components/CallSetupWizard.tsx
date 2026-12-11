@@ -124,7 +124,7 @@ export default function CallSetupWizard({
   }[difficulty];
 
   return (
-    <div className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 bg-[#F8F9FA] text-left">
+    <div className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 bg-[#ECEAE5] text-left">
       <div className="max-w-4xl mx-auto space-y-6">
 
         {/* Encabezado Superior con Gamificación: Racha Real, Congelador y Meta Diaria */}
@@ -343,7 +343,12 @@ export default function CallSetupWizard({
                         })}
                       </div>
                       <span className="text-slate-500 truncate max-w-[200px]">
-                        {uiLang === 'en' ? 'Next: ' : 'Siguiente: '}{pathProgress.nextLevel.toUpperCase()}
+                        {uiLang === 'en' ? 'Next: ' : 'Siguiente: '}{(({
+                          facil: uiLang === 'en' ? 'Easy' : 'Fácil',
+                          medio: uiLang === 'en' ? 'Medium' : 'Medio',
+                          dificil: uiLang === 'en' ? 'Hard' : 'Difícil',
+                          jefe_final: uiLang === 'en' ? 'Final Boss' : 'Jefe Final'
+                        } as Record<string, string>)[String(pathProgress.nextLevel).toLowerCase()]) || String(pathProgress.nextLevel)}
                       </span>
                     </div>
                   </button>

@@ -28,7 +28,12 @@ import {
 dotenv.config();
 
 // Session secret
-const JWT_SECRET = process.env.JWT_SECRET || process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
+const IS_PRODUCTION = process.env.NODE_ENV === 'production';
+const configuredSecret = process.env.JWT_SECRET || process.env.SESSION_SECRET;
+if (IS_PRODUCTION && (!configuredSecret || configuredSecret.length < 32)) {
+  throw new Error('JWT_SECRET (min. 32 caracteres) es obligatorio en producción.');
+}
+const JWT_SECRET = configuredSecret || crypto.randomBytes(32).toString('hex');
 
 function getElevenLabsApiKey(): string | undefined {
   if (process.env.ELEVENLABS_API_KEY?.trim()) return process.env.ELEVENLABS_API_KEY.trim();
@@ -193,6 +198,17 @@ async function startServer() {
   app.use(express.json({ limit: '15mb' }));
   app.use(express.urlencoded({ limit: '15mb', extended: true }));
   app.use(cookieParser());
+  app.disable('x-powered-by');
+  app.use((req, res, next) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('X-Frame-Options', 'DENY');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.setHeader('Permissions-Policy', 'microphone=(self), camera=(), geolocation=()');
+    if (IS_PRODUCTION) {
+      res.setHeader('Strict-Transport-Security', 'max-age=15552000; includeSubDomains');
+    }
+    next();
+  });
 
   // Rate limiters
   const chatLimiter = createRateLimiter({
@@ -216,8 +232,13 @@ async function startServer() {
   // ==========================================
   // Public Status Endpoint
   // ==========================================
-  app.get("/api/status", async (req, res) => {
+  app.get("/api/status", optionalAuth, async (req, res) => {
     try {
+      const statusUser = (req as any).user as TokenPayload | undefined;
+      if (statusUser?.role !== 'admin') {
+        // Público: solo señal de vida, sin detalles de infraestructura
+        return res.json({ status: "ok" });
+      }
       const dbStatus = await getDatabaseStatus();
       const apiKey = getElevenLabsApiKey();
       const detectedEnvKeys = Object.keys(process.env)
@@ -307,7 +328,7 @@ async function startServer() {
   // ==========================================
   // AI Coach Chat (Rate Limit + Optional Auth for Practice & Evaluation)
   // ==========================================
-  app.post("/api/chat", optionalAuth, chatLimiter, async (req, res) => {
+  app.post("/api/chat", requireAuth, chatLimiter, async (req, res) => {
     try {
       const { messages, systemInstruction } = req.body;
       
@@ -335,23 +356,76 @@ async function startServer() {
       );
 
       const fallbackModels = ["gemini-2.5-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite"];
+
+      // Config por modelo: sin "pensamiento" extenso en el coach (respuesta más rápida)
+      // y con un presupuesto pequeño en las evaluaciones JSON.
+      const buildConfig = (modelName: string) => {
+        const config: any = {
+          systemInstruction: systemInstruction,
+          temperature: isJson ? 0.1 : 0.2,
+        };
+        if (isJson) {
+          config.responseMimeType = "application/json";
+        } else {
+          config.maxOutputTokens = 1800;
+        }
+        if (modelName.startsWith("gemini-2.5")) {
+          config.thinkingConfig = { thinkingBudget: isJson ? 512 : 0 };
+        }
+        return config;
+      };
+
+      // Modo streaming (Server-Sent Events): el coach muestra la respuesta mientras se escribe
+      if (req.body.stream === true && !isJson) {
+        res.setHeader("Content-Type", "text/event-stream; charset=utf-8");
+        res.setHeader("Cache-Control", "no-cache, no-transform");
+        res.setHeader("Connection", "keep-alive");
+        res.setHeader("X-Accel-Buffering", "no");
+        res.flushHeaders();
+
+        let clientClosed = false;
+        res.on("close", () => { clientClosed = true; });
+
+        let started = false;
+        for (const modelName of fallbackModels) {
+          if (clientClosed) return;
+          try {
+            const stream = await ai.models.generateContentStream({
+              model: modelName,
+              contents: contents,
+              config: buildConfig(modelName)
+            });
+            for await (const chunk of stream) {
+              if (clientClosed) return;
+              const piece = chunk.text;
+              if (piece) {
+                started = true;
+                res.write(`data: ${JSON.stringify({ text: piece })}\n\n`);
+              }
+            }
+            if (started) {
+              res.write("data: [DONE]\n\n");
+              return res.end();
+            }
+          } catch (error: any) {
+            console.warn(`Model ${modelName} stream attempt failed:`, error.message);
+            if (started) break; // no se puede cambiar de modelo a mitad de respuesta
+          }
+        }
+
+        res.write(`data: ${JSON.stringify({ error: "No fue posible obtener respuesta del coach. Intenta de nuevo." })}\n\n`);
+        return res.end();
+      }
+
       let response;
       let lastError;
 
       for (const modelName of fallbackModels) {
         try {
-          const config: any = {
-            systemInstruction: systemInstruction,
-            temperature: isJson ? 0.1 : 0.2,
-          };
-          if (isJson) {
-            config.responseMimeType = "application/json";
-          }
-
           response = await ai.models.generateContent({
             model: modelName,
             contents: contents,
-            config: config
+            config: buildConfig(modelName)
           });
           if (response && response.text) {
             break;
@@ -485,7 +559,7 @@ Devuelve ÚNICAMENTE un objeto JSON válido con este esquema:
   // ==========================================
   // ElevenLabs Signed URL (Rate Limit + Optional Auth for Voice Practice)
   // ==========================================
-  app.get("/api/elevenlabs/signed-url", optionalAuth, signedUrlLimiter, async (req, res) => {
+  app.get("/api/elevenlabs/signed-url", requireAuth, signedUrlLimiter, async (req, res) => {
     try {
       const apiKey = getElevenLabsApiKey();
       if (!apiKey) {
@@ -529,7 +603,7 @@ Devuelve ÚNICAMENTE un objeto JSON válido con este esquema:
   let cachedCredits: { data: any; timestamp: number } | null = null;
   const CREDITS_CACHE_TTL_MS = 60 * 1000;
 
-  app.get("/api/elevenlabs/credits", optionalAuth, async (req, res) => {
+  app.get("/api/elevenlabs/credits", requireAuth, async (req, res) => {
     try {
       if (cachedCredits && (Date.now() - cachedCredits.timestamp < CREDITS_CACHE_TTL_MS)) {
         return res.json(cachedCredits.data);
@@ -581,6 +655,10 @@ Devuelve ÚNICAMENTE un objeto JSON válido con este esquema:
   app.get("/api/elevenlabs/conversation-audio/:conversationId", requireAuth, async (req, res) => {
     try {
       const { conversationId } = req.params;
+      // Evita inyección de rutas hacia la API de ElevenLabs
+      if (!/^[A-Za-z0-9_-]{6,128}$/.test(conversationId)) {
+        return res.status(400).json({ error: "ID de conversación inválido." });
+      }
       const apiKey = getElevenLabsApiKey();
       if (!apiKey) {
         return res.status(500).json({ error: "ELEVENLABS_API_KEY no está configurada." });
@@ -700,12 +778,12 @@ Devuelve ÚNICAMENTE un objeto JSON válido con este esquema:
   // ==========================================
   // Protected / Optional History & Evaluation Endpoints (Permite visualización fluida de datos Neon)
   // ==========================================
-  app.get("/api/history", optionalAuth, async (req, res) => {
+  app.get("/api/history", requireAuth, async (req, res) => {
     try {
-      const currentUser = (req as any).user as TokenPayload | undefined;
+      const currentUser = (req as any).user as TokenPayload;
       let filter: { role?: string; userId?: string; userName?: string } = {};
 
-      if (!currentUser || currentUser.role === 'admin') {
+      if (currentUser.role === 'admin') {
         // Admin o vista general: puede ver todo o filtrar
         const { role, userId, userName } = req.query;
         filter = {
@@ -763,7 +841,10 @@ Devuelve ÚNICAMENTE un objeto JSON válido con este esquema:
       // Only admins or the owner can delete a call record
       const historyList = await getHistory();
       const existing = historyList.find(h => h.id === id);
-      if (existing && currentUser.role !== 'admin' && existing.userId !== currentUser.id) {
+      if (!existing) {
+        return res.status(404).json({ error: "Registro no encontrado." });
+      }
+      if (currentUser.role !== 'admin' && existing.userId !== currentUser.id) {
         return res.status(403).json({ error: "No tienes permiso para eliminar este registro." });
       }
 
@@ -794,7 +875,7 @@ Devuelve ÚNICAMENTE un objeto JSON válido con este esquema:
     }
   });
 
-  app.get("/api/trainees", optionalAuth, async (req, res) => {
+  app.get("/api/trainees", requireAdmin, async (req, res) => {
     try {
       const trainees = await getRegisteredTrainees();
       res.json({ trainees });
@@ -813,6 +894,9 @@ Devuelve ÚNICAMENTE un objeto JSON válido con este esquema:
       if (!id || !audioBase64) {
         return res.status(400).json({ error: "Faltan los datos o ID de audio." });
       }
+      if (typeof id !== 'string' || !/^[A-Za-z0-9_-]{1,64}$/.test(id)) {
+        return res.status(400).json({ error: "ID de audio inválido." });
+      }
 
       const validation = validateAudioPayload(audioBase64, mimeType || 'audio/mpeg');
       if (!validation.valid) {
@@ -827,9 +911,22 @@ Devuelve ÚNICAMENTE un objeto JSON válido con este esquema:
     }
   });
 
-  app.get("/api/audios/:id", async (req, res) => {
+  app.get("/api/audios/:id", requireAuth, async (req, res) => {
     try {
       const { id } = req.params;
+      if (!/^[A-Za-z0-9_-]{1,64}$/.test(id)) {
+        return res.status(400).json({ error: "ID de audio inválido." });
+      }
+
+      // Los vendedores solo pueden escuchar sus propias grabaciones; el admin accede a todas.
+      const audioUser = (req as any).user as TokenPayload;
+      if (audioUser.role !== 'admin') {
+        const ownHistory = await getHistory({ role: 'trainee', userId: audioUser.id, userName: audioUser.name });
+        if (!ownHistory.some(h => h.id === id)) {
+          return res.status(403).json({ error: "No tienes permiso para escuchar esta grabación." });
+        }
+      }
+
       const audio = await getAudioFile(id);
       if (!audio) {
         return res.status(404).json({ error: "Archivo de audio no encontrado." });
@@ -844,6 +941,11 @@ Devuelve ÚNICAMENTE un objeto JSON válido con este esquema:
       console.error("Error retrieving audio file:", error);
       res.status(500).json({ error: "Error al reproducir archivo de audio." });
     }
+  });
+
+  // Rutas /api/* inexistentes: 404 JSON (no el HTML de la SPA)
+  app.use('/api', (req, res) => {
+    res.status(404).json({ error: "Endpoint no encontrado." });
   });
 
   // Vite development vs static production serving

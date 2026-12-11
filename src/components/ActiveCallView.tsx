@@ -162,7 +162,7 @@ export default function ActiveCallView({
         : (uiLang === 'en' ? 'Final Boss' : 'Jefe Final');
 
   return (
-    <div className="flex-1 flex flex-col min-h-0 overflow-hidden bg-[#F8F9FA] p-3 sm:p-5 gap-3 max-w-7xl mx-auto w-full text-left">
+    <div className="flex-1 flex flex-col min-h-0 overflow-hidden bg-[#ECEAE5] p-3 sm:p-5 gap-3 max-w-7xl mx-auto w-full text-left">
       
       {/* 1. Barra de Control de la Llamada (Estilo Claro y Ejecutivo per DESIGN.md) */}
       <div className="bg-white border border-slate-200 rounded-2xl px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-3 shadow-xs shrink-0">

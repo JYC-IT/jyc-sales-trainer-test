@@ -84,6 +84,9 @@ const ElevenLabsCallView = ({
 
   // Call timer state
   const [callDuration, setCallDuration] = useState(0);
+  // Duración final de la llamada: el contador se reinicia a 0 al desconectar,
+  // así que se conserva el último valor para métricas, XP e historial.
+  const finalDurationRef = useRef(0);
 
   const formatDuration = (seconds: number) => {
     const mins = Math.floor(seconds / 60);
@@ -253,7 +256,7 @@ const ElevenLabsCallView = ({
     onError: (err: any) => {
       sfx.stopPhoneRinging();
       console.error("ElevenLabs conversation error:", err);
-      setConnectionError(typeof err === 'string' ? err : (err?.message || "La conexión de voz se interrumpió. Verifica tu micrófono e intenta de nuevo."));
+      setConnectionError(friendlyVoiceError(err, uiLang));
     },
     onDisconnect: (details: any) => {
       sfx.stopPhoneRinging();
@@ -267,7 +270,7 @@ const ElevenLabsCallView = ({
       } else if (details?.reason === "agent") {
         setConnectionError(language === 'English' ? "Call ended by prospect." : "Llamada finalizada por el prospecto.");
       } else if (details?.reason === "error") {
-        setConnectionError(`Error: ${details?.message || "La conexión de voz se interrumpió."}`);
+        setConnectionError(friendlyVoiceError(details?.message || details, uiLang));
       }
     }
   });
@@ -289,6 +292,10 @@ const ElevenLabsCallView = ({
       clearInterval(interval);
     };
   }, [isConnected, unexpectedDisconnect]);
+
+  useEffect(() => {
+    if (callDuration > 0) finalDurationRef.current = callDuration;
+  }, [callDuration]);
 
   // Live Microphone Level Monitoring (Lectura pasiva para el vúmetro, 100% segura)
   useEffect(() => {
@@ -366,9 +373,9 @@ const ElevenLabsCallView = ({
         : `¡El cliente perdió el interés (la paciencia cayó al ${interestScore}%) y te ha colgado por falta de claridad o vacilación!`;
       setConnectionError(hangupReason);
       try {
-        const p = conversation.endSession?.();
-        if (p && typeof p.catch === 'function') {
-          p.catch(() => {});
+        const endResult: unknown = conversation.endSession?.();
+        if (endResult && typeof (endResult as Promise<void>).catch === 'function') {
+          (endResult as Promise<void>).catch(() => {});
         }
       } catch {}
       triggerEvaluation();
@@ -391,6 +398,7 @@ const ElevenLabsCallView = ({
 
   const handleStartCall = async () => {
     try {
+      finalDurationRef.current = 0;
       userEndedCallRef.current = false;
       setUnexpectedDisconnect(false);
       setConnectionError(null);
@@ -419,6 +427,13 @@ const ElevenLabsCallView = ({
         industry: industry
       };
 
+      // Verificar el micrófono ANTES de pedir la sesión de voz (evita gastar créditos si está bloqueado)
+      if (!navigator.mediaDevices?.getUserMedia) {
+        throw Object.assign(new Error('getUserMedia no disponible'), { name: 'NotAllowedError' });
+      }
+      const micCheck = await navigator.mediaDevices.getUserMedia({ audio: true });
+      micCheck.getTracks().forEach(track => track.stop());
+
       // Obtener sesión segura autenticada mediante signed-url
       const res = await fetch(`/api/elevenlabs/signed-url`, {
         headers: getAuthHeaders(),
@@ -445,7 +460,7 @@ const ElevenLabsCallView = ({
     } catch (err: any) {
       sfx.stopPhoneRinging();
       console.error("Start call error:", err);
-      setConnectionError(err.message || 'Verifica tu conexión y los permisos de micrófono.');
+      setConnectionError(friendlyVoiceError(err, uiLang));
     }
   };
 
@@ -581,7 +596,14 @@ REGLAS CRÍTICAS PARA LA EVALUACIÓN:
    - unexpectedOpportunities: Detección de oportunidades si el cliente quiere comprar o dar referidos.
    - closingAndNextStep: Cierre acordado (compromiso de envío de las 6 fotos obligatorias de placa técnica).
 
-Por favor redacta todos los campos de retroalimentación (summary, strengths, weaknesses, objections feedback, recommendations) en español profesional, citando ejemplos de la llamada.
+IDIOMA DE SALIDA (OBLIGATORIO): redacta TODOS los campos de retroalimentación (summary, strengths, weaknesses, objections feedback, recommendations, evidence) en ${uiLang === 'en' ? 'English' : 'español profesional'}, aunque la llamada se haya hablado en otro idioma. Las citas textuales del vendedor se dejan en su idioma original entre comillas.
+
+RIGOR DE LOS CRITERIOS:
+- Asigna a cada criterio un puntaje de 0 a 10 y una cita breve textual de la llamada como evidencia ("evidence"). Si no hay evidencia, el puntaje máximo es 3.
+- El valor booleano de "checklist" es true SOLO si el puntaje del criterio es 7 o más.
+- "commercialValueArgumentation": exige que el vendedor deje claro que NO hay comisión para el cliente. Si menciona "fees", cargos o costos para el cliente, puntúa 4 o menos.
+- Si el vendedor repite el precio del cliente sin negociar ni condicionarlo a la tasación formal, penaliza "negotiationWithoutPressure" y "proposalClarity".
+- El score global debe ser coherente con el promedio de los 10 puntajes (promedio x 10, ±5).
 
 Devuelve estrictamente un JSON válido con este esquema:
 {
@@ -603,6 +625,9 @@ Devuelve estrictamente un JSON válido con este esquema:
     "unexpectedOpportunities": boolean,
     "closingAndNextStep": boolean
   },
+  "criteriaDetails": {
+    "<mismo nombre de cada criterio del checklist>": { "score": number, "evidence": "cita textual breve de la llamada" }
+  },
   "objectionsHandled": [
     { "objection": "Objeción presentada", "handledWell": boolean, "feedback": "Retroalimentación táctica" }
   ],
@@ -622,6 +647,7 @@ Devuelve estrictamente un JSON válido con este esquema:
               ...getAuthHeaders()
             },
             credentials: 'same-origin',
+            signal: AbortSignal.timeout(45000), // evita que la evaluación quede colgada
             body: JSON.stringify({
               messages: [{ role: 'user', content: prompt }],
               systemInstruction: "Eres un auditor comercial estricto de maquinaria pesada. Devuelve ÚNICAMENTE un objeto JSON válido según el esquema solicitado. Sin texto adicional ni formato markdown."
@@ -692,7 +718,8 @@ Devuelve estrictamente un JSON válido con este esquema:
         transcript: parsedData.transcript || normalizedTranscript
       };
 
-      const { xp } = calculateCallXP(fullEvaluation.score, callDuration);
+      const finalDuration = callDuration || finalDurationRef.current;
+      const { xp } = calculateCallXP(fullEvaluation.score, finalDuration);
       const stage = 
         difficulty === 'jefe_final' ? 'jefe_final' :
         difficulty === 'hardcore' ? 'dificil' :
@@ -710,7 +737,7 @@ Devuelve estrictamente un JSON válido con este esquema:
           conversationId: currentConversationId || undefined,
           audioUrl: currentConversationId ? `/api/elevenlabs/conversation-audio/${currentConversationId}` : undefined,
           difficulty: difficulty,
-          durationSeconds: callDuration,
+          durationSeconds: finalDuration,
           xpEarned: xp,
           industry: industry,
           levelStage: stage
@@ -747,7 +774,7 @@ Devuelve estrictamente un JSON válido con este esquema:
   if (showEvaluation) {
     if (evaluating) {
       return (
-        <div className="flex-1 w-full p-6 flex items-center justify-center bg-[#F8F9FA]">
+        <div className="flex-1 w-full p-6 flex items-center justify-center bg-[#ECEAE5]">
           <div className="bg-white rounded-2xl p-10 border border-slate-200 shadow-sm flex flex-col items-center justify-center space-y-4 max-w-md text-center">
             <div className="w-14 h-14 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600">
               <Loader2 className="w-7 h-7 animate-spin" />
@@ -765,7 +792,7 @@ Devuelve estrictamente un JSON válido con este esquema:
       );
     }
     return evaluation && (
-      <div className="flex-1 overflow-y-auto bg-[#F8F9FA]">
+      <div className="flex-1 overflow-y-auto bg-[#ECEAE5]">
         <Scorecard 
           evaluation={evaluation} 
           onReset={handleResetCall} 
@@ -774,7 +801,7 @@ Devuelve estrictamente un JSON válido con este esquema:
           conversationId={currentConversationId || undefined}
           scenarioTitle={activeScenario.title}
           difficulty={difficulty}
-          durationSeconds={callDuration}
+          durationSeconds={callDuration || finalDurationRef.current}
           industry={industry}
           recentHistory={recentHistory}
         />
@@ -861,6 +888,33 @@ Devuelve estrictamente un JSON válido con este esquema:
     />
   );
 };
+
+/**
+ * Convierte errores técnicos de voz/micrófono en mensajes accionables para el vendedor.
+ */
+function friendlyVoiceError(err: unknown, uiLang: string): string {
+  const raw = typeof err === 'string' ? err : ((err as any)?.message || (err as any)?.name || '');
+  const name = (err as any)?.name || '';
+  const isEn = uiLang === 'en';
+  if (name === 'NotAllowedError' || name === 'SecurityError' || /permission denied|not allowed/i.test(raw)) {
+    return isEn
+      ? 'Microphone access is blocked. Click the lock icon next to the address bar, allow the Microphone, reload the page and try again. Use Chrome or Edge.'
+      : 'El acceso al micrófono está bloqueado. Pulsa el candado junto a la barra de direcciones, permite el Micrófono, recarga la página e inténtalo de nuevo. Usa Chrome o Edge.';
+  }
+  if (name === 'NotFoundError' || name === 'OverconstrainedError' || /requested device not found/i.test(raw)) {
+    return isEn
+      ? 'No microphone was found. Connect a microphone or headset and try again.'
+      : 'No se encontró ningún micrófono. Conecta un micrófono o audífonos e inténtalo de nuevo.';
+  }
+  if (name === 'NotReadableError') {
+    return isEn
+      ? 'The microphone is being used by another app. Close it and try again.'
+      : 'El micrófono está siendo usado por otra aplicación. Ciérrala e inténtalo de nuevo.';
+  }
+  return raw || (isEn
+    ? 'The voice connection was interrupted. Check your microphone and connection and try again.'
+    : 'La conexión de voz se interrumpió. Verifica tu micrófono y tu conexión e inténtalo de nuevo.');
+}
 
 export default function LiveCall(props: LiveCallProps) {
   return (

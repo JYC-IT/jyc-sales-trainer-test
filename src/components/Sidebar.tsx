@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { Mode, User as UserType } from '../types';
-import { getAuthHeaders } from '../services/api';
+import { fetchCreditsShared } from '../services/api';
 import { useLanguage } from '../i18n/LanguageContext';
 import { 
   Home, PhoneCall, BookOpen, UploadCloud, BarChart3, 
@@ -133,19 +133,11 @@ export default function Sidebar({
   } | null>(null);
   const [loadingCredits, setLoadingCredits] = useState(false);
 
-  const fetchCredits = useCallback(async () => {
+  const fetchCredits = useCallback(async (force = false) => {
     try {
       setLoadingCredits(true);
-      const res = await fetch('/api/elevenlabs/credits', {
-        headers: getAuthHeaders(),
-        credentials: 'same-origin'
-      });
-      if (res.ok) {
-        const data = await res.json();
-        setCredits(data);
-      }
-    } catch {
-      // Ignorar errores silenciosos
+      const data = await fetchCreditsShared(force === true);
+      if (data) setCredits(data);
     } finally {
       setLoadingCredits(false);
     }
@@ -162,7 +154,7 @@ export default function Sidebar({
       {/* Mobile Backdrop */}
       {isOpen && (
         <div 
-          className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 md:hidden transition-opacity"
+          className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 lg:hidden transition-opacity"
           onClick={onClose}
           aria-hidden="true"
         />
@@ -170,7 +162,7 @@ export default function Sidebar({
 
       {/* Navigation Sidebar */}
       <aside 
-        className={`fixed inset-y-0 left-0 z-50 w-72 bg-[#0F172A] text-slate-100 flex flex-col border-r border-slate-800 transform transition-transform duration-200 ease-out md:relative md:translate-x-0 select-none ${
+        className={`fixed inset-y-0 left-0 z-50 w-72 bg-[#1F2328] text-slate-100 flex flex-col border-r border-slate-800 transform transition-transform duration-200 ease-out lg:relative lg:translate-x-0 select-none ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
@@ -198,7 +190,7 @@ export default function Sidebar({
 
           <button
             onClick={onClose}
-            className="md:hidden p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-colors cursor-pointer"
+            className="lg:hidden p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-colors cursor-pointer"
             aria-label="Cerrar menú"
           >
             <X className="w-5 h-5" />
@@ -295,7 +287,7 @@ export default function Sidebar({
                   </span>
                   <button
                     type="button"
-                    onClick={fetchCredits}
+                    onClick={() => fetchCredits(true)}
                     title="Actualizar consumo de créditos"
                     className="p-1 text-slate-400 hover:text-white rounded-md hover:bg-slate-800 transition-colors cursor-pointer"
                   >

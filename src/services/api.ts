@@ -36,6 +36,36 @@ export function getAuthHeaders(extra?: Record<string, string>): Record<string, s
   return headers;
 }
 
+// Créditos de voz: una sola consulta compartida (caché 30 s + petición en curso reutilizada)
+const CREDITS_CACHE_MS = 30_000;
+let creditsCache: { data: any; at: number } | null = null;
+let creditsInflight: Promise<any | null> | null = null;
+
+export async function fetchCreditsShared(force = false): Promise<any | null> {
+  if (!force && creditsCache && Date.now() - creditsCache.at < CREDITS_CACHE_MS) {
+    return creditsCache.data;
+  }
+  if (creditsInflight) return creditsInflight;
+
+  creditsInflight = (async () => {
+    try {
+      const res = await fetch('/api/elevenlabs/credits', {
+        headers: getAuthHeaders(),
+        credentials: 'same-origin'
+      });
+      if (!res.ok) return creditsCache?.data ?? null;
+      const data = await res.json();
+      creditsCache = { data, at: Date.now() };
+      return data;
+    } catch {
+      return creditsCache?.data ?? null;
+    } finally {
+      creditsInflight = null;
+    }
+  })();
+  return creditsInflight;
+}
+
 export const api = {
   // Authentication & Session
   async login(username: string, password: string, customName?: string): Promise<{ success: boolean; user: User; token: string }> {
@@ -93,6 +123,55 @@ export const api = {
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'Error al comunicarse con el coach');
     return data.text;
+  },
+
+  // Gemini Chat en streaming (SSE): entrega la respuesta acumulada a medida que llega
+  async streamChatMessage(
+    messages: Message[],
+    systemInstruction: string,
+    onUpdate: (accumulatedText: string) => void,
+    signal?: AbortSignal
+  ): Promise<string> {
+    const res = await fetch('/api/chat', {
+      method: 'POST',
+      headers: getAuthHeaders(),
+      credentials: 'same-origin',
+      signal,
+      body: JSON.stringify({ messages, systemInstruction, stream: true }),
+    });
+
+    if (!res.ok || !res.body) {
+      const data = await res.json().catch(() => ({}));
+      throw new Error(data.error || 'Error al comunicarse con el coach');
+    }
+
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = '';
+    let fullText = '';
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      const events = buffer.split('\n\n');
+      buffer = events.pop() || '';
+
+      for (const rawEvent of events) {
+        const line = rawEvent.trim();
+        if (!line.startsWith('data:')) continue;
+        const payload = line.slice(5).trim();
+        if (payload === '[DONE]') return fullText;
+
+        const parsed = JSON.parse(payload) as { text?: string; error?: string };
+        if (parsed.error) throw new Error(parsed.error);
+        if (parsed.text) {
+          fullText += parsed.text;
+          onUpdate(fullText);
+        }
+      }
+    }
+    return fullText;
   },
 
   // Call Audit (Authenticated & Rate Limited)

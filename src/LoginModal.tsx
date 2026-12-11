@@ -59,7 +59,7 @@ export default function LoginModal({ onLogin }: LoginModalProps) {
       <div className="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-md w-full overflow-hidden">
         
         {/* Brand Header */}
-        <div className="bg-[#0F172A] pt-7 pb-6 px-8 text-white text-center border-b border-slate-800">
+        <div className="bg-[#1F2328] pt-7 pb-6 px-8 text-white text-center border-b border-slate-800">
           <div className="w-12 h-12 bg-amber-500 text-slate-950 rounded-xl flex items-center justify-center mx-auto mb-3 font-display font-bold text-lg shadow-xs">
             JYC
           </div>

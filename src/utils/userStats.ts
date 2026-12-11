@@ -144,7 +144,7 @@ export function getWeeklyProgress(history: HistoryItem[]) {
 /**
  * Suggests the next practice scenario based on trainee performance.
  */
-export function getSuggestedScenario(history: HistoryItem[], scenarios: Array<{ id: string; title: string; objective: string }>) {
+export function getSuggestedScenario<T extends { id: string; title: string; objective: string }>(history: HistoryItem[], scenarios: T[]) {
   if (!scenarios || scenarios.length === 0) return null;
 
   if (!history || history.length === 0) {

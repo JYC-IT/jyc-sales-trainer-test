@@ -29,6 +29,11 @@ export interface DbHistoryItem {
   hasAudio?: boolean;
   conversationId?: string;
   audioUrl?: string;
+  difficulty?: string;
+  durationSeconds?: number;
+  xpEarned?: number;
+  levelStage?: string;
+  industry?: string;
 }
 
 interface DatabaseSchema {
@@ -258,6 +263,16 @@ export async function initDatabase() {
         conversation_id TEXT,
         audio_url TEXT
       );
+    `);
+
+    // Métricas por llamada (migración idempotente para tablas ya existentes)
+    await pool.query(`
+      ALTER TABLE history
+        ADD COLUMN IF NOT EXISTS difficulty TEXT,
+        ADD COLUMN IF NOT EXISTS duration_seconds INTEGER,
+        ADD COLUMN IF NOT EXISTS xp_earned INTEGER,
+        ADD COLUMN IF NOT EXISTS level_stage TEXT,
+        ADD COLUMN IF NOT EXISTS industry TEXT;
     `);
 
     await pool.query(`
@@ -756,7 +771,12 @@ export async function getHistory(filter?: { role?: string; userId?: string; user
           evaluation, 
           has_audio as "hasAudio", 
           conversation_id as "conversationId", 
-          audio_url as "audioUrl"
+          audio_url as "audioUrl",
+          difficulty,
+          duration_seconds as "durationSeconds",
+          xp_earned as "xpEarned",
+          level_stage as "levelStage",
+          industry
         FROM history
       `;
       const params: any[] = [];
@@ -795,7 +815,11 @@ export async function getHistory(filter?: { role?: string; userId?: string; user
           hasAudio: r.hasAudio ?? r.has_audio ?? true,
           conversationId: r.conversationId || r.conversation_id,
           audioUrl: r.audioUrl || r.audio_url,
-          difficulty: diff
+          difficulty: diff,
+          durationSeconds: r.durationSeconds ?? undefined,
+          xpEarned: r.xpEarned ?? undefined,
+          levelStage: r.levelStage ?? undefined,
+          industry: r.industry ?? undefined
         };
       });
     } catch (err) {
@@ -827,12 +851,17 @@ export async function saveHistoryItem(item: Omit<DbHistoryItem, 'timestamp'> & {
   if (pool) {
     try {
       await pool.query(`
-        INSERT INTO history (id, user_id, user_name, user_role, date, timestamp, type, contact_name, company_name, score, evaluation, has_audio, conversation_id, audio_url)
-        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)
+        INSERT INTO history (id, user_id, user_name, user_role, date, timestamp, type, contact_name, company_name, score, evaluation, has_audio, conversation_id, audio_url, difficulty, duration_seconds, xp_earned, level_stage, industry)
+        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19)
         ON CONFLICT (id) DO UPDATE SET
           score = EXCLUDED.score,
           evaluation = EXCLUDED.evaluation,
-          audio_url = COALESCE(EXCLUDED.audio_url, history.audio_url)
+          audio_url = COALESCE(EXCLUDED.audio_url, history.audio_url),
+          difficulty = COALESCE(EXCLUDED.difficulty, history.difficulty),
+          duration_seconds = COALESCE(EXCLUDED.duration_seconds, history.duration_seconds),
+          xp_earned = COALESCE(EXCLUDED.xp_earned, history.xp_earned),
+          level_stage = COALESCE(EXCLUDED.level_stage, history.level_stage),
+          industry = COALESCE(EXCLUDED.industry, history.industry)
       `, [
         fullItem.id,
         fullItem.userId,
@@ -847,7 +876,12 @@ export async function saveHistoryItem(item: Omit<DbHistoryItem, 'timestamp'> & {
         JSON.stringify(fullItem.evaluation),
         fullItem.hasAudio ?? true,
         fullItem.conversationId || null,
-        fullItem.audioUrl || null
+        fullItem.audioUrl || null,
+        fullItem.difficulty || null,
+        Number.isFinite(fullItem.durationSeconds) ? Math.round(fullItem.durationSeconds as number) : null,
+        Number.isFinite(fullItem.xpEarned) ? Math.round(fullItem.xpEarned as number) : null,
+        fullItem.levelStage || null,
+        fullItem.industry || null
       ]);
       return fullItem;
     } catch (err) {

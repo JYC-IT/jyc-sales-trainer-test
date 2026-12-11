@@ -66,8 +66,10 @@ export default function AdminBossView({ onNavigateToPractice }: AdminBossViewPro
       const repHistory = history.filter(h => h.userId === trainee.id || h.userName === trainee.name);
       const repWeekCalls = repHistory.filter(h => (h.timestamp || 0) >= sevenDaysAgo);
       
-      const repAvgScore = repHistory.length > 0 
-        ? Math.round(repHistory.reduce((acc, h) => acc + (h.score || 0), 0) / repHistory.length)
+      // Excluye llamadas con 0 puntos (cortadas o sin evaluación) del promedio
+      const repScoredHistory = repHistory.filter(h => (h.score || 0) > 0);
+      const repAvgScore = repScoredHistory.length > 0
+        ? Math.round(repScoredHistory.reduce((acc, h) => acc + h.score, 0) / repScoredHistory.length)
         : trainee.avgScore || 0;
 
       // Determine trend: compare last 2 calls vs previous 2
@@ -171,7 +173,7 @@ export default function AdminBossView({ onNavigateToPractice }: AdminBossViewPro
   }, [users, history, uiLang]);
 
   return (
-    <div className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 bg-[#F8F9FA] text-left">
+    <div className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 bg-[#ECEAE5] text-left">
       <div className="max-w-6xl mx-auto space-y-6">
 
         {/* Header Superior - Resumen para el Jefe */}

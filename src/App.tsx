@@ -223,7 +223,7 @@ export default function App() {
   const modeDescription = currentModeInfo?.description || 'Entrenamiento de llamadas de adquisición de maquinaria pesada para JYC Equipment';
 
   return (
-    <div className="flex h-screen bg-[#F8F9FA] text-slate-900 font-sans overflow-hidden">
+    <div className="flex h-screen bg-[#ECEAE5] text-slate-900 font-sans overflow-hidden">
       
       {/* Sidebar Navigation */}
       <Sidebar
@@ -273,7 +273,7 @@ export default function App() {
 
           {mode === 'Live Call Simulation' && (
             <Suspense fallback={
-              <div className="flex-1 flex flex-col items-center justify-center space-y-3 bg-[#F8F9FA]">
+              <div className="flex-1 flex flex-col items-center justify-center space-y-3 bg-[#ECEAE5]">
                 <Loader2 className="w-8 h-8 animate-spin text-amber-600" />
                 <span className="text-sm font-semibold text-slate-700">Preparando escenario de llamada...</span>
               </div>
@@ -291,7 +291,7 @@ export default function App() {
 
           {mode === 'History' && (
             <Suspense fallback={
-              <div className="flex-1 flex flex-col items-center justify-center space-y-3 bg-[#F8F9FA]">
+              <div className="flex-1 flex flex-col items-center justify-center space-y-3 bg-[#ECEAE5]">
                 <Loader2 className="w-8 h-8 animate-spin text-amber-600" />
                 <span className="text-sm font-semibold text-slate-700">
                   {language === 'en' ? 'Loading call history...' : 'Cargando historial de llamadas...'}
@@ -310,7 +310,7 @@ export default function App() {
 
           {mode === 'Real Call Audit' && (
             <Suspense fallback={
-              <div className="flex-1 flex flex-col items-center justify-center space-y-3 bg-[#F8F9FA]">
+              <div className="flex-1 flex flex-col items-center justify-center space-y-3 bg-[#ECEAE5]">
                 <Loader2 className="w-8 h-8 animate-spin text-amber-600" />
                 <span className="text-sm font-semibold text-slate-700">
                   {language === 'en' ? 'Loading audio evaluator...' : 'Cargando evaluador de grabaciones...'}

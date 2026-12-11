@@ -372,7 +372,7 @@ export default function Playbook() {
                     {language === 'en' ? 'English:' : 'En Inglés:'}
                   </span>
                   <p className="text-sm font-semibold text-slate-900 italic">
-                    "{CROSS_SELL_SCRIPTS.en}"
+                    "{CROSS_SELL_SCRIPTS.whenProspectWantsToBuy.en}"
                   </p>
                 </div>
                 <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
@@ -380,7 +380,7 @@ export default function Playbook() {
                     {language === 'en' ? 'Spanish:' : 'En Español:'}
                   </span>
                   <p className="text-sm text-slate-700 italic">
-                    "{CROSS_SELL_SCRIPTS.es}"
+                    "{CROSS_SELL_SCRIPTS.whenProspectWantsToBuy.es}"
                   </p>
                 </div>
               </div>

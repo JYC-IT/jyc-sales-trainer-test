@@ -217,7 +217,7 @@ export default function RealCallAudit({
 
   if (evaluation) {
     return (
-      <div className="flex-1 overflow-y-auto bg-[#F8F9FA]">
+      <div className="flex-1 overflow-y-auto bg-[#ECEAE5]">
         <Scorecard 
           evaluation={evaluation} 
           onReset={handleReset} 
@@ -229,7 +229,7 @@ export default function RealCallAudit({
   }
 
   return (
-    <div className="flex-1 flex flex-col items-center justify-start p-4 sm:p-6 lg:p-8 bg-[#F8F9FA] overflow-y-auto text-left">
+    <div className="flex-1 flex flex-col items-center justify-start p-4 sm:p-6 lg:p-8 bg-[#ECEAE5] overflow-y-auto text-left">
       <div className="max-w-2xl w-full bg-white rounded-2xl shadow-xs border border-slate-200 p-6 sm:p-8 space-y-6">
         
         {/* Encabezado */}

@@ -5,6 +5,7 @@ import {
   Headphones, Download, ExternalLink, Gauge, Target, Sparkles, HelpCircle, Trophy, Flame
 } from 'lucide-react';
 import AudioPlayer from './AudioPlayer';
+import HourMeter from './components/HourMeter';
 import { calculateCallXP, getCoachReaction, getIndustryPathProgress } from './utils/gamification';
 import { calculateTranscriptMetrics } from './utils/callAnalytics';
 import { useLanguage } from './i18n/LanguageContext';
@@ -61,17 +62,18 @@ export default function Scorecard({
   conversationId,
   scenarioTitle,
   difficulty,
-  durationSeconds = 60,
+  durationSeconds,
   industry,
   recentHistory = []
 }: ScorecardProps) {
   const { t, language: uiLang } = useLanguage();
   const [showTranscript, setShowTranscript] = useState(false);
+  const [audioDuration, setAudioDuration] = useState<number | undefined>(undefined);
   const [openSections, setOpenSections] = useState({
     criteria: true,
     strengthsWeaknesses: true,
-    objections: true,
-    recommendations: true,
+    objections: false,
+    recommendations: false,
   });
 
   const toggleSection = (section: keyof typeof openSections) => {
@@ -147,12 +149,16 @@ export default function Scorecard({
     };
   }, []);
 
-  const xpInfo = calculateCallXP(evaluation.score, durationSeconds);
+  // Duración real: la guardada en el registro o, si falta (registros antiguos),
+  // la que reporta el audio. Sin ninguna de las dos, no se inventa el ritmo.
+  const knownDuration = durationSeconds && durationSeconds > 0 ? durationSeconds : audioDuration;
+  const hasDuration = typeof knownDuration === 'number' && knownDuration > 0;
+  const xpInfo = calculateCallXP(evaluation.score, knownDuration ?? 0);
   const coachReaction = getCoachReaction(evaluation.score, xpInfo.xp, 1);
-  const analytics = calculateTranscriptMetrics(transcriptLines, durationSeconds);
+  const analytics = calculateTranscriptMetrics(transcriptLines, knownDuration ?? 60);
 
   return (
-    <div id="scorecard-print-area" className="w-full max-w-5xl mx-auto p-4 sm:p-6 lg:p-8 space-y-6 text-left text-slate-900 bg-[#F8F9FA]">
+    <div id="scorecard-print-area" className="w-full max-w-5xl mx-auto p-4 sm:p-6 lg:p-8 space-y-6 text-left text-slate-900 bg-[#ECEAE5]">
       
       {/* 1. Encabezado de Evaluación */}
       <div className="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 print-avoid-break">
@@ -254,41 +260,12 @@ export default function Scorecard({
             {t('score_overall_label')}
           </span>
 
-          <div className="relative w-36 h-36 flex items-center justify-center">
-            <svg className="w-full h-full transform -rotate-90">
-              <circle
-                cx="72"
-                cy="72"
-                r="58"
-                className="text-slate-100"
-                strokeWidth="10"
-                stroke="currentColor"
-                fill="transparent"
-              />
-              <circle
-                cx="72"
-                cy="72"
-                r="58"
-                strokeWidth="10"
-                strokeDasharray={364}
-                strokeDashoffset={364 - (364 * Math.min(Math.max(evaluation.score, 0), 100)) / 100}
-                strokeLinecap="round"
-                stroke={
-                  evaluation.score >= 80 
-                    ? "#059669" 
-                    : evaluation.score >= 60 
-                      ? "#D97706" 
-                      : "#DC2626"
-                }
-                fill="transparent"
-              />
-            </svg>
-            <div className="absolute flex flex-col items-center justify-center">
-              <span className="text-4xl font-display font-extrabold text-slate-900 font-mono">
-                {evaluation.score}
-              </span>
-              <span className="text-xs text-slate-500 font-semibold">{uiLang === 'en' ? 'of 100' : 'de 100'}</span>
-            </div>
+          <div className="flex flex-col items-center gap-2 py-2">
+            <HourMeter
+              value={evaluation.score}
+              label={uiLang === 'en' ? `${evaluation.score} out of 100` : `${evaluation.score} de 100`}
+            />
+            <span className="text-xs text-slate-500 font-semibold">{uiLang === 'en' ? 'of 100 points' : 'de 100 puntos'}</span>
           </div>
 
           <div className="mt-3 text-center">
@@ -356,6 +333,7 @@ export default function Scorecard({
             audioUrl={effectiveAudioUrl}
             title={t('score_audio_title')}
             subtitle={t('score_audio_sub')}
+            onDurationKnown={setAudioDuration}
           />
         </div>
       )}
@@ -373,7 +351,7 @@ export default function Scorecard({
             </p>
           </div>
           <span className="text-xs font-bold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-lg self-start sm:self-auto">
-            {uiLang === 'en' ? 'Duration: ' : 'Duración: '}{Math.floor(analytics.durationSeconds / 60)}m {analytics.durationSeconds % 60}s
+            {uiLang === 'en' ? 'Duration: ' : 'Duración: '}{hasDuration ? `${Math.floor(analytics.durationSeconds / 60)}m ${analytics.durationSeconds % 60}s` : '—'}
           </span>
         </div>
 
@@ -406,18 +384,22 @@ export default function Scorecard({
               {t('metrics_pacing_label')}
             </span>
             <div className="text-lg font-extrabold font-display text-slate-900">
-              {analytics.userWpm} <span className="text-xs font-normal text-slate-500">{t('metrics_wpm_unit')}</span>
+              {hasDuration ? analytics.userWpm : '—'} <span className="text-xs font-normal text-slate-500">{t('metrics_wpm_unit')}</span>
             </div>
             <p className="text-xs text-slate-600 line-clamp-1">
-              {analytics.pacingFeedback.description}
+              {hasDuration
+                ? analytics.pacingFeedback.description
+                : (uiLang === 'en' ? 'Duration not available for this recording.' : 'Duración no disponible para esta grabación.')}
             </p>
-            <span className={`text-xs font-bold px-2 py-0.5 rounded inline-block ${
-              analytics.pacingFeedback.status === 'optimal'
-                ? 'bg-emerald-100 text-emerald-800'
-                : 'bg-amber-100 text-amber-800'
-            }`}>
-              {analytics.pacingFeedback.label}
-            </span>
+            {hasDuration && (
+              <span className={`text-xs font-bold px-2 py-0.5 rounded inline-block ${
+                analytics.pacingFeedback.status === 'optimal'
+                  ? 'bg-emerald-100 text-emerald-800'
+                  : 'bg-amber-100 text-amber-800'
+              }`}>
+                {analytics.pacingFeedback.label}
+              </span>
+            )}
           </div>
 
           {/* Muletillas Detectadas */}
@@ -527,14 +509,23 @@ export default function Scorecard({
                     ]
                 ).map((item) => {
                   const checked = (evaluation.checklist as any)?.[item.key] === true;
+                  const detail = (evaluation as any)?.criteriaDetails?.[item.key] as { score?: number; evidence?: string } | undefined;
                   return (
-                    <div 
-                      key={item.key} 
+                    <div
+                      key={item.key}
                       className={`flex items-center justify-between p-3 rounded-xl border text-sm ${
                         checked ? 'bg-emerald-50/50 border-emerald-100' : 'bg-slate-50 border-slate-200'
                       }`}
                     >
-                      <span className="text-slate-800 font-medium pr-3 leading-snug">{item.label}</span>
+                      <span className="text-slate-800 font-medium pr-3 leading-snug">
+                        {item.label}
+                        {detail && typeof detail.score === 'number' && (
+                          <span className="ml-2 text-xs font-bold text-slate-500">{detail.score}/10</span>
+                        )}
+                        {detail?.evidence && (
+                          <span className="block mt-1 text-xs font-normal italic text-slate-500">"{detail.evidence}"</span>
+                        )}
+                      </span>
                       <span className={`px-2.5 py-1 rounded-lg text-xs font-bold flex items-center gap-1 shrink-0 ${
                         checked 
                           ? 'bg-emerald-100 text-emerald-800' 

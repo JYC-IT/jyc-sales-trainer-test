@@ -9,9 +9,10 @@ interface AudioPlayerProps {
   title?: string;
   subtitle?: string;
   className?: string;
+  onDurationKnown?: (seconds: number) => void;
 }
 
-export default function AudioPlayer({ audioId, audioBlob, audioUrl, title, subtitle, className = '' }: AudioPlayerProps) {
+export default function AudioPlayer({ audioId, audioBlob, audioUrl, title, subtitle, className = '', onDurationKnown }: AudioPlayerProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -117,7 +118,11 @@ export default function AudioPlayer({ audioId, audioBlob, audioUrl, title, subti
 
   const handleLoadedMetadata = () => {
     if (audioRef.current) {
-      setDuration(audioRef.current.duration || 0);
+      const total = audioRef.current.duration;
+      setDuration(total || 0);
+      if (onDurationKnown && Number.isFinite(total) && total > 0) {
+        onDurationKnown(Math.round(total));
+      }
     }
   };
 
@@ -178,7 +183,7 @@ export default function AudioPlayer({ audioId, audioBlob, audioUrl, title, subti
   }
 
   return (
-    <div className={`bg-[#0F172A] text-white rounded-2xl p-4 sm:p-5 shadow-xs border border-slate-800 ${className}`}>
+    <div className={`bg-[#1F2328] text-white rounded-2xl p-4 sm:p-5 shadow-xs border border-slate-800 ${className}`}>
       <audio
         ref={audioRef}
         src={blobUrl || undefined}

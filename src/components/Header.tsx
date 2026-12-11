@@ -3,7 +3,7 @@ import { User as UserType, Mode } from '../types';
 import { MODES_LIST, getModeInfo } from './Sidebar';
 import { Menu, Volume2, VolumeX, PhoneCall, Zap, RefreshCw } from 'lucide-react';
 
-import { getAuthHeaders } from '../services/api';
+import { fetchCreditsShared } from '../services/api';
 import { useLanguage } from '../i18n/LanguageContext';
 
 interface HeaderProps {
@@ -38,19 +38,11 @@ export default function Header({
   } | null>(null);
   const [refreshing, setRefreshing] = useState(false);
 
-  const loadCredits = useCallback(async () => {
+  const loadCredits = useCallback(async (force = false) => {
     try {
       setRefreshing(true);
-      const res = await fetch('/api/elevenlabs/credits', {
-        headers: getAuthHeaders(),
-        credentials: 'same-origin'
-      });
-      if (res.ok) {
-        const data = await res.json();
-        setCredits(data);
-      }
-    } catch {
-      // Ignorar errores silenciosos
+      const data = await fetchCreditsShared(force === true);
+      if (data) setCredits(data);
     } finally {
       setRefreshing(false);
     }
@@ -69,7 +61,7 @@ export default function Header({
       <div className="flex items-center gap-3 min-w-0">
         <button
           onClick={onOpenSidebar}
-          className="md:hidden p-2 -ml-2 text-slate-600 hover:text-slate-900 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
+          className="lg:hidden p-2 -ml-2 text-slate-600 hover:text-slate-900 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
           aria-label="Abrir menú"
         >
           <Menu className="w-5 h-5" />
@@ -86,7 +78,7 @@ export default function Header({
       </div>
 
       {/* Derecha: Acciones contextuales */}
-      <div className="flex items-center gap-3 shrink-0">
+      <div className="flex items-center gap-2 sm:gap-3 shrink-0">
 
         {/* Selector Global de Idioma (EN / ES) */}
         <div className="flex items-center rounded-xl border border-slate-200 bg-slate-100/90 p-0.5 text-xs font-bold shadow-2xs">
@@ -122,7 +114,7 @@ export default function Header({
         {credits && (
           <button
             type="button"
-            onClick={loadCredits}
+            onClick={() => loadCredits(true)}
             title={`Créditos IA: ${credits.used.toLocaleString()} / ${credits.limit.toLocaleString()} usados (${credits.remaining.toLocaleString()} restantes). Clic para actualizar.`}
             className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border text-sm font-medium transition-colors cursor-pointer ${
               credits.percentUsed >= 95
@@ -168,10 +160,11 @@ export default function Header({
         {mode !== 'Live Call Simulation' && onSelectMode && (
           <button
             onClick={() => onSelectMode('Live Call Simulation')}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 active:scale-95 text-white font-semibold text-sm shadow-xs transition-all cursor-pointer"
+            aria-label={t('btn_practice_call')}
+            className="inline-flex items-center gap-2 px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 active:scale-95 text-white font-semibold text-sm shadow-xs transition-all cursor-pointer"
           >
             <PhoneCall className="w-4 h-4" />
-            <span>{t('btn_practice_call')}</span>
+            <span className="hidden sm:inline">{t('btn_practice_call')}</span>
           </button>
         )}
 
