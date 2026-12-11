@@ -14,6 +14,7 @@ import {
   UserPlus, CheckCircle2, ChevronRight, BarChart3, Clock, Sparkles, Award
 } from 'lucide-react';
 import AdminUserManager from '../AdminUserManager';
+import QuizTeamProgress from '../quiz/QuizTeamProgress';
 
 interface AdminBossViewProps {
   onNavigateToPractice?: () => void;
@@ -452,6 +453,9 @@ export default function AdminBossView({ onNavigateToPractice }: AdminBossViewPro
             )}
           </div>
         </div>
+
+        {/* Avance del Study Quiz por asesor (filtros y CSV) */}
+        <QuizTeamProgress />
 
       </div>
 
