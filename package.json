@@ -11,7 +11,8 @@
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
     "test": "vitest run",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "kb:translate": "tsx scripts/translate-kb.ts"
   },
   "engines": {
     "node": ">=20.0.0"
