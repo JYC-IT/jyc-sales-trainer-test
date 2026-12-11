@@ -88,6 +88,24 @@ function choiceOptions(correct: string, distractors: string[], seed: string): Op
   return seededShuffle([correct, ...distractors].map(option), `${seed}:opts`);
 }
 
+const STOP_WORDS = new Set(['and', 'the', 'for', 'with', 'of', 'to', 'in', 'on']);
+
+/** Palabras clave de una categoría (minúsculas, sin signos, más de 3 letras, sin conectores). */
+function keywords(category: string): Set<string> {
+  return new Set(
+    category
+      .toLowerCase()
+      .split(/[^a-z0-9]+/)
+      .filter((word) => word.length > 3 && !STOP_WORDS.has(word))
+  );
+}
+
+/** Dos categorías son "parecidas" si comparten alguna palabra clave (p. ej. "X-Ray Tube" y "Tube Health"). */
+export function categoriesOverlap(a: string, b: string): boolean {
+  const first = keywords(a);
+  return [...keywords(b)].some((word) => first.has(word));
+}
+
 function dealBreakerQuestions(m: KbModality, others: KbModality[]): ChoiceQuestion[] {
   const categories = unique(m.purchase_questions.map((q) => q.category));
   const otherDeal = unique(others.flatMap((o) => o.purchase_questions.filter((q) => q.criticality === DEAL_BREAKER).map((q) => q.category)));
@@ -96,14 +114,12 @@ function dealBreakerQuestions(m: KbModality, others: KbModality[]): ChoiceQuesti
   return m.purchase_questions
     .filter((q) => q.criticality === DEAL_BREAKER)
     .map((q) => {
-      const asked = categories.filter((c) => c !== q.category);
+      // Evita pistas contradictorias: no se listan como "ya preguntadas" categorías parecidas a la faltante
+      const asked = categories.filter((c) => c !== q.category && !categoriesOverlap(c, q.category));
       const exclude = new Set([...asked, q.category]);
-      const distractors = pickDistractors(
-        q.category,
-        otherDeal.filter((c) => !exclude.has(c)),
-        otherAny.filter((c) => !exclude.has(c)),
-        `${m.id}:${q.category}`
-      );
+      // Y los distractores no pueden parecerse a la respuesta correcta (sería ambiguo)
+      const usable = (list: string[]) => list.filter((c) => !exclude.has(c) && !categoriesOverlap(c, q.category));
+      const distractors = pickDistractors(q.category, usable(otherDeal), usable(otherAny), `${m.id}:${q.category}`);
       const id = `${m.id}.deal-breaker.${shortHash(q.question)}`;
       return {
         id,
@@ -116,7 +132,7 @@ function dealBreakerQuestions(m: KbModality, others: KbModality[]): ChoiceQuesti
         explanation: q.why_it_matters,
       };
     })
-    .filter((q) => q.options.length >= 3);
+    .filter((q) => q.options.length >= 3 && q.askedCategories.length >= 2);
 }
 
 function whyQuestions(m: KbModality, others: KbModality[]): ChoiceQuestion[] {

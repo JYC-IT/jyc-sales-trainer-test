@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { loadKnowledgeBase } from './knowledgeBase';
-import { buildModalityPool, LESSON_SIZE, seededRandom, seededShuffle, selectLessonQuestions } from './questionBank';
+import { buildModalityPool, categoriesOverlap, LESSON_SIZE, seededRandom, seededShuffle, selectLessonQuestions } from './questionBank';
 
 const kb = loadKnowledgeBase();
 
@@ -52,6 +52,23 @@ describe('buildModalityPool (Base Maestra real)', () => {
       expect(q.askedCategories).not.toContain(correct);
       q.options.filter((o) => o.id !== q.correctOptionId).forEach((o) => expect(q.askedCategories).not.toContain(o.text));
     });
+  });
+
+  it('en Deal-Breaker, ninguna opción ni tema preguntado se parece a la respuesta correcta (sin ambigüedad)', () => {
+    const all = kb.modalities.flatMap((m) => buildModalityPool(kb, m.id)).filter((q) => q.type === 'deal-breaker');
+    expect(all.length).toBeGreaterThan(0);
+    all.forEach((q) => {
+      if (q.type !== 'deal-breaker') return;
+      const correct = q.options.find((o) => o.id === q.correctOptionId)!.text;
+      q.options.filter((o) => o.id !== q.correctOptionId).forEach((o) => expect(categoriesOverlap(o.text, correct), `${o.text} ~ ${correct}`).toBe(false));
+      q.askedCategories.forEach((c) => expect(categoriesOverlap(c, correct), `${c} ~ ${correct}`).toBe(false));
+    });
+  });
+
+  it('categoriesOverlap detecta palabras clave compartidas e ignora conectores y palabras cortas', () => {
+    expect(categoriesOverlap('X-Ray Tube', 'Tube Health')).toBe(true);
+    expect(categoriesOverlap('Software and Options', 'Gantry and Table')).toBe(false); // "and" es conector
+    expect(categoriesOverlap('RF', 'CT')).toBe(false);
   });
 
   it('devuelve vacío para una modalidad inexistente', () => {
