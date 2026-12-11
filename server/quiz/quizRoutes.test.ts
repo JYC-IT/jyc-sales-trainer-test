@@ -47,20 +47,18 @@ afterAll(() => new Promise<void>((resolve) => server.close(() => resolve())));
 const call = (path: string, user?: string, init: RequestInit = {}) =>
   fetch(`${base}${path}`, { ...init, headers: { 'content-type': 'application/json', ...(user ? { 'x-user': user } : {}) } });
 
-describe('permisos por rol', () => {
-  it.each([
-    '/api/quiz/lessons',
-    '/api/quiz/lessons/ct',
-    '/api/quiz/progress/me',
-    '/api/quiz/ranking',
-    '/api/quiz/progress/team',
-    '/api/quiz/progress/team.csv',
-  ])('sin sesión devuelve 401 en %s', async (path) => {
-    expect((await call(path)).status).toBe(401);
-  });
+const post = (path: string, user: string | undefined, body: unknown = {}) => call(path, user, { method: 'POST', body: JSON.stringify(body) });
 
-  it('sin sesión no se puede enviar un intento', async () => {
-    expect((await call('/api/quiz/attempts', undefined, { method: 'POST', body: '{}' })).status).toBe(401);
+describe('permisos por rol', () => {
+  it.each(['/api/quiz/lessons', '/api/quiz/progress/me', '/api/quiz/ranking', '/api/quiz/progress/team', '/api/quiz/progress/team.csv'])(
+    'sin sesión devuelve 401 en GET %s',
+    async (path) => {
+      expect((await call(path)).status).toBe(401);
+    }
+  );
+
+  it.each(['/api/quiz/lessons/ct/start', '/api/quiz/sessions/x/answer', '/api/quiz/sessions/x/finish'])('sin sesión devuelve 401 en POST %s', async (path) => {
+    expect((await post(path, undefined)).status).toBe(401);
   });
 
   it.each(['/api/quiz/progress/team', '/api/quiz/progress/team.csv'])('un asesor recibe 403 en %s', async (path) => {
@@ -68,45 +66,57 @@ describe('permisos por rol', () => {
   });
 
   it('el supervisor accede al progreso del equipo y al CSV', async () => {
-    const team = await call('/api/quiz/progress/team', 'paula');
-    expect(team.status).toBe(200);
+    expect((await call('/api/quiz/progress/team', 'paula')).status).toBe(200);
     const csv = await call('/api/quiz/progress/team.csv', 'paula');
     expect(csv.status).toBe(200);
     expect(csv.headers.get('content-type')).toContain('text/csv');
     expect(csv.headers.get('content-disposition')).toContain('attachment');
   });
+
+  it('el supervisor recibe 400 con filtros inválidos', async () => {
+    expect((await call('/api/quiz/progress/team?modality=zzz', 'paula')).status).toBe(400);
+  });
 });
 
 describe('flujo del asesor', () => {
-  it('lista lecciones, obtiene preguntas sin respuestas, envía un intento y ve solo su progreso', async () => {
+  it('inicia, responde pregunta a pregunta, cierra y ve solo su progreso', async () => {
     const lessons = await (await call('/api/quiz/lessons?lang=en', 'ana')).json();
     expect(lessons.lessons).toHaveLength(11);
 
-    const lessonRes = await call('/api/quiz/lessons/ct?lang=en', 'ana');
-    const lesson = await lessonRes.json();
-    expect(JSON.stringify(lesson)).not.toMatch(/correct|explanation/);
+    const startRes = await post('/api/quiz/lessons/ct/start?lang=en', 'ana');
+    expect(startRes.status).toBe(201);
+    const started = await startRes.json();
+    expect(JSON.stringify(started)).not.toMatch(/correct|explanation/);
 
     const pool = new Map(buildModalityPool(kb, 'ct').map((q) => [q.id, q]));
-    const answers = lesson.questions.map((q: { id: string }) => {
+    for (const q of started.questions as { id: string }[]) {
       const full = pool.get(q.id)!;
-      return full.type === 'order' ? { questionId: q.id, order: full.correctOrder } : { questionId: q.id, selectedOptionId: full.correctOptionId };
-    });
+      const body = full.type === 'order' ? { questionId: q.id, order: full.correctOrder } : { questionId: q.id, selectedOptionId: full.correctOptionId };
+      const res = await post(`/api/quiz/sessions/${started.sessionId}/answer?lang=en`, 'ana', body);
+      expect(res.status).toBe(200);
+      expect((await res.json()).correct).toBe(true);
+    }
 
-    const submit = await call('/api/quiz/attempts?lang=en', 'ana', { method: 'POST', body: JSON.stringify({ lessonId: 'ct', durationSeconds: 90, answers }) });
-    expect(submit.status).toBe(201);
-    expect((await submit.json()).xpEarned).toBeGreaterThan(0);
+    const finish = await post(`/api/quiz/sessions/${started.sessionId}/finish`, 'ana');
+    expect(finish.status).toBe(200);
+    expect((await finish.json()).xpEarned).toBeGreaterThan(0);
 
     expect((await (await call('/api/quiz/progress/me', 'ana')).json()).attempts).toBe(1);
     expect((await (await call('/api/quiz/progress/me', 'luis')).json()).attempts).toBe(0);
   });
 
-  it('devuelve 404 para una lección inexistente y 400 para un intento inválido', async () => {
-    expect((await call('/api/quiz/lessons/nope', 'ana')).status).toBe(404);
-    const bad = await call('/api/quiz/attempts', 'ana', { method: 'POST', body: JSON.stringify({ lessonId: 'ct', durationSeconds: 5, answers: 'x' }) });
-    expect(bad.status).toBe(400);
-  });
+  it('devuelve 404 para lección o sesión ajena/inexistente, 409 al repetir y 400 con datos inválidos', async () => {
+    expect((await post('/api/quiz/lessons/nope/start', 'ana')).status).toBe(404);
 
-  it('el supervisor recibe 400 con filtros inválidos', async () => {
-    expect((await call('/api/quiz/progress/team?modality=zzz', 'paula')).status).toBe(400);
+    const started = await (await post('/api/quiz/lessons/mri/start', 'ana')).json();
+    const qid = started.questions[0].id;
+    const optionId = started.questions[0].options[0].id;
+    const body = started.questions[0].type === 'order' ? { questionId: qid, order: started.questions[0].options.map((o: { id: string }) => o.id) } : { questionId: qid, selectedOptionId: optionId };
+
+    expect((await post(`/api/quiz/sessions/${started.sessionId}/answer`, 'luis', body)).status).toBe(404);
+    expect((await post(`/api/quiz/sessions/${started.sessionId}/answer`, 'ana', { questionId: qid, selectedOptionId: 'nope', order: 'x' })).status).toBe(400);
+    expect((await post(`/api/quiz/sessions/${started.sessionId}/answer`, 'ana', body)).status).toBe(200);
+    expect((await post(`/api/quiz/sessions/${started.sessionId}/answer`, 'ana', body)).status).toBe(409);
+    expect((await post(`/api/quiz/sessions/${started.sessionId}/finish`, 'ana')).status).toBe(400); // faltan preguntas
   });
 });

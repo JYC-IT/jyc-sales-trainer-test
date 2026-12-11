@@ -44,12 +44,17 @@ export function registerQuizRoutes(app: Express, deps: QuizRouteDeps): void {
     res.json({ lessons: service.listLessons(req.query.lang) });
   }));
 
-  app.get('/api/quiz/lessons/:lessonId', requireAuth, handle((req, res) => {
-    res.json(service.getLesson(req.params.lessonId, currentUser(req), req.query.lang, req.query.seed));
+  // Un intento = iniciar (preguntas sin respuestas) -> responder cada pregunta -> cerrar
+  app.post('/api/quiz/lessons/:lessonId/start', requireAuth, limiter, handle((req, res) => {
+    res.status(201).json(service.startLesson(req.params.lessonId, currentUser(req), req.query.lang, req.query.seed));
   }));
 
-  app.post('/api/quiz/attempts', requireAuth, limiter, handle(async (req, res) => {
-    res.status(201).json(await service.submitAttempt(currentUser(req), req.body, req.query.lang));
+  app.post('/api/quiz/sessions/:sessionId/answer', requireAuth, limiter, handle((req, res) => {
+    res.json(service.answerQuestion(currentUser(req), req.params.sessionId, req.body, req.query.lang));
+  }));
+
+  app.post('/api/quiz/sessions/:sessionId/finish', requireAuth, limiter, handle(async (req, res) => {
+    res.json(await service.finishSession(currentUser(req), req.params.sessionId));
   }));
 
   app.get('/api/quiz/progress/me', requireAuth, handle(async (req, res) => {

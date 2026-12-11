@@ -10,6 +10,8 @@ import type { QuizAnswerRow, QuizAttempt, QuizRepository } from './quizRepositor
 
 const MAX_DURATION_SECONDS = 2 * 60 * 60;
 const RANKING_SIZE = 10;
+const SESSION_TTL_MS = 2 * 60 * 60 * 1000;
+const MAX_OPEN_SESSIONS = 10;
 
 export class QuizError extends Error {
   constructor(public readonly status: number, message: string) {
@@ -146,6 +148,53 @@ export function createQuizService(deps: QuizDeps) {
     };
   }
 
+  interface Session {
+    id: string;
+    userId: string;
+    lessonId: string;
+    startedAt: number;
+    questions: QuizQuestion[];
+    graded: Map<string, GradedAnswer>;
+  }
+  const sessions = new Map<string, Session>();
+
+  /** Descarta sesiones vencidas y limita las abiertas por usuario (las más antiguas primero). */
+  function pruneSessions(userId: string) {
+    const cutoff = now() - SESSION_TTL_MS;
+    for (const [id, s] of sessions) if (s.startedAt < cutoff) sessions.delete(id);
+    const own = [...sessions.values()].filter((s) => s.userId === userId).sort((a, b) => a.startedAt - b.startedAt);
+    own.slice(0, Math.max(0, own.length - (MAX_OPEN_SESSIONS - 1))).forEach((s) => sessions.delete(s.id));
+  }
+
+  /** Devuelve la sesión solo si es del usuario; si no, 404 (no revela si existe). */
+  function ownedSession(user: QuizUser, sessionId: string): Session {
+    const session = sessions.get(sessionId);
+    if (!session || session.userId !== user.id || session.startedAt < now() - SESSION_TTL_MS) {
+      throw new QuizError(404, 'El intento no existe o expiró. Empieza la lección de nuevo.');
+    }
+    return session;
+  }
+
+  async function recordAttempt(user: QuizUser, lessonId: string, graded: GradedAnswer[], durationSeconds: number): Promise<AttemptResult> {
+    const score = graded.filter((g) => g.correct).length;
+    const total = graded.length;
+    const createdAt = now();
+    const today = toBogotaDate(createdAt);
+
+    const previous = await deps.repo.listAttempts({ userId: user.id });
+    // Solo el primer intento de cada lección por día otorga XP (evita sondear respuestas y repetir)
+    const alreadyAttemptedToday = previous.some((a) => a.lessonId === lessonId && toBogotaDate(a.createdAt) === today);
+    const { xp, reason } = calculateQuizXP(score, total, alreadyAttemptedToday);
+
+    const attempt: QuizAttempt = { id: newId(), userId: user.id, lessonId, modality: lessonId, score, total, durationSeconds, xpEarned: xp, createdAt };
+    const rows: QuizAnswerRow[] = graded.map((g) => ({ attemptId: attempt.id, questionId: g.questionId, selected: g.selected, correct: g.correct }));
+    await deps.repo.saveAttempt(attempt, rows);
+
+    const calls = (await deps.callActivity()).filter((c) => c.userId === user.id);
+    const stats = userStats([...previous, attempt], calls);
+    return { attemptId: attempt.id, score, total, accuracy: percent(score, total), xpEarned: xp, xpReason: reason, ...stats, results: graded, ranking: await buildRanking(user.id) };
+  }
+
   async function buildRanking(currentUserId: string): Promise<RankingEntry[]> {
     const [users, attempts, calls] = await Promise.all([deps.listUsers(), deps.repo.listAttempts(), deps.callActivity()]);
     const rows = users
@@ -175,82 +224,69 @@ export function createQuizService(deps: QuizDeps) {
       }));
     },
 
-    getLesson(lessonId: string, user: QuizUser, langInput?: unknown, seedInput?: unknown) {
+    /**
+     * Inicia un intento: el servidor elige las preguntas, guarda la sesión y entrega las preguntas
+     * SIN respuestas. Cada pregunta se responde una sola vez y el servidor mide la duración.
+     */
+    startLesson(lessonId: string, user: QuizUser, langInput?: unknown, seedInput?: unknown) {
       const kb = deps.loadKb();
       const modality = modalityOf(kb, lessonId);
       if (!modality) throw new QuizError(404, 'Lección no encontrada.');
 
-      const seed = typeof seedInput === 'string' && SEED_RE.test(seedInput) ? seedInput : `${user.id}:${toBogotaDate(now())}`;
+      const seed = typeof seedInput === 'string' && SEED_RE.test(seedInput) ? seedInput : `${user.id}:${toBogotaDate(now())}:${newId()}`;
       const tr = makeTranslator(parseLang(langInput));
       const buyers = modality.typical_buyers;
-      const questions: LessonQuestion[] = selectLessonQuestions(buildModalityPool(kb, lessonId), `${lessonId}:${seed}`).map((q) => ({
+      const selected = selectLessonQuestions(buildModalityPool(kb, lessonId), `${lessonId}:${seed}`);
+      const questions: LessonQuestion[] = selected.map((q) => ({
         ...toPublicQuestion(q, tr),
         buyerType: buyers.length ? tr(buyers[parseInt(shortHash(q.id), 16) % buyers.length]) : '',
       }));
 
+      pruneSessions(user.id);
+      const sessionId = newId();
+      sessions.set(sessionId, { id: sessionId, userId: user.id, lessonId, startedAt: now(), questions: selected, graded: new Map() });
+
       return {
+        sessionId,
         lesson: { id: modality.id, name: modality.name, fullName: tr(modality.full_name), tagline: tr(modality.tagline), accent: modality.accent },
         questions,
       };
     },
 
-    async submitAttempt(user: QuizUser, body: unknown, langInput?: unknown): Promise<AttemptResult> {
-      const input = (typeof body === 'object' && body !== null ? body : {}) as Record<string, unknown>;
-      const kb = deps.loadKb();
+    /** Responde y califica UNA pregunta de la sesión (queda bloqueada: no se puede volver a intentar). */
+    answerQuestion(user: QuizUser, sessionId: string, body: unknown, langInput?: unknown): GradedAnswer {
+      const session = ownedSession(user, sessionId);
+      const answer = (typeof body === 'object' && body !== null ? body : {}) as SubmittedAnswer;
+      const question = typeof answer.questionId === 'string' ? session.questions.find((q) => q.id === answer.questionId) : undefined;
+      if (!question) throw new QuizError(400, 'La pregunta no pertenece a este intento.');
+      if (session.graded.has(question.id)) throw new QuizError(409, 'Esta pregunta ya fue respondida.');
 
-      const lessonId = typeof input.lessonId === 'string' ? input.lessonId : '';
-      const modality = modalityOf(kb, lessonId);
+      const check = validateAnswerShape(question, answer);
+      if ('error' in check) throw new QuizError(400, check.error);
+
+      const tr = makeTranslator(parseLang(langInput));
+      const result = gradeAnswer(question, answer);
+      result.explanation = question.type === 'order'
+        ? question.steps.map((s, i) => `${i + 1}. ${tr(s.text)}: ${tr(s.detail)}`).join(' ')
+        : tr(question.explanation);
+      session.graded.set(question.id, result);
+      return result;
+    },
+
+    /** Cierra el intento: exige todas las preguntas respondidas, calcula XP/racha/liga y guarda. */
+    async finishSession(user: QuizUser, sessionId: string): Promise<AttemptResult> {
+      const session = ownedSession(user, sessionId);
+      const pending = session.questions.filter((q) => !session.graded.has(q.id)).length;
+      if (pending > 0) throw new QuizError(400, `Faltan ${pending} preguntas por responder.`);
+
+      const kb = deps.loadKb();
+      const modality = modalityOf(kb, session.lessonId);
       if (!modality) throw new QuizError(400, 'Lección inválida.');
 
-      const duration = input.durationSeconds;
-      if (typeof duration !== 'number' || !Number.isInteger(duration) || duration < 0 || duration > MAX_DURATION_SECONDS) {
-        throw new QuizError(400, 'Duración inválida.');
-      }
-
-      const submitted = input.answers;
-      if (!Array.isArray(submitted) || submitted.length < 1 || submitted.length > LESSON_SIZE) {
-        throw new QuizError(400, `Debes enviar entre 1 y ${LESSON_SIZE} respuestas.`);
-      }
-
-      const pool = new Map<string, QuizQuestion>(buildModalityPool(kb, lessonId).map((q) => [q.id, q]));
-      const seen = new Set<string>();
-      const tr = makeTranslator(parseLang(langInput));
-      const graded: GradedAnswer[] = [];
-
-      for (const raw of submitted) {
-        const answer = (typeof raw === 'object' && raw !== null ? raw : {}) as SubmittedAnswer;
-        const question = typeof answer.questionId === 'string' ? pool.get(answer.questionId) : undefined;
-        if (!question) throw new QuizError(400, 'Hay una pregunta que no pertenece a la lección.');
-        if (seen.has(question.id)) throw new QuizError(400, 'Hay preguntas repetidas.');
-        seen.add(question.id);
-
-        const check = validateAnswerShape(question, answer);
-        if ('error' in check) throw new QuizError(400, check.error);
-
-        const result = gradeAnswer(question, answer);
-        result.explanation = question.type === 'order'
-          ? question.steps.map((s, i) => `${i + 1}. ${tr(s.text)}: ${tr(s.detail)}`).join(' ')
-          : tr(question.explanation);
-        graded.push(result);
-      }
-
-      const score = graded.filter((g) => g.correct).length;
-      const total = graded.length;
-      const createdAt = now();
-      const today = toBogotaDate(createdAt);
-
-      const previous = await deps.repo.listAttempts({ userId: user.id });
-      const alreadyAwardedToday = previous.some((a) => a.lessonId === lessonId && a.xpEarned > 0 && toBogotaDate(a.createdAt) === today);
-      const { xp, reason } = calculateQuizXP(score, total, alreadyAwardedToday);
-
-      const attempt: QuizAttempt = { id: newId(), userId: user.id, lessonId, modality: modality.id, score, total, durationSeconds: duration, xpEarned: xp, createdAt };
-      const rows: QuizAnswerRow[] = graded.map((g) => ({ attemptId: attempt.id, questionId: g.questionId, selected: g.selected, correct: g.correct }));
-      await deps.repo.saveAttempt(attempt, rows);
-
-      const calls = (await deps.callActivity()).filter((c) => c.userId === user.id);
-      const stats = userStats([...previous, attempt], calls);
-
-      return { attemptId: attempt.id, score, total, accuracy: percent(score, total), xpEarned: xp, xpReason: reason, ...stats, results: graded, ranking: await buildRanking(user.id) };
+      sessions.delete(sessionId); // un intento se cierra una sola vez
+      const graded = session.questions.map((q) => session.graded.get(q.id) as GradedAnswer);
+      const durationSeconds = Math.min(MAX_DURATION_SECONDS, Math.max(0, Math.round((now() - session.startedAt) / 1000)));
+      return recordAttempt(user, modality.id, graded, durationSeconds);
     },
 
     async getMyProgress(user: QuizUser): Promise<MyProgress> {

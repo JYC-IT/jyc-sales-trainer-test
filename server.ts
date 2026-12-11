@@ -953,7 +953,7 @@ Devuelve ÚNICAMENTE un objeto JSON válido con este esquema:
   // ==========================================
   const quizLimiter = createRateLimiter({
     windowMs: 60 * 1000,
-    maxRequests: 30,
+    maxRequests: 120, // una lección usa ~10 peticiones (iniciar + 8 respuestas + cerrar)
     message: "Demasiados intentos de quiz en poco tiempo. Espera un momento."
   });
   registerQuizRoutes(app, {
