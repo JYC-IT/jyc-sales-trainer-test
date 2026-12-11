@@ -205,6 +205,7 @@ export interface Translations {
   quiz_result_accuracy: string;
   quiz_result_streak: string;
   quiz_days: string;
+  quiz_day_one: string;
   quiz_result_ranking: string;
   quiz_you: string;
   quiz_repeat_no_xp: string;
@@ -434,6 +435,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     quiz_result_accuracy: 'Accuracy',
     quiz_result_streak: 'Streak',
     quiz_days: '{n} business days',
+    quiz_day_one: '1 business day',
     quiz_result_ranking: 'Team ranking this week',
     quiz_you: 'You',
     quiz_repeat_no_xp: 'You already earned XP for this lesson today, so this attempt adds none.',
@@ -662,6 +664,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     quiz_result_accuracy: 'Precisión',
     quiz_result_streak: 'Racha',
     quiz_days: '{n} días hábiles',
+    quiz_day_one: '1 día hábil',
     quiz_result_ranking: 'Ranking semanal del equipo',
     quiz_you: 'Tú',
     quiz_repeat_no_xp: 'Hoy ya ganaste XP con esta lección, así que este intento no suma más.',

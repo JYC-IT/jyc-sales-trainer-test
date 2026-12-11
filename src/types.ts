@@ -3,7 +3,8 @@ export type Mode =
   | 'Live Call Simulation' 
   | 'History' 
   | 'Real Call Audit' 
-  | 'Coach' 
+  | 'Coach'
+  | 'Study Quiz'
   | 'Admin';
 
 export interface User {

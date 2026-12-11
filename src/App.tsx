@@ -16,6 +16,7 @@ import { useLanguage } from './i18n/LanguageContext';
 const LiveCall = lazy(() => import('./LiveCall'));
 const RealCallAudit = lazy(() => import('./RealCallAudit'));
 const HistoryDashboard = lazy(() => import('./HistoryDashboard'));
+const QuizView = lazy(() => import('./quiz/QuizView'));
 
 const MODE_TO_HASH: Record<Mode, string> = {
   'Inicio': '#inicio',
@@ -23,6 +24,7 @@ const MODE_TO_HASH: Record<Mode, string> = {
   'History': '#mis-llamadas',
   'Real Call Audit': '#auditar',
   'Coach': '#biblioteca',
+  'Study Quiz': '#quiz',
   'Admin': '#admin',
 };
 
@@ -36,6 +38,7 @@ const HASH_TO_MODE: Record<string, Mode> = {
   '#audit': 'Real Call Audit',
   '#biblioteca': 'Coach',
   '#coach': 'Coach',
+  '#quiz': 'Study Quiz',
   '#admin': 'Admin',
 };
 
@@ -322,6 +325,16 @@ export default function App() {
                   appendToHistory(score, evalData, contact, company, 'Audio Upload', opts)
                 } 
               />
+            </Suspense>
+          )}
+
+          {mode === 'Study Quiz' && (
+            <Suspense fallback={
+              <div className="flex-1 flex flex-col items-center justify-center space-y-3 bg-[#ECEAE5]">
+                <Loader2 className="w-8 h-8 animate-spin text-amber-600" />
+              </div>
+            }>
+              <QuizView onPracticeCall={() => handleSelectMode('Live Call Simulation')} />
             </Suspense>
           )}
 

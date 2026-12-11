@@ -3,7 +3,7 @@ import { Mode, User as UserType } from '../types';
 import { fetchCreditsShared } from '../services/api';
 import { useLanguage } from '../i18n/LanguageContext';
 import { 
-  Home, PhoneCall, BookOpen, UploadCloud, BarChart3, 
+  Home, PhoneCall, BookOpen, UploadCloud, BarChart3, GraduationCap,
   RefreshCw, X, Shield, User, LogOut, Zap, AlertTriangle
 } from 'lucide-react';
 
@@ -23,6 +23,7 @@ export interface NavItemConfig {
   shortTitle: string;
   description: string;
   adminOnly?: boolean;
+  isNew?: boolean;
   icon: React.ComponentType<{ className?: string }>;
 }
 
@@ -62,9 +63,17 @@ export const MODES_LIST: NavItemConfig[] = [
     description: 'Guiones paso a paso, manejo de objeciones y entrenador IA',
     icon: BookOpen,
   },
-  { 
-    id: 'Admin', 
-    label: 'Administración', 
+  {
+    id: 'Study Quiz',
+    label: 'Study Quiz',
+    shortTitle: 'Study Quiz',
+    description: 'Aprende equipos de imagen por modalidad con lecciones cortas',
+    isNew: true,
+    icon: GraduationCap,
+  },
+  {
+    id: 'Admin',
+    label: 'Administración',
     shortTitle: 'Vista para el Jefe',
     description: 'Ranking del equipo, métricas de práctica y usuarios',
     adminOnly: true,
@@ -92,6 +101,10 @@ const itemTranslations: Record<string, { en: { label: string; shortTitle: string
   'Coach': {
     en: { label: 'Library & Playbook', shortTitle: 'Library & Playbook', desc: 'Step-by-step objection handling, battlecards, and AI coach' },
     es: { label: 'Biblioteca y Playbook', shortTitle: 'Biblioteca y Playbook', desc: 'Guiones paso a paso, manejo de objeciones y entrenador IA' }
+  },
+  'Study Quiz': {
+    en: { label: 'Study Quiz', shortTitle: 'Study Quiz', desc: 'Learn imaging equipment by modality with short lessons' },
+    es: { label: 'Study Quiz', shortTitle: 'Study Quiz', desc: 'Aprende equipos de imagen por modalidad con lecciones cortas' }
   },
   'Admin': {
     en: { label: 'Administration', shortTitle: 'Executive Suite', desc: 'Executive podium, weekly XP rankings, and user accounts' },
@@ -228,8 +241,13 @@ export default function Sidebar({
                         : 'text-slate-400'
                   }`} />
                   <div className="min-w-0">
-                    <div className="text-sm font-semibold leading-tight">
-                      {itemTranslations[item.id]?.[language]?.label || item.label}
+                    <div className="text-sm font-semibold leading-tight flex items-center gap-2">
+                      <span>{itemTranslations[item.id]?.[language]?.label || item.label}</span>
+                      {item.isNew && (
+                        <span className={`text-[11px] font-bold leading-none px-1.5 py-1 rounded-md ${isActive ? 'bg-slate-950 text-amber-300' : 'bg-amber-400 text-slate-950'}`}>
+                          {t('quiz_new_badge')}
+                        </span>
+                      )}
                     </div>
                     <p className={`text-xs leading-normal mt-1 line-clamp-2 ${
                       isActive 
