@@ -22,6 +22,8 @@ interface LiveCallProps {
   currentUser?: UserType | null;
   recentHistory?: HistoryItem[];
   onNavigate?: (mode: Mode) => void;
+  /** Industria preseleccionada al abrir el simulador (p. ej. desde el Study Quiz). Opcional. */
+  initialIndustry?: string;
   onEvaluationComplete?: (
     score: number, 
     evaluation: any, 
@@ -45,7 +47,8 @@ const ElevenLabsCallView = ({
   currentUser,
   recentHistory = [],
   onNavigate,
-  onEvaluationComplete 
+  initialIndustry,
+  onEvaluationComplete
 }: LiveCallProps) => {
   const { language: uiLang } = useLanguage();
   const [transcripts, setTranscripts] = useState<TranscriptItem[]>([]);
@@ -61,7 +64,9 @@ const ElevenLabsCallView = ({
   // Configuration States
   const [difficulty, setDifficulty] = useState<CallDifficulty>('friendly');
   const [language, setLanguage] = useState<'English' | 'Spanish'>('English');
-  const [industry, setIndustry] = useState<string>('concrete');
+  const [industry, setIndustry] = useState<string>(
+    initialIndustry && SCENARIOS.some((s) => s.id === initialIndustry) ? initialIndustry : 'concrete'
+  );
   const [contactName, setContactName] = useState('Charles');
   const [companyName, setCompanyName] = useState('Northern Quarries');
   const [noiseSuppressionEnabled, setNoiseSuppressionEnabled] = useState(true);

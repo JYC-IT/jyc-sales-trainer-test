@@ -52,6 +52,8 @@ export default function App() {
   const [mode, setMode] = useState<Mode>(getModeFromHash);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [voiceEnabled, setVoiceEnabled] = useState(false);
+  // Industria que el Study Quiz pide preseleccionar en el simulador (se limpia al salir de él)
+  const [practiceIndustry, setPracticeIndustry] = useState<string | undefined>(undefined);
 
   // User Authentication State
   const [currentUser, setCurrentUser] = useState<UserType | null>(() => {
@@ -90,6 +92,10 @@ export default function App() {
     window.addEventListener('hashchange', handleHashChange);
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
+
+  useEffect(() => {
+    if (mode !== 'Live Call Simulation') setPracticeIndustry(undefined);
+  }, [mode]);
 
   const handleSelectMode = (newMode: Mode) => {
     setMode(newMode);
@@ -285,7 +291,8 @@ export default function App() {
                 currentUser={currentUser}
                 recentHistory={history}
                 onNavigate={handleSelectMode}
-                onEvaluationComplete={(score, evalData, contact, company, opts) => 
+                initialIndustry={practiceIndustry}
+                onEvaluationComplete={(score, evalData, contact, company, opts) =>
                   appendToHistory(score, evalData, contact, company, 'Live Call', opts)
                 } 
               />
@@ -334,7 +341,13 @@ export default function App() {
                 <Loader2 className="w-8 h-8 animate-spin text-amber-600" />
               </div>
             }>
-              <QuizView onPracticeCall={() => handleSelectMode('Live Call Simulation')} />
+              <QuizView
+                onPracticeCall={() => {
+                  // Todas las modalidades del quiz son de equipos médicos (JYC Medical)
+                  setPracticeIndustry('medical');
+                  handleSelectMode('Live Call Simulation');
+                }}
+              />
             </Suspense>
           )}
 
