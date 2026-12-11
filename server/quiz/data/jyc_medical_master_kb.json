@@ -1,0 +1,2153 @@
+{
+  "metadata": {
+    "title": "JYC Medical Knowledge Base — Master Dataset",
+    "source": "https://sites.google.com/jycmedical.com/jycmedicalknowledgebase/home",
+    "extracted_at": "2026-12-11",
+    "business_unit": "JYC Medical",
+    "counts": {
+      "modalities": 11,
+      "purchase_questions": 55,
+      "oems": 19,
+      "product_families": 96,
+      "dealers_and_partners": 13
+    }
+  },
+  "modalities": [
+    {
+      "accent": "#1d4ed8",
+      "clinical_uses": [
+        "Emergency trauma, internal bleeding & stroke triage",
+        "Chest, abdomen, pelvis & lung cancer screening",
+        "Cardiac CT angiography (coronary arteries — requires 64+ slices)",
+        "Radiation therapy (RT) wide-bore tumor planning"
+      ],
+      "full_name": "Computed Tomography (CT Scanner)",
+      "how_it_works": [
+        {
+          "detail": "An X-ray tube spins rapidly around the patient inside the donut-shaped gantry while the table moves smoothly through the bore.",
+          "step": "1. Rotating X-Ray Tube"
+        },
+        {
+          "detail": "Opposite the tube, rows of digital detectors measure how much X-ray passed through bone, air, and tissue from hundreds of angles.",
+          "step": "2. Multi-Row Detector"
+        },
+        {
+          "detail": "Computers (and modern AI/Deep Learning) stack the signals into crisp 2D slices and 3D anatomical views in seconds.",
+          "step": "3. Slice Reconstruction"
+        }
+      ],
+      "id": "ct",
+      "jyc_insider_tips": [
+        "GE commands ~60% US CT share and uses air-cooled tubes — much easier for outpatient centers than Siemens/Philips water-cooled tubes.",
+        "Target 16-slice minimum and 64-slice preferred; focus on ~7-year-old commoditized models and avoid systems >20 years old.",
+        "Tube life is unpredictable (like an LED bulb) — always verify exact tube DOM/counts and confirm whether it is OEM or re-oiled/third-party.",
+        "Watch cosmetic condition: 10-year-old GE plastic covers turn yellow — plan to paint/refurbish or disclose upfront to avoid renegotiation.",
+        "Typical JYC margin benchmarks: $20k–$30k broker-to-broker (~$25k average), $50k–$60k on mobile CTs."
+      ],
+      "key_jargon": [
+        {
+          "meaning": "How many anatomical slices are captured per rotation. 16-slice is basic/budget; 64–128 slice is the US workhorse standard; 256+ is high-end cardiac/neuro.",
+          "term": "Slice Count (16, 64, 128, 256, 320/640)"
+        },
+        {
+          "meaning": "The #1 wear item on a CT — like mileage on a car engine. Replacement OEM tubes cost $40k–$150k+, so tube life heavily drives purchase price.",
+          "term": "X-Ray Tube Usage (Scan Secs / mAs)"
+        },
+        {
+          "meaning": "The diameter of the donut opening. Standard is 70–72 cm; 80–85 cm wide-bore units are prized for bariatric patients and oncology RT planning.",
+          "term": "Bore Size (70 cm vs. 80–85 cm Wide Bore)"
+        },
+        {
+          "meaning": "Premium technologies (Siemens SOMATOM Force/NAEOTOM, Philips Spectral 7500, GE Revolution Apex/Photonova) that separate tissue materials and cut dose.",
+          "term": "Dual-Source / Spectral / Photon-Counting"
+        },
+        {
+          "meaning": "High-power CTs often require an external water chiller; air-cooled CTs are simpler and cheaper to site.",
+          "term": "Air-Cooled vs. Water-Cooled"
+        }
+      ],
+      "name": "CT",
+      "purchase_questions": [
+        {
+          "category": "X-Ray Tube",
+          "criticality": "Deal-Breaker",
+          "question": "What is the exact X-ray tube model, installation date (DOM), and current scan seconds / mAs / exam count?",
+          "why_it_matters": "The X-ray tube is the #1 cost driver on any pre-owned CT. A dying or high-count tube can require a $40k–$150k+ replacement immediately after purchase."
+        },
+        {
+          "category": "Tube Health",
+          "criticality": "Deal-Breaker",
+          "question": "Has the tube had any history of arcing, rotor noise, or oil leaks, and is it OEM or third-party replacement?",
+          "why_it_matters": "Arcing or oil leaks signal imminent tube failure; third-party tubes can affect OEM service eligibility and resale value."
+        },
+        {
+          "category": "Detector & Slices",
+          "criticality": "Deal-Breaker",
+          "question": "What is the true physical detector row count vs. reconstructed slice count, and can you share recent water-phantom QC scans?",
+          "why_it_matters": "Ring artifacts, dead detector modules, or DAS (Data Acquisition System) errors are extremely expensive to repair."
+        },
+        {
+          "category": "Software & Options",
+          "criticality": "High Impact",
+          "question": "What software version is installed, and which clinical licenses are active (Iterative/AI Recon, Cardiac ECG gating, Dual-Energy, MAR, Perfusion)?",
+          "why_it_matters": "Deep learning recon (TrueFidelity, Precise Image, AiCE) and cardiac/spectral licenses dramatically increase US buyer demand and resale price."
+        },
+        {
+          "category": "Gantry & Table",
+          "criticality": "High Impact",
+          "question": "What is the bore diameter, table weight limit (bariatric rating), and is a contrast power injector included?",
+          "why_it_matters": "Wide-bore (80+ cm) and bariatric tables command premium prices, and included injectors (Bayer Medrad / Bracco) add immediate value."
+        },
+        {
+          "category": "Cooling & Infrastructure",
+          "criticality": "Standard",
+          "question": "Is the system air-cooled or water-cooled (chiller included?), and is a UPS / workstation console included?",
+          "why_it_matters": "Missing chillers or consoles add unexpected sourcing costs and delay customer installation."
+        }
+      ],
+      "tagline": "Fast 3D X-ray cross-sectional imaging — the workhorse of every ER, hospital, and outpatient imaging center.",
+      "typical_buyers": [
+        "Hospitals & Trauma Centers",
+        "Outpatient Imaging Centers",
+        "Urgent Care & Freestanding ERs",
+        "Oncology / Radiation Therapy Clinics",
+        "Mobile CT Trailer Operators"
+      ],
+      "what_it_is_for": "CT scanners rapidly create detailed 3D cross-sectional ('slice') images of bones, blood vessels, lungs, brain, and soft tissues. Because a scan takes seconds instead of 30+ minutes, CT is the #1 emergency diagnostic tool for trauma, stroke, chest pain, cancer staging, and routine outpatient radiology."
+    },
+    {
+      "accent": "#7c3aed",
+      "clinical_uses": [
+        "Brain, spine & neurological disorders (MS, tumors, disc herniation)",
+        "Orthopedic & sports medicine (ACL tears, rotator cuff, cartilage)",
+        "Abdominal, pelvic, prostate & breast imaging",
+        "Cardiac MRI & vascular angiography"
+      ],
+      "full_name": "Magnetic Resonance Imaging (MRI)",
+      "how_it_works": [
+        {
+          "detail": "A powerful magnet (usually 1.5 Tesla or 3.0 Tesla, cooled by liquid helium near -269°C) aligns hydrogen protons in the patient's body.",
+          "step": "1. Superconducting Magnet"
+        },
+        {
+          "detail": "Specialized anatomical coils send radio pulses that briefly knock protons out of alignment, then listen to the faint signals as they relax.",
+          "step": "2. Radiofrequency (RF) Pulses & Coils"
+        },
+        {
+          "detail": "Fast-switching gradient coils pinpoint exact 3D locations, turning those RF signals into ultra-detailed soft-tissue images.",
+          "step": "3. Gradient Spatial Mapping"
+        }
+      ],
+      "id": "mri",
+      "jyc_insider_tips": [
+        "Liquid helium jumped from ~$4/L to ~$24/L (1,500–2,000L tank). Post-1998 zero boil-off magnets should lose 0% normally — 30–40%/yr or 'we don't know our helium level' is a major red flag!",
+        "Walk away from 'warm' (72°F) magnets sitting unpowered in non-cryo warehouses (re-cooling takes ~3,000L N2 + 2,000L He). Max safe unpowered cryo transit is 1–2 days.",
+        "Field Inspection Must-Dos: Pull the top magnet cover for ice/puddles, check coldhead age (Sumitomo/Leybold/APD = 2–3 yr life) & compressor (3–5 yr), inspect dusty equipment-room filters, and avoid massive 5,000-lb rooftop chillers.",
+        "De-Install Golden Rule: Run full test scans, back up software & verify PACS transfer, UNPLUG the Ethernet cable from the wall (stops OEM remote option-stripping!), and color-code every cabinet cable.",
+        "OEM Rules: GE 12x+/16x/23x share interchangeable parts (safest US bet). Siemens parts are NOT interchangeable across models (avoid Symphony/Harmony/Concerto; use Siemens' free 24-hr install key). Require a 30-day minimum end-user warranty."
+      ],
+      "key_jargon": [
+        {
+          "meaning": "Measured in Tesla (T). 1.5T is the reliable workhorse; 3.0T is higher-resolution for neuro/MSK/research; 0.55T (Siemens Free.Max) is modern low-field wide-bore.",
+          "term": "Field Strength (0.55T, 1.5T, 3.0T)"
+        },
+        {
+          "meaning": "70 cm wide-bore MRIs command significantly higher US demand because they reduce patient claustrophobia and fit larger patients.",
+          "term": "Bore Size (60 cm vs. 70 cm Wide-Bore)"
+        },
+        {
+          "meaning": "Conventional MRIs hold ~1,500–2,000L of liquid helium kept cold by a coldhead & compressor. Low helium or high boil-off means expensive cryogenic repairs.",
+          "term": "Helium Level & Boil-Off / Coldhead"
+        },
+        {
+          "meaning": "Modern sealed magnets using <7L of helium with no quench vent pipe — huge selling point for easy siting and lower operating cost.",
+          "term": "Helium-Free / Sealed (BlueSeal, DryCool, Freelium)"
+        },
+        {
+          "meaning": "Specialized receiver antennas placed around the body part being scanned. Missing or broken coils quickly add $10k–$60k+ to replacement costs.",
+          "term": "RF Coils (Head, Spine, Body, Knee, Breast)"
+        }
+      ],
+      "name": "MRI",
+      "purchase_questions": [
+        {
+          "category": "Magnet & Cryogenics",
+          "criticality": "Deal-Breaker",
+          "question": "Is the magnet currently cold and at field, ramped down, or warm? What is the current helium level (%) and boil-off rate?",
+          "why_it_matters": "A warm magnet or vacuum leak can cost tens of thousands to re-cool and re-shim — or render the magnet unusable."
+        },
+        {
+          "category": "Coldhead & Quench",
+          "criticality": "Deal-Breaker",
+          "question": "When were the coldhead and compressor last replaced (hours?), and has the magnet ever had an unplanned quench?",
+          "why_it_matters": "Coldheads are wear items (~15k–25k hours) and unplanned quenches can stress internal coils and require costly cryogenic servicing."
+        },
+        {
+          "category": "Software & Licenses",
+          "criticality": "Deal-Breaker",
+          "question": "What exact software level is installed (e.g., GE DV/AIR Recon DL, Siemens XA/VE, Philips R5/R11), and are all licenses permanent (not demo/temporary)?",
+          "why_it_matters": "OEM software re-licensing and transfer restrictions can block buyers or add huge unexpected fees."
+        },
+        {
+          "category": "Bore & Gradients",
+          "criticality": "High Impact",
+          "question": "What is the bore size (60 cm vs. 70 cm), gradient strength (mT/m & slew rate), and RF channel count (16, 32, 48, 64+ ch)?",
+          "why_it_matters": "70 cm wide-bore and higher channel counts command far stronger US market pricing and faster resale."
+        },
+        {
+          "category": "Coils Inventory",
+          "criticality": "High Impact",
+          "question": "Can you provide the exact list, part numbers, and working condition of every included RF coil (Head/Neck, Spine, Body, Knee, Shoulder, Breast, Flex)?",
+          "why_it_matters": "Missing or damaged coils easily add $10k–$60k+ to make the system turnkey for a buyer."
+        },
+        {
+          "category": "Site & De-Install",
+          "criticality": "High Impact",
+          "question": "Is the chiller included, what is the rigging/crane removal path (wall knockout needed?), and who covers ramp-down and cryo-preservation?",
+          "why_it_matters": "MRI de-installation requires specialized rigging, helium ramp-down, and crane planning — logistics costs can make or break deal margins."
+        }
+      ],
+      "tagline": "Zero-radiation soft-tissue imaging using powerful superconducting magnets — highest capital value & technical complexity.",
+      "typical_buyers": [
+        "Hospitals & Academic Medical Centers",
+        "Outpatient Imaging Networks (RadNet, SimonMed, etc.)",
+        "Orthopedic & Sports Medicine Groups",
+        "Neurology & Spine Centers",
+        "Mobile MRI Rental Providers"
+      ],
+      "what_it_is_for": "MRI uses a powerful magnetic field and radio waves (zero ionizing radiation) to produce unmatched detail of soft tissues — brain, spine, ligaments, cartilage, organs, and tumors. It is the gold standard for neurology, orthopedics, oncology, and musculoskeletal (MSK) diagnosis."
+    },
+    {
+      "accent": "#db2777",
+      "clinical_uses": [
+        "Oncology cancer staging, metastasis detection & treatment tracking",
+        "Prostate cancer (PSMA) & Theranostics",
+        "Neurology (Alzheimer's amyloid plaques, epilepsy, dementia)",
+        "Cardiac viability & myocardial perfusion"
+      ],
+      "full_name": "Positron Emission Tomography / CT (PET/CT)",
+      "how_it_works": [
+        {
+          "detail": "The patient receives a small dose of radiotracer (most commonly F-18 FDG) that accumulates in metabolically active cells like tumors.",
+          "step": "1. Radiotracer Injection"
+        },
+        {
+          "detail": "A ring of scintillation crystals (LSO, LYSO, or BGO) + digital SiPM or analog PMT sensors detects pairs of gamma rays emitted from the body.",
+          "step": "2. PET Ring Detection"
+        },
+        {
+          "detail": "In the same bed pass, the integrated CT scanner captures anatomical detail and fuses both datasets into one color-coded 3D map.",
+          "step": "3. CT Fusion"
+        }
+      ],
+      "id": "pet-ct",
+      "jyc_insider_tips": [
+        "Highest risk/reward modality ($100k+ margin possible), but only ~25 elite independent engineers worldwide service PET/CT well.",
+        "Expect 2–4 weeks of 24/7 calibration loops (8-hour cycles) during re-installation — budget engineering time carefully.",
+        "Buyer Myth Buster: Higher CT slice count does NOT speed up PET/CT patient throughput — the PET detector ring is always the scan-time bottleneck.",
+        "Mobile-Friendly PET/CTs: Look for air-cooled gantries, smaller footprints, and <=16-slice CTs (e.g., GE Discovery ST/STE, Siemens Biograph Duo/6, or modern air-cooled Biograph Trinion / Cartesion Prime)."
+      ],
+      "key_jargon": [
+        {
+          "meaning": "Digital Silicon Photomultiplier (SiPM) PET/CTs (Omni Legend, Biograph Vision/Trinion, Vereos, Cartesion Prime) are the modern gold standard and command far higher prices than older analog PMT units.",
+          "term": "Digital SiPM vs. Analog PMT"
+        },
+        {
+          "meaning": "Length of the PET detector ring (e.g., 15 cm, 25 cm, 32 cm, up to 106–194 cm total-body). Longer AFOV = faster scans, lower dose, higher value.",
+          "term": "Axial Field of View (AFOV)"
+        },
+        {
+          "meaning": "Measures the picosecond arrival difference between paired gamma rays to pinpoint lesion locations much more sharply.",
+          "term": "Time-of-Flight (TOF)"
+        },
+        {
+          "meaning": "Radioactive sealed sources used for daily PET QC. Expired or missing sources cost thousands and require NRC/hazmat shipping compliance.",
+          "term": "Calibration Sources (Ge-68 / Na-22)"
+        }
+      ],
+      "name": "PET/CT",
+      "purchase_questions": [
+        {
+          "category": "PET Detector Architecture",
+          "criticality": "Deal-Breaker",
+          "question": "Is the PET ring Digital (SiPM / DPC) or Analog (PMT), what is the crystal type & axial FOV (cm), and can you share recent daily QC / normalization reports?",
+          "why_it_matters": "Digital vs. Analog creates a massive market value gap, and bad detector blocks or failing SiPM/PMT modules are extremely costly to replace."
+        },
+        {
+          "category": "CT Subsystem",
+          "criticality": "Deal-Breaker",
+          "question": "What CT model is paired with the PET (slice count), and what is the CT X-ray tube age and scan-second usage?",
+          "why_it_matters": "The CT half carries all the same tube and detector risks as a standalone CT scanner ($40k–$120k+ tube exposure)."
+        },
+        {
+          "category": "Radioactive Sources & Hazmat",
+          "criticality": "Deal-Breaker",
+          "question": "Are Ge-68 / Na-22 / Cs-137 calibration sources included, and what are their expiration dates?",
+          "why_it_matters": "Radioactive sources require strict NRC/state licensing and hazmat logistics (especially for international export)."
+        },
+        {
+          "category": "Cooling & Siting",
+          "criticality": "High Impact",
+          "question": "Is the PET gantry air-cooled (e.g., Biograph Trinion, Cartesion Prime) or water-cooled, and is the chiller included?",
+          "why_it_matters": "Air-cooled units are highly prized for easier siting and mobile coaches; missing water chillers add major cost."
+        },
+        {
+          "category": "Workstation & Clinical Packages",
+          "criticality": "Standard",
+          "question": "Are the processing workstation, respiratory gating (4D PET), and cardiac/neuro quantitation software included?",
+          "why_it_matters": "Buyers expect a turnkey oncology/cardiac workflow without having to purchase separate post-processing licenses."
+        }
+      ],
+      "tagline": "Hybrid metabolic + anatomical cancer imaging — high-ticket oncology, neurology & cardiology systems.",
+      "typical_buyers": [
+        "Cancer Centers & Oncology Networks",
+        "Large Hospitals & Academic Medical Centers",
+        "Cardiology & Alzheimer's / Neurology Centers",
+        "Mobile PET/CT Coach Operators"
+      ],
+      "what_it_is_for": "PET/CT merges two scanners into one gantry: PET detects metabolic activity (like fast-growing cancer cells absorbing a radioactive glucose tracer), while CT provides the crisp anatomical roadmap so doctors see the exact location and spread of disease."
+    },
+    {
+      "accent": "#ea580c",
+      "clinical_uses": [
+        "Pain management (epidural steroid injections, nerve blocks)",
+        "Orthopedic & trauma surgery (fracture pinning, joint hardware)",
+        "Spine surgery & intraoperative 3D navigation",
+        "Vascular & endovascular stent procedures (high-power C-arms)"
+      ],
+      "full_name": "Mobile Surgical C-Arms (Fluoroscopy)",
+      "how_it_works": [
+        {
+          "detail": "The X-ray source sits on one end of the 'C' and the detector on the opposite end, orbiting freely around the surgical table without moving the patient.",
+          "step": "1. C-Shaped Positioning"
+        },
+        {
+          "detail": "Pressing the footswitch emits low-dose pulsed X-rays, streaming real-time moving anatomy onto dual surgical monitors.",
+          "step": "2. Live Fluoroscopy"
+        },
+        {
+          "detail": "Higher-end C-arms add vascular Digital Subtraction Angiography (DSA) or motorized 3D cone-beam CT spins right inside the OR.",
+          "step": "3. Image Capture & Roadmap"
+        }
+      ],
+      "id": "c-arms",
+      "jyc_insider_tips": [
+        "GE OEC commands ~80% of the US mobile C-Arm market — fastest-moving, safest modality to hold in stock on wheels.",
+        "Pain management C-Arms often arrive scuffed or blood-stained: light cosmetic cleanup, paint touch-up, and monitor-cart battery checks yield quick broker or direct flips.",
+        "Unlike MRI/CT, C-Arms are one of the few modalities that can sometimes sell uninstalled to experienced clinics/ASCs."
+      ],
+      "key_jargon": [
+        {
+          "meaning": "Flat-panel detectors (21x21 cm or 30x30 cm) are thinner, sharper, distortion-free, and in highest US demand. Older glass Image Intensifiers (9\" or 12\") dim over time and sell at a discount.",
+          "term": "Flat-Panel Detector (FPD / CMOS) vs. Image Intensifier (II)"
+        },
+        {
+          "meaning": "Full-size (OEC Elite, Cios Alpha) handles spine/vascular; Compact/All-in-One (OEC One, Ziehm Solo) saves OR space; Mini C-Arms (OrthoScan TAU, OEC MiniView) are strictly for hands, wrists, feet & ankles.",
+          "term": "Full-Size vs. Compact vs. Mini C-Arm"
+        },
+        {
+          "meaning": "Standard ortho/pain units run ~2–15 kW; demanding vascular/bariatric cases require 15–30 kW generators with active liquid cooling to prevent overheating.",
+          "term": "Generator Power (kW) & Cooling"
+        },
+        {
+          "meaning": "Software & cine frame-rate options that subtract bone background so surgeons see contrast-filled blood vessels clearly.",
+          "term": "Vascular Package / DSA / Roadmapping"
+        }
+      ],
+      "name": "C-Arms",
+      "purchase_questions": [
+        {
+          "category": "Detector Type",
+          "criticality": "Deal-Breaker",
+          "question": "Does the C-arm have a Flat-Panel Detector (FPD/CMOS — 21x21 or 30x30 cm) or an Image Intensifier (9\" or 12\" II)?",
+          "why_it_matters": "FPD systems command much higher US demand and resale value; IIs degrade over time (vignetting/brightness loss) and are harder to place."
+        },
+        {
+          "category": "Tube, Generator & Cooling",
+          "criticality": "Deal-Breaker",
+          "question": "What is the generator power (kW), tube DOM/exposure count, and does it have active liquid cooling?",
+          "why_it_matters": "Determines whether the unit can be sold to high-paying vascular/spine suites or only basic pain/ortho clinics."
+        },
+        {
+          "category": "Clinical Packages",
+          "criticality": "High Impact",
+          "question": "Which clinical software options are active (Vascular / DSA / Roadmapping, 3D CBCT, DICOM Storage/Worklist, Pediatric/Low-Dose)?",
+          "why_it_matters": "Vascular and 3D packages (e.g., OEC 3D, Cios Spin, Ziehm RFD 3D) dramatically elevate unit value."
+        },
+        {
+          "category": "Accessories & Monitors",
+          "criticality": "Standard",
+          "question": "Does it include dual monitors, laser aimer, footswitch, handswitch, and are the monitor cart UPS batteries holding charge?",
+          "why_it_matters": "Missing footswitches or dead monitor-cart batteries are common small-ticket snags that delay delivery."
+        },
+        {
+          "category": "Mechanical Integrity",
+          "criticality": "Standard",
+          "question": "Do all brakes, locks, orbital/wig-wag movements, and high-voltage cables operate smoothly with no drift?",
+          "why_it_matters": "C-arms are rolled across OR floors daily; worn brakes or frayed HV cables require shop refurbishment before resale."
+        }
+      ],
+      "tagline": "Wheeled real-time X-ray video inside operating rooms — high-velocity volume market for ASCs, ortho & pain clinics.",
+      "typical_buyers": [
+        "Ambulatory Surgery Centers (ASCs)",
+        "Pain Management & Spine Clinics",
+        "Orthopedic & Podiatry Practices (Mini C-Arms)",
+        "Hospital Operating Rooms & Vascular Suites"
+      ],
+      "what_it_is_for": "Mobile C-arms are wheeled, C-shaped X-ray machines that give surgeons live, real-time video ('fluoroscopy') right over the operating table so they can guide needles, screws, stents, and implants with pinpoint accuracy."
+    },
+    {
+      "accent": "#0891b2",
+      "clinical_uses": [
+        "OB/GYN & 3D/4D fetal imaging (GE Voluson, Samsung HERA)",
+        "Echocardiography & vascular Doppler (GE Vivid, Philips EPIQ CVx)",
+        "Abdominal, liver elastography, breast & MSK radiology (GE LOGIQ, Philips EPIQ, Canon Aplio)",
+        "Bedside Emergency / ICU / Anesthesia POCUS (GE Venue, SonoSite, Mindray TE)"
+      ],
+      "full_name": "Diagnostic Ultrasound (Sonography)",
+      "how_it_works": [
+        {
+          "detail": "The handheld transducer (probe) emits millions of safe ultrasonic pulses per second through gel into the patient's body.",
+          "step": "1. Piezoelectric Probe"
+        },
+        {
+          "detail": "Different tissues and moving blood cells bounce echoes back to the probe at varying speeds and intensities.",
+          "step": "2. Echo Reception"
+        },
+        {
+          "detail": "The console converts echoes into real-time grayscale anatomy, color blood flow (Doppler), or 3D/4D rendered volumes.",
+          "step": "3. Live Beamforming & Doppler"
+        }
+      ],
+      "id": "ultrasound",
+      "jyc_insider_tips": [
+        "US High-Margin Focus: Pre-owned Cardiac Ultrasound (e.g., Philips EPIQ/Affiniti CVx, GE Vivid) sells for $60k–$80k with $10k–$15k margin.",
+        "Export Outlet: Cheap $2k general-clinic ultrasounds aren't worth US single-unit effort, but bundle great for Mexico export via Laredo.",
+        "Always get air-scan/phantom photos of every transducer — a single dead 4D or TEE probe wipes out the deal margin."
+      ],
+      "key_jargon": [
+        {
+          "meaning": "The #1 value driver! Different exams require different probes. Specialty probes (3D/4D OB, TEE cardiac, matrix array) can each be worth $5k–$25k+.",
+          "term": "Transducers / Probes (Convex, Linear, Phased, 4D, TEE)"
+        },
+        {
+          "meaning": "Dead elements inside a probe show as dark vertical bands on screen; bubbling/peeling rubber lenses fail infection control and need costly repair.",
+          "term": "Crystal Dropout & Lens Delamination"
+        },
+        {
+          "meaning": "GE splits families by specialty (Voluson = OB, Vivid = Cardio, LOGIQ = General, Venue = POCUS); Philips EPIQ/Affiniti and Siemens ACUSON cover shared or specialty tiers.",
+          "term": "Specialty vs. Shared Service"
+        },
+        {
+          "meaning": "Point-of-Care Ultrasound — rugged bedside carts (SonoSite, Venue) or pocket probes (Vscan Air, Lumify) used by ER/ICU doctors.",
+          "term": "POCUS / Handheld"
+        }
+      ],
+      "name": "Ultrasound",
+      "purchase_questions": [
+        {
+          "category": "Probes / Transducers",
+          "criticality": "Deal-Breaker",
+          "question": "What exact probe models and serial numbers are included, and can you send air-scan / phantom images of each probe to check for crystal dropouts?",
+          "why_it_matters": "Probes are the #1 value driver on an ultrasound. A single bad 4D or TEE probe can wipe out $5k–$25k in value."
+        },
+        {
+          "category": "Probe Physical Condition",
+          "criticality": "Deal-Breaker",
+          "question": "Do any probes have lens bubbling/delamination, cracked strain-relief boots, or bent connector pins?",
+          "why_it_matters": "Damaged lenses cannot be legally used on patients due to infection-control rules and require expensive probe replacement."
+        },
+        {
+          "category": "Active Software Options",
+          "criticality": "High Impact",
+          "question": "Can you photograph the system's active options screen (4D, Elastography, CW Doppler, Strain/AFI, Contrast, DICOM Worklist)?",
+          "why_it_matters": "Software options determine which specialty buyer can use the system and add major resale value."
+        },
+        {
+          "category": "Console & Hardware",
+          "criticality": "Standard",
+          "question": "Are the main monitor, touchscreen, trackball, all probe ports, and internal battery (for portables) 100% functional?",
+          "why_it_matters": "Sticky trackballs, dead probe ports, or swollen laptop batteries are common refurbishment costs."
+        }
+      ],
+      "tagline": "Zero-radiation sound-wave imaging across every clinic & hospital — probes/transducers drive the deal value.",
+      "typical_buyers": [
+        "OB/GYN & Women's Health Practices",
+        "Cardiology & Vascular Clinics",
+        "Hospital Radiology & ER / ICU (POCUS)",
+        "Primary Care, MSK & Urgent Care Clinics"
+      ],
+      "what_it_is_for": "Ultrasound bounces safe, high-frequency sound waves off organs, blood flow, and fetuses to create live moving images with zero radiation. Unlike CT/MRI, ultrasound portfolios are heavily segmented by clinical specialty (General Imaging, OB/GYN, Cardiology, and Point-of-Care)."
+    },
+    {
+      "accent": "#0284c7",
+      "clinical_uses": [
+        "Fracture & orthopedic joint evaluation (knees, spine, hands, feet)",
+        "Chest X-rays for pneumonia, ICU line placement & ER triage",
+        "Full-spine & long-leg stitching for scoliosis / ortho planning",
+        "High-volume urgent care & occupational health screening"
+      ],
+      "full_name": "Digital Radiography (Fixed X-Ray Rooms & Mobile DR)",
+      "how_it_works": [
+        {
+          "detail": "A generator (typically 50–80 kW for rooms, 30–40 kW for mobiles) fires a brief millisecond pulse of X-rays through the anatomy.",
+          "step": "1. High-Frequency X-Ray Exposure"
+        },
+        {
+          "detail": "A thin digital cassette (CsI or GOS scintillator, usually 14x17\" or 17x17\") converts X-rays directly into a digital image.",
+          "step": "2. Wireless Flat-Panel Detector"
+        },
+        {
+          "detail": "Images appear on the technologist workstation in 2–5 seconds and transmit wirelessly to hospital PACS.",
+          "step": "3. Instant Preview & PACS"
+        }
+      ],
+      "id": "xray-dr",
+      "jyc_insider_tips": [
+        "X-Ray is a clinical loss leader (~$35/study), so US facilities run rooms until they are bolted-down and worn out — avoid buying beat-up used US X-ray rooms for domestic resale.",
+        "Best Play: Export old US X-rays as-is via Laredo to Mexico, OR sell NEW partner/off-brand DR rooms ($10k–$20k margin on $100k–$160k) as an entry wedge into clinics.",
+        "Know FDA AIAT (21 CFR 1020.30): OEMs are legally required to supply Assemble, Install, Adjust & Test (AIAT) documentation and service codes for certified ionizing-radiation components."
+      ],
+      "key_jargon": [
+        {
+          "meaning": "DR uses instant digital flat-panel detectors; older CR uses phosphor plates fed into a reader. US market strongly prefers wireless DR.",
+          "term": "DR vs. CR (Computed Radiography)"
+        },
+        {
+          "meaning": "Cesium Iodide (CsI) detectors deliver sharper images at lower radiation dose and command higher resale prices than GOS panels.",
+          "term": "CsI vs. GOS Scintillator"
+        },
+        {
+          "meaning": "Ceiling-mounted OTS rooms (GE Definium, Siemens Ysio, Philips DigitalDiagnost) are premium hospital setups; floor-mounted rooms fit smaller clinics with low ceilings.",
+          "term": "OTS (Overhead Tube Suspension) vs. Floor-Mounted"
+        },
+        {
+          "meaning": "Motorized mobile X-ray carts (GE AMX, Carestream DRX-Revolution, Siemens Mobilett) rely on heavy battery packs that often need replacement on used units.",
+          "term": "Mobile DR Batteries (Drive vs. Exposure)"
+        }
+      ],
+      "name": "X-Ray / DR",
+      "purchase_questions": [
+        {
+          "category": "Flat-Panel Detectors",
+          "criticality": "Deal-Breaker",
+          "question": "How many DR detectors are included, are they wireless or tethered, CsI or GOS, what sizes (14x17\" / 17x17\"), and is there any drop/shock history or calibration failure?",
+          "why_it_matters": "Wireless DR panels cost $15k–$35k+ each; a dropped or uncalibrated detector is the single biggest financial risk in X-Ray."
+        },
+        {
+          "category": "Generator & Tube",
+          "criticality": "High Impact",
+          "question": "What is the generator kW rating (e.g., 50–80 kW), X-ray tube DOM, and exposure count?",
+          "why_it_matters": "Higher-kW generators handle bariatric/hospital workloads and sell faster than low-power clinic generators."
+        },
+        {
+          "category": "Room Configuration",
+          "criticality": "High Impact",
+          "question": "Is the room ceiling-suspended (OTS) or floor-mounted, and does it include an elevating floating table, wall bucky, and auto-tracking/stitching?",
+          "why_it_matters": "Auto-tracking and long-length stitching add major value for orthopedic and hospital buyers."
+        },
+        {
+          "category": "Mobile DR Specifics",
+          "criticality": "High Impact",
+          "question": "For mobile units: what is the age/health of the drive and exposure batteries, does the motorized drive work smoothly, and do wireless detector chargers/docks work?",
+          "why_it_matters": "Dead battery banks on mobile X-rays are a frequent $3k–$8k hidden cost."
+        }
+      ],
+      "tagline": "Essential frontline imaging in every hospital, urgent care & ortho clinic — wireless DR panels are the crown jewel.",
+      "typical_buyers": [
+        "Urgent Care & Walk-In Clinics",
+        "Orthopedic, Chiropractic & Podiatry Practices",
+        "Hospital Radiology & ER Departments",
+        "ICU / Bedside Mobile X-Ray Fleets"
+      ],
+      "what_it_is_for": "Digital Radiography (DR) captures instant, high-resolution 2D X-ray images of bones, chests, and joints. It comes in two main forms: Fixed X-Ray Rooms (ceiling- or floor-mounted tubes with tables/wall stands) and Mobile DR carts rolled right to ICU/ER bedsides."
+    },
+    {
+      "accent": "#059669",
+      "clinical_uses": [
+        "Cardiac myocardial perfusion stress tests (huge outpatient market)",
+        "Whole-body bone scans for cancer staging & infection",
+        "Thyroid, parathyroid, gallbladder (HIDA) & renal function",
+        "Hybrid SPECT/CT localization & emerging theranostics"
+      ],
+      "full_name": "Nuclear Medicine / SPECT & SPECT-CT Cameras",
+      "how_it_works": [
+        {
+          "detail": "The patient receives a targeted gamma-emitting tracer (like Technetium-99m) that travels to the heart, bones, or target organ.",
+          "step": "1. Radiopharmaceutical Tracer"
+        },
+        {
+          "detail": "Heavy lead collimators filter stray rays so dual rotating heads (NaI crystals or modern solid-state CZT detectors) capture crisp functional images.",
+          "step": "2. Collimators & Gamma Detectors"
+        },
+        {
+          "detail": "Rotating 360° creates 3D SPECT slices; hybrid SPECT/CT systems add a CT scan for attenuation correction and exact anatomical overlay.",
+          "step": "3. 3D SPECT (+ Optional CT)"
+        }
+      ],
+      "id": "nuclear-spect",
+      "jyc_insider_tips": [
+        "NaI(Tl) crystals are hygroscopic and thermally fragile — NEVER ship without climate-controlled, air-ride transport or thermal shock will crack the crystals (total loss).",
+        "Always verify all lead collimators (LEHR, LEGP, MEGP, HEGP) and carts are included and dent-free, plus the processing workstation (Xeleris, Syngo, JetStream).",
+        "Secure all backup disks, manuals, phantoms, and OEM Site IDs inside the equipment room before de-installation."
+      ],
+      "key_jargon": [
+        {
+          "meaning": "Traditional Sodium Iodide (NaI) crystals are fragile and moisture-sensitive. Modern CZT solid-state cameras (GE StarGuide/MyoSPECT, Spectrum Dynamics VERITON/D-SPEC) are faster, sharper, and command premium prices.",
+          "term": "NaI(Tl) Crystal vs. Solid-State CZT"
+        },
+        {
+          "meaning": "NaI crystals absorb moisture (yellowing) and crack if exposed to rapid temperature changes during shipping — a catastrophic total loss if not climate-controlled!",
+          "term": "Crystal Hydration / Cracking"
+        },
+        {
+          "meaning": "Heavy interchangeable lead grids mounted on detector heads. Missing or dented collimators are expensive and hard to source separately.",
+          "term": "Collimators (LEHR, LEGP, MEGP, HEGP)"
+        },
+        {
+          "meaning": "Fixed 90° cardiac cameras (e.g., D-SPEC, MyoSPECT) are compact for cardiology offices; variable-angle dual-head cameras (Symbia, NM/CT 800) serve full hospital departments.",
+          "term": "Dedicated Cardiac vs. General Purpose"
+        }
+      ],
+      "name": "Nuclear / SPECT-CT",
+      "purchase_questions": [
+        {
+          "category": "Crystal / Detector Health",
+          "criticality": "Deal-Breaker",
+          "question": "Are the detectors NaI(Tl) or solid-state CZT, and can you provide recent intrinsic flood uniformity QC images for every head?",
+          "why_it_matters": "Hydrated, yellowed, or cracked NaI crystals (or dead CZT modules) can turn a deal into a total write-off."
+        },
+        {
+          "category": "Collimators & Carts",
+          "criticality": "High Impact",
+          "question": "Which exact collimators (LEHR, LEGP, MEGP, HEGP, Pinhole) and storage carts are included, and are any foil septa dented?",
+          "why_it_matters": "Missing or dented lead collimators are heavy, scarce, and costly to source separately."
+        },
+        {
+          "category": "CT Side (if SPECT/CT)",
+          "criticality": "High Impact",
+          "question": "Is the CT diagnostic-grade (e.g., 16/32/64-slice) or low-dose attenuation-correction only, and what is the CT tube usage?",
+          "why_it_matters": "Diagnostic-grade SPECT/CTs (like Siemens Symbia Intevo / Pro.specta or GE NM/CT 870) carry much stronger market value."
+        },
+        {
+          "category": "Workstation & Climate Logistics",
+          "criticality": "High Impact",
+          "question": "Is the processing workstation included (Xeleris, Syngo, JetStream, MIM), and is climate-controlled transport planned for NaI detectors?",
+          "why_it_matters": "Shipping NaI crystals without strict temperature stability (air-ride, climate-controlled truck) can crack them in transit."
+        }
+      ],
+      "tagline": "Functional organ & cardiac gamma imaging — fragile NaI crystals & collimators require strict handling.",
+      "typical_buyers": [
+        "Cardiology Practices & Heart Institutes",
+        "Hospital Nuclear Medicine Departments",
+        "Academic & Theranostics Centers",
+        "Outpatient Diagnostic Imaging Centers"
+      ],
+      "what_it_is_for": "Nuclear Medicine gamma cameras (SPECT and hybrid SPECT/CT) image how organs actually function — especially blood flow to the heart (cardiac stress tests), bone metastases, thyroid function, and kidney/lung perfusion — using low-cost single-photon radiotracers."
+    },
+    {
+      "accent": "#be185d",
+      "clinical_uses": [
+        "Routine annual breast cancer screening (2D & 3D Tomosynthesis)",
+        "Diagnostic spot-compression & magnification workups",
+        "3D stereotactic / tomosynthesis-guided breast biopsies",
+        "Contrast-enhanced spectral mammography (CESM)"
+      ],
+      "full_name": "Digital Mammography & 3D Breast Tomosynthesis (DBT)",
+      "how_it_works": [
+        {
+          "detail": "An interchangeable compression paddle stabilizes and thins the breast tissue to minimize motion, lower radiation dose, and sharpen image contrast.",
+          "step": "1. Gentle Breast Compression"
+        },
+        {
+          "detail": "In 2D, a single exposure is taken; in 3D Tomosynthesis, the X-ray tube sweeps in an arc taking multiple low-dose projections from different angles.",
+          "step": "2. Low-Energy X-Ray Arc (2D or 3D Tomo)"
+        },
+        {
+          "detail": "An ultra-fine digital detector (e.g., selenium or CsI) reconstructs 1 mm 3D breast slices plus synthetic 2D views (like Hologic C-View) so radiologists see through dense tissue.",
+          "step": "3. High-Res Detector & Synthetic 2D"
+        }
+      ],
+      "id": "mammography",
+      "jyc_insider_tips": [
+        "Hologic (Selenia Dimensions / 3Dimensions) dominates the US mammography market, BUT Hologic is notorious for the strictest service-key and technical-info lockouts in the industry — verify service/re-licensing path before bidding!",
+        "US buyers strongly demand 3D Tomosynthesis + Synthetic 2D (C-View); 2D-only systems mostly move to budget or international export markets.",
+        "Always confirm detector health, temperature-controlled shipping history (selenium detectors fail if frozen/overheated), and exact list of included compression paddles and biopsy attachments.",
+        "Confirm the Acquisition Workstation (AWS), radiation shield glass, and MQSA physics/QC records are complete — missing paddles or damaged detector pixels kill deal value fast."
+      ],
+      "key_jargon": [
+        {
+          "meaning": "Full-Field Digital Mammography (2D) is older/budget; 3D DBT (like Hologic Genius 3D) is the US standard of care and commands dramatically higher resale value.",
+          "term": "2D FFDM vs. 3D Tomosynthesis (DBT)"
+        },
+        {
+          "meaning": "Software that generates a 2D mammogram from the 3D tomo scan so the patient avoids a double radiation dose — huge buyer requirement.",
+          "term": "Synthetic 2D (C-View / Insight 2D)"
+        },
+        {
+          "meaning": "The Mammography Quality Standards Act strictly regulates US mammography physics, annual inspections, and phantoms — any US buyer must pass MQSA.",
+          "term": "MQSA Compliance (FDA)"
+        },
+        {
+          "meaning": "Amorphous selenium detectors (Hologic) are temperature-sensitive and extremely expensive ($40k–$80k+) — climate-controlled shipping and calibration are critical.",
+          "term": "Detector Panel (Selenium / Clarity HD)"
+        },
+        {
+          "meaning": "Includes 24x29 cm / 18x24 cm paddles, magnification stands, Affirm/stereotactic biopsy attachments, and the Acquisition Workstation (AWS).",
+          "term": "Paddles, Biopsy Add-On & AWS"
+        }
+      ],
+      "name": "Mammography",
+      "purchase_questions": [
+        {
+          "category": "2D vs. 3D Tomo & Licenses",
+          "criticality": "Deal-Breaker",
+          "question": "Is the system 3D Tomosynthesis (DBT) enabled with Synthetic 2D (e.g., Hologic C-View) and permanent software licenses, or 2D FFDM only?",
+          "why_it_matters": "3D Tomo + Synthetic 2D is the US clinical standard; 2D-only units sell at a steep discount or require export."
+        },
+        {
+          "category": "Detector Health & Calibration",
+          "criticality": "Deal-Breaker",
+          "question": "What is the detector DOM, exact model (e.g., Clarity HD / standard selenium), and can you provide recent MQSA phantom and flat-field QC reports with zero dead pixel clusters?",
+          "why_it_matters": "A failing mammography detector costs $40k–$80k+ to replace and is the #1 deal-breaker on pre-owned mammo."
+        },
+        {
+          "category": "Service Keys & OEM Lockouts",
+          "criticality": "Deal-Breaker",
+          "question": "What software version is installed, are all backup disks/dongles/Site IDs present, and has the system been under continuous OEM or ISO service?",
+          "why_it_matters": "Hologic in particular enforces tight service-key and software transfer restrictions that can delay or block independent re-installation."
+        },
+        {
+          "category": "X-Ray Tube Usage",
+          "criticality": "High Impact",
+          "question": "What is the X-ray tube DOM and total exposure count?",
+          "why_it_matters": "High-volume screening centers put heavy exposure counts on mammography tubes; worn tubes add $15k–$30k+ in replacement cost."
+        },
+        {
+          "category": "Paddles, Biopsy & AWS",
+          "criticality": "High Impact",
+          "question": "Which compression paddles (24x29, 18x24, spot/mag), stereotactic biopsy attachments (e.g., Affirm), Acquisition Workstation (AWS), and radiation shield are included?",
+          "why_it_matters": "Biopsy attachments and full paddle sets add thousands in buyer value and prevent costly last-minute sourcing."
+        },
+        {
+          "category": "Climate & De-Install",
+          "criticality": "Standard",
+          "question": "Has the system remained in a climate-controlled room, and is climate-controlled transport planned for removal?",
+          "why_it_matters": "Amorphous selenium detectors are highly sensitive to temperature extremes during storage or shipping."
+        }
+      ],
+      "tagline": "Specialized low-dose breast cancer screening & diagnostic imaging — Hologic dominates US demand, but strict service keys require extra care.",
+      "typical_buyers": [
+        "Women's Health & Breast Imaging Centers",
+        "Outpatient Imaging Networks (e.g., Solis Mammography, RadNet)",
+        "Hospital Breast Centers & OB/GYN Groups",
+        "Mobile Mammography Coaches"
+      ],
+      "what_it_is_for": "Digital Mammography (2D FFDM) and 3D Digital Breast Tomosynthesis (DBT) use ultra-high-resolution, low-energy X-rays to detect microcalcifications and early breast tumors. US outpatient facilities overwhelmingly prefer 3D Tomosynthesis systems over older 2D-only units."
+    },
+    {
+      "accent": "#0f766e",
+      "clinical_uses": [
+        "GI studies (barium swallow, upper GI, esophageal motility)",
+        "Speech pathology / modified barium swallow (MBS) studies",
+        "Joint arthrograms, myelograms & lumbar punctures",
+        "Urology, hysterosalpingography (HSG) & general DR backup"
+      ],
+      "full_name": "Fixed Fluoroscopy & Radiography Rooms (R&F)",
+      "how_it_works": [
+        {
+          "detail": "A heavy-duty table tilts patients from horizontal up to 90° vertical (90/15° or 90/90° Trendelenburg) so radiologists can watch gravity-assisted contrast flow.",
+          "step": "1. Motorized Tilting Table"
+        },
+        {
+          "detail": "Either a remote-controlled over-table tube or a tableside under-table tube sends low-dose pulsed X-rays into a large 17x17\" dynamic flat-panel detector (or legacy image intensifier).",
+          "step": "2. Dynamic Fluoroscopy Chain"
+        },
+        {
+          "detail": "Radiologists watch real-time motion on dual monitors and capture high-res digital spot images or full-spine/long-leg stitched DR films.",
+          "step": "3. Live Video + Spot Films"
+        }
+      ],
+      "id": "fluoroscopy-rf",
+      "jyc_insider_tips": [
+        "Separate modern 17x17\" Dynamic Flat-Panel R&F rooms (Siemens Luminos Agile/dRF, Philips CombiDiagnost R90, Canon Ultimax-i, Shimadzu Sonialvision G4) from legacy Image-Intensifier rooms (GE Precision 500D) — huge US value gap!",
+        "R&F tables are massive, heavy, and floor-bolted with complex mechanical tilt motors and ceiling-suspended overhead tubes (OTS) — confirm rigging/de-install scope and floor-plate removal before quoting.",
+        "Older II-based US R&F rooms often have limited domestic demand, making them strong candidates for LATAM / Mexico export or charge-to-pull removals.",
+        "Always confirm FDA AIAT (21 CFR 1020.30) manuals, backup disks, and Site ID are secured before de-installation."
+      ],
+      "key_jargon": [
+        {
+          "meaning": "Modern 17x17\" dynamic FPDs (Siemens Luminos dRF/Agile, Philips CombiDiagnost, Canon Ultimax-i, Shimadzu Sonialvision) command strong US demand; older II rooms (Precision 500D) mostly sell budget/export.",
+          "term": "Dynamic Flat-Panel Detector (dRF / FPD) vs. Image Intensifier (II)"
+        },
+        {
+          "meaning": "Tableside rooms let the radiologist stand next to the patient; Remote R&F rooms (over-table tube) let the operator control everything from behind lead glass with lower staff dose.",
+          "term": "Tableside (Under-Table) vs. Remote-Controlled (Over-Table)"
+        },
+        {
+          "meaning": "90° upright to 90° Trendelenburg tilt + 500–650 lb weight limits are prized by US hospitals.",
+          "term": "Table Tilt (90/90 vs. 90/15) & Bariatric Weight Limit"
+        },
+        {
+          "meaning": "Modern R&F rooms double as a full DR X-ray room (with wireless wall-bucky detector), boosting hospital room utilization.",
+          "term": "2-in-1 Dual-Use (dRF / CombiDiagnost)"
+        }
+      ],
+      "name": "Fluoroscopy / R&F",
+      "purchase_questions": [
+        {
+          "category": "Detector Type (FPD vs. II)",
+          "criticality": "Deal-Breaker",
+          "question": "Does the room use a Dynamic Flat-Panel Detector (e.g., 17x17\" FPD) or a legacy Image Intensifier (II), and are any wireless DR detectors included?",
+          "why_it_matters": "Dynamic FPD rooms command far stronger US hospital demand; II rooms are largely budget or export plays."
+        },
+        {
+          "category": "Tube & Generator Health",
+          "criticality": "Deal-Breaker",
+          "question": "What is the generator kW rating (typically 65–80 kW), X-ray tube DOM/exposure count (both fluoro and overhead OTS tube if dual-tube), and any HV tank issues?",
+          "why_it_matters": "Dual-tube R&F rooms carry double tube replacement risk; verifying tube age prevents surprise $15k–$35k costs."
+        },
+        {
+          "category": "Table Mechanics & Configuration",
+          "criticality": "High Impact",
+          "question": "Is it tableside (under-table) or remote-controlled (over-table), what is the table tilt range (90/90 vs. 90/15) and weight limit, and do all motorized table/tower movements work smoothly?",
+          "why_it_matters": "Worn tilt motors, spot-film tower cables, or low bariatric limits heavily impact resale and refurbishment costs."
+        },
+        {
+          "category": "Software, Monitors & Accessories",
+          "criticality": "High Impact",
+          "question": "What software version and options (DSA, stitching/slot radiography, tomosynthesis, DICOM) are active, and are ceiling-suspended monitors, footswitches, and wall bucky included?",
+          "why_it_matters": "Complete 2-in-1 room packages (with wall stand and overhead tube) sell much faster than bare fluoro tables."
+        },
+        {
+          "category": "De-Install & Rigging",
+          "criticality": "Standard",
+          "question": "Is the room on the ground floor or upper floor, are ceiling rails/OTS included in removal, and who handles floor anchor patching?",
+          "why_it_matters": "R&F tables weigh 2,000+ lbs and require careful rigging planning to protect deal margins."
+        }
+      ],
+      "tagline": "2-in-1 fixed hospital rooms combining real-time X-ray video (GI, swallow, ortho) with standard digital radiography.",
+      "typical_buyers": [
+        "Hospitals & Academic Medical Centers",
+        "Outpatient Radiology & GI / Swallow Clinics",
+        "Orthopedic, Urology & Pain Centers",
+        "International / LATAM Hospital Buyers"
+      ],
+      "what_it_is_for": "Fixed R&F (Radiography & Fluoroscopy) rooms combine a motorized tilting patient table with a real-time fluoroscopy imaging chain and overhead/under-table X-ray tube. Hospitals rely on them for dynamic barium swallow/GI exams, urology, arthrograms, and backup digital radiography."
+    },
+    {
+      "accent": "#b91c1c",
+      "clinical_uses": [
+        "Coronary angiography, balloon angioplasty & heart stenting",
+        "Structural heart (TAVR, MitraClip) & electrophysiology (EP)",
+        "Peripheral vascular / limb-salvage procedures (huge US OBL market)",
+        "Neuro-interventional stroke thrombectomy & aneurysm coiling (Biplane)"
+      ],
+      "full_name": "Interventional Cardiology (Cath Lab) & Angiography Suites",
+      "how_it_works": [
+        {
+          "detail": "A precision robotic C-arm (Single-Plane or dual-tube Biplane) orbits rapidly around a carbon-fiber floating catheterization table.",
+          "step": "1. Motorized Ceiling or Floor Gantry"
+        },
+        {
+          "detail": "An 80–100 kW liquid-cooled X-ray generator fires high-frame-rate pulsed X-rays into a large flat-panel detector (12\", 15\", or 20\") for razor-sharp vessel roadmapping.",
+          "step": "2. High-Power Cine & DSA"
+        },
+        {
+          "detail": "Large boom-mounted displays combine live fluoroscopy, Digital Subtraction Angiography (DSA), 3D rotational CT-like spins, and patient ECG/hemodynamic vitals.",
+          "step": "3. Hemodynamics & 3D Fusion"
+        }
+      ],
+      "id": "cath-angio",
+      "jyc_insider_tips": [
+        "Philips is the #1 US Cath Lab powerhouse (~70% US market share — Azurion and Allura Xper FD10/FD20) and is the ONE heavy Philips modality JYC's technical advisors strongly endorse!",
+        "Know your buyer's detector size: Outpatient Vascular OBLs want large 15\"–20\" detectors (FD20, Innova 4100/IGS 540, Artis zee Floor/Ceiling Large) and often prefer floor-mounted systems to save ceiling-steel construction costs.",
+        "High-power Cath Lab X-ray tubes (liquid-cooled, e.g., Philips MRC, Siemens Megalix, GE Performix) are expensive ($50k–$120k+) — always verify exact tube DOM and exposure counts.",
+        "Always inventory the full room: monitor boom/FlexVision large display, contrast power injector (Medrad Avanta/Mark 7), hemodynamic system (Mac-Lab/Xper Flex Cardio), and radiation shields."
+      ],
+      "key_jargon": [
+        {
+          "meaning": "Single-plane has 1 C-arm (standard cardiac/OBL vascular); Biplane has 2 synchronized C-arms (floor + ceiling) for complex neuro/pediatric/EP suites.",
+          "term": "Single-Plane vs. Biplane"
+        },
+        {
+          "meaning": "12\" (20x20 cm) detectors fit cardiac cath labs; larger 15\"–20\" (30x40 cm) detectors are prized by peripheral vascular OBLs and interventional radiology.",
+          "term": "Detector Size (12\" Cardiac vs. 15\"/20\" Vascular/IR)"
+        },
+        {
+          "meaning": "Floor-mounted systems are simpler and cheaper to install in outpatient OBLs/ASCs; ceiling-mounted systems require structural overhead steel but offer superior head-to-toe access.",
+          "term": "Ceiling-Mounted vs. Floor-Mounted"
+        },
+        {
+          "meaning": "Fast-growing US outpatient vascular/cardiac centers — prime buyers for pre-owned Philips Allura/Azurion, GE Innova, and Siemens Artis systems.",
+          "term": "OBL (Office-Based Lab)"
+        }
+      ],
+      "name": "Cath / Angio Labs",
+      "purchase_questions": [
+        {
+          "category": "Gantry & Detector Size",
+          "criticality": "Deal-Breaker",
+          "question": "Is the lab Single-Plane or Biplane, Floor-Mounted or Ceiling-Mounted, and what is the exact Flat-Panel Detector size (12\" cardiac vs. 15\"/20\" vascular/IR)?",
+          "why_it_matters": "Mounting style and detector size dictate which buyers (cardiac vs. vascular OBL vs. neuro hospital) can even use the system."
+        },
+        {
+          "category": "X-Ray Tube & Cooling",
+          "criticality": "Deal-Breaker",
+          "question": "What is the exact liquid-cooled X-ray tube model (e.g., MRC, Megalix, Performix), installation date (DOM), and current exposure/cine count?",
+          "why_it_matters": "Replacement Cath Lab tubes cost $50k–$120k+; tube condition is the #1 technical valuation driver."
+        },
+        {
+          "category": "Software & Clinical Options",
+          "criticality": "High Impact",
+          "question": "What software release is installed, and which options are enabled (DSA, Roadmapping, StentBoost/ClearStent, 3D-RA / Cone-Beam CT, Bolus Chase, Cardiac/Vascular packages)?",
+          "why_it_matters": "Stent enhancement, 3D rotational angio, and bolus chase packages add major resale value."
+        },
+        {
+          "category": "Room Accessories & Booms",
+          "criticality": "High Impact",
+          "question": "Are the ceiling monitor suspension/large-display monitor (e.g., FlexVision), tableside control modules, power injector, hemodynamic system, and lead shields included?",
+          "why_it_matters": "Missing booms, injectors, or large displays create $20k–$50k+ in buyer replacement costs."
+        },
+        {
+          "category": "De-Install & Ceiling Steel",
+          "criticality": "Standard",
+          "question": "Is the system currently powered and testable for inspection, and are ceiling rails/trolleys included in the de-installation scope?",
+          "why_it_matters": "Cath lab de-installation requires specialized interventional engineers and careful crating of heavy booms and detectors."
+        }
+      ],
+      "tagline": "High-ticket fixed interventional suites for heart stents, neuro & vascular procedures — Philips commands ~70% US market share.",
+      "typical_buyers": [
+        "Hospitals & Cardiac Heart Institutes",
+        "Outpatient Office-Based Labs (OBLs) & Vascular ASCs",
+        "Interventional Radiology (IR) & Neuro-Stroke Centers",
+        "Hybrid Operating Rooms"
+      ],
+      "what_it_is_for": "Fixed Cath Labs and Interventional Angiography suites are heavy-duty ceiling- or floor-mounted C-arm X-ray rooms built for minimally invasive heart, brain, and vascular procedures (coronary stents, TAVR, neuro-coiling, peripheral arterial disease) with ultra-sharp real-time DSA imaging."
+    },
+    {
+      "accent": "#0369a1",
+      "clinical_uses": [
+        "Non-invasive kidney stone (renal calculi) fragmentation",
+        "Upper & mid-ureteral stone treatment",
+        "Outpatient urology stone-center procedures (often minimal anesthesia)",
+        "Shared-route mobile lithotripsy serving multiple regional hospitals & ASCs"
+      ],
+      "full_name": "Extracorporeal Shock Wave Lithotripsy (ESWL)",
+      "how_it_works": [
+        {
+          "detail": "An integrated C-arm fluoroscopy unit and/or inline ultrasound probe pinpoints the exact 3D coordinates of the kidney stone.",
+          "step": "1. Stone Localization (X-Ray / Ultrasound)"
+        },
+        {
+          "detail": "An electromagnetic (EMSE), piezoelectric, or electro-conductive therapy head fires thousands of focused acoustic pulses through a water-filled coupling cushion.",
+          "step": "2. Focused Shock Wave Generation"
+        },
+        {
+          "detail": "Shock waves converge precisely at the stone's focal point, shattering it into tiny fragments while sparing surrounding soft tissue.",
+          "step": "3. Non-Invasive Fragmentation"
+        }
+      ],
+      "id": "lithotripsy",
+      "jyc_insider_tips": [
+        "Dornier MedTech (Delta II / Delta III / Compact Delta / Compact Sigma) and Storz Medical (MODULITH SLX-F2 / SLK) dominate the US secondary lithotripsy market — mobile route operators actively buy and rotate these units.",
+        "Always check TWO major wear items: the Shock Wave Therapy Head shock count (EMSE/piezo coil life) AND the integrated Fluoroscopy C-arm (FPD vs. Image Intensifier + X-ray tube count).",
+        "Confirm whether the lithotripter includes its own integrated C-arm or requires an external mobile C-arm (like an OEC) — a missing C-arm dramatically changes system value.",
+        "Mobile-configured lithotripters (designed to roll on/off lift-gate vans for shared ASC/hospital routes) command strong US demand from urology joint-venture operators."
+      ],
+      "key_jargon": [
+        {
+          "meaning": "Electromagnetic (Dornier EMSE, Storz MODULITH) is the modern gold standard; Piezoelectric (Richard Wolf PiezoLith) is ultra-quiet/low-anesthesia; older Spark-Gap/Electrohydraulic units require frequent electrode swaps.",
+          "term": "Shock Wave Source (EMSE / Piezo / Electro-Conductive)"
+        },
+        {
+          "meaning": "The #1 wear item on any lithotripter (like an X-ray tube on a CT). Electromagnetic therapy heads (EMSE) are rated for ~1M–2M shocks and cost $15k–$40k+ to replace.",
+          "term": "Therapy Head / Shock Count"
+        },
+        {
+          "meaning": "Systems with both an integrated C-arm (especially Flat-Panel Detector) and inline ultrasound target both radio-opaque and radiolucent stones — commanding higher resale prices.",
+          "term": "Dual Localization (Fluoroscopy C-Arm + Inline Ultrasound)"
+        },
+        {
+          "meaning": "Mobile units (Dornier Compact Delta/Sigma, Storz SLK, EDAP i-move) roll between rooms or into transport vans for multi-hospital routes; stationary units (Dornier Delta III, Storz SLX-F2) serve dedicated hospital stone suites.",
+          "term": "Mobile / Compact vs. Stationary Urology Table"
+        },
+        {
+          "meaning": "Air bubbles block shock waves — built-in water circulation/degassing pumps and intact silicone coupling cushions are essential for clinical efficacy.",
+          "term": "Coupling Cushion & Water Degassing System"
+        }
+      ],
+      "name": "Lithotripsy (ESWL)",
+      "purchase_questions": [
+        {
+          "category": "Therapy Head & Shock Count",
+          "criticality": "Deal-Breaker",
+          "question": "What shock wave generator type is installed (Electromagnetic EMSE, Piezoelectric, or Spark-Gap), when was the therapy head last replaced, and what is the current total shock count?",
+          "why_it_matters": "The therapy head / shock coil is the #1 wear component on a lithotripter ($15k–$40k+ replacement cost)."
+        },
+        {
+          "category": "Imaging / C-Arm Integration",
+          "criticality": "Deal-Breaker",
+          "question": "Does the system include an integrated Fluoroscopy C-arm (Flat-Panel Detector vs. Image Intensifier) and/or inline Ultrasound localization, or does it rely on an external C-arm?",
+          "why_it_matters": "Integrated FPD C-arm + inline ultrasound configurations command far higher US resale value than bare shockwave units."
+        },
+        {
+          "category": "Water System & Coupling Cushion",
+          "criticality": "High Impact",
+          "question": "Is the internal water degassing/circulation system leak-free and holding vacuum, and what is the condition of the coupling cushion/bellows?",
+          "why_it_matters": "Failed degassing pumps or leaking cushions degrade shock wave delivery and require shop refurbishment."
+        },
+        {
+          "category": "Patient Table & Accessories",
+          "criticality": "High Impact",
+          "question": "Is a motorized urology treatment table included (or is it a modular table-less unit), and are all footswitches, ECG triggering cables, and optical coupling cameras (e.g., OptiCouple) working?",
+          "why_it_matters": "Motorized tables and optical coupling verification options significantly boost buyer appeal."
+        },
+        {
+          "category": "Service History & Mobility",
+          "criticality": "Standard",
+          "question": "Has the unit been under OEM or ISO service contract (PM logs available?), and is it a stationary hospital suite or a mobile/transportable configuration?",
+          "why_it_matters": "Mobile-ready units with clean PM records move quickly to US mobile urology route operators and ASCs."
+        }
+      ],
+      "tagline": "Non-invasive acoustic shock wave systems that break kidney stones without surgery — high demand from ASCs, urology groups & mobile route operators.",
+      "typical_buyers": [
+        "Ambulatory Surgery Centers (ASCs) & Urology Centers",
+        "Hospital Urology & Stone Centers",
+        "Mobile Lithotripsy Route Operators (Shared-Asset Fleets)",
+        "International / LATAM Urology Clinics"
+      ],
+      "what_it_is_for": "Extracorporeal Shock Wave Lithotripsy (ESWL) uses focused high-energy acoustic shock waves generated outside the body — guided by integrated X-ray fluoroscopy (C-arm) and/or ultrasound — to pulverize kidney and ureteral stones into tiny sand-like fragments that pass naturally without incisions."
+    }
+  ],
+  "portfolio": [
+    {
+      "brand": "GE HealthCare",
+      "description": "Next-generation photon-counting CT platform engineered for ultra-high spatial resolution, intrinsic spectral imaging, and substantial dose reduction.",
+      "family": "Photonova",
+      "memory_hook": "GE's newest photon-counting CT rival to Siemens NAEOTOM.",
+      "modality": "CT",
+      "references": "Photonova Spectra",
+      "status": "Current",
+      "tier": "Next-Gen / Photon-Counting"
+    },
+    {
+      "brand": "GE HealthCare",
+      "description": "GE's primary modern CT portfolio powered by TrueFidelity Deep Learning reconstruction and AI workflow automation. Spans routine high-throughput (ACT, Maxima), scalable mid-to-high tier (EVO, Ascend), cardiac-focused (Vibe), and flagship wide-coverage 16 cm / 256+ slice (Apex).",
+      "family": "Revolution",
+      "memory_hook": "Hear 'Revolution' -> immediately think GE CT (modern active line).",
+      "modality": "CT",
+      "references": "Revolution Apex (Platform / Elite), Revolution Vibe, Revolution Ascend, Revolution Maxima, Revolution EVO, Revolution ACT, Revolution Altitude",
+      "status": "Current",
+      "tier": "Value to Flagship (Core Active Line)"
+    },
+    {
+      "brand": "GE HealthCare",
+      "description": "Compact, energy-efficient 16- to 128-slice workhorse scanners widely installed in community hospitals and imaging centers. Frequently encountered in refurbished fleets and console upgrade programs.",
+      "family": "Optima",
+      "memory_hook": "Optima CT660 / CT540 = super common GE pre-owned workhorse CTs.",
+      "modality": "CT",
+      "references": "Optima CT520, Optima CT540, Optima CT580 (RT), Optima CT660",
+      "status": "Legacy / Installed Base",
+      "tier": "Mid-Tier / Workhorse"
+    },
+    {
+      "brand": "GE HealthCare",
+      "description": "Former high-definition diagnostic and dual-energy (Gemstone Spectral Imaging) family, plus dedicated wide-bore radiation therapy (RT) simulation systems for oncology planning.",
+      "family": "Discovery",
+      "memory_hook": "Discovery CT = GE's older high-end spectral & wide-bore RT CTs.",
+      "modality": "CT",
+      "references": "Discovery CT750 HD, Discovery CT590 RT, Discovery RT",
+      "status": "Legacy / Installed Base",
+      "tier": "High-End / Oncology RT"
+    },
+    {
+      "brand": "GE HealthCare",
+      "description": "Pioneering multi-slice CT family that established 64-slice volume scanning (VCT). End-of-life for new sales but still common in secondary, mobile, and budget/export markets.",
+      "family": "LightSpeed",
+      "memory_hook": "LightSpeed VCT = legendary legacy GE 64-slice CT (common in export/budget).",
+      "modality": "CT",
+      "references": "LightSpeed 16, LightSpeed Pro 16/32, LightSpeed VCT (64-slice), LightSpeed RT16",
+      "status": "Legacy / Installed Base",
+      "tier": "Foundational Multi-Slice"
+    },
+    {
+      "brand": "Siemens Healthineers",
+      "description": "World's first clinical photon-counting CT family using cadmium telluride (CdTe) QuantaMax detectors for ultra-high resolution, spectral data in every scan, and ultra-low radiation dose.",
+      "family": "NAEOTOM",
+      "memory_hook": "NAEOTOM Alpha = Siemens' flagship photon-counting CT.",
+      "modality": "CT",
+      "references": "NAEOTOM Alpha, NAEOTOM Alpha.Peak, NAEOTOM Alpha.Pro, NAEOTOM Alpha.Prime",
+      "status": "Current",
+      "tier": "Ultra-Premium / Photon-Counting"
+    },
+    {
+      "brand": "Siemens Healthineers",
+      "description": "Comprehensive conventional CT family covering tablet-operated routine systems (go. series), intelligent single-source high-speed systems (X.cite, X.ceed), and industry-leading Dual Source CT systems for cardiac/trauma (Pro.Pulse, Drive, Force).",
+      "family": "SOMATOM",
+      "memory_hook": "Hear 'SOMATOM' -> ALWAYS Siemens CT (from go. to Definition to Force).",
+      "modality": "CT",
+      "references": "SOMATOM go.Now / go.Up / go.All / go.Top, SOMATOM X.cite, SOMATOM X.ceed, SOMATOM Pro.Pulse, SOMATOM Drive, SOMATOM Force, SOMATOM Definition AS / Edge / Flash (Legacy)",
+      "status": "Current",
+      "tier": "Value to Flagship (Core Active Line)"
+    },
+    {
+      "brand": "Philips",
+      "description": "Detector-based dual-layer spectral CT that delivers always-on spectral information on every routine scan without needing pre-selected dual-energy protocols.",
+      "family": "Spectral CT",
+      "memory_hook": "Spectral CT 7500 / IQon = Philips' dual-layer spectral CT.",
+      "modality": "CT",
+      "references": "Spectral CT 7500, IQon Spectral CT (Legacy)",
+      "status": "Current",
+      "tier": "Flagship / Spectral"
+    },
+    {
+      "brand": "Philips",
+      "description": "Modern AI-enabled CT line built around Precise Image deep-learning reconstruction and NanoPanel Precise detectors for low-dose routine, trauma, and cardiac workflows.",
+      "family": "CT 5000 / 3000 Series",
+      "memory_hook": "Philips uses simple 'CT ####' numbers (CT 5300, CT 3500) for modern CTs.",
+      "modality": "CT",
+      "references": "CT 5300, CT 5100 Incisive, CT 3500",
+      "status": "Current",
+      "tier": "Value to Mid-High"
+    },
+    {
+      "brand": "Philips",
+      "description": "Workhorse CT platform known for patient-side gantry controls, AI-assisted positioning, and Philips' 'Tube for Life' guarantee to lower total cost of ownership.",
+      "family": "Incisive CT",
+      "memory_hook": "Incisive = Philips workhorse CT famous for 'Tube for Life'.",
+      "modality": "CT",
+      "references": "Incisive CT (64/128-slice)",
+      "status": "Current",
+      "tier": "Mid-Tier / Operational Efficiency"
+    },
+    {
+      "brand": "Philips",
+      "description": "Widely deployed previous-generation Philips CT platforms across general radiology and radiation oncology (Big Bore), still prevalent in installed bases and refurbished markets.",
+      "family": "Brilliance / Ingenuity",
+      "memory_hook": "Brilliance & Ingenuity = classic pre-owned Philips CT workhorses.",
+      "modality": "CT",
+      "references": "Brilliance 16/64, Brilliance iCT (256-slice), Brilliance Big Bore (RT), Ingenuity Core / Elite / Flex",
+      "status": "Legacy / Installed Base",
+      "tier": "Legacy Workhorse & Wide-Bore"
+    },
+    {
+      "brand": "Canon Medical",
+      "description": "Unified CT brand (formerly Toshiba) spanning compact 16-80 slice systems (Lightning, Serve) to flagship 16 cm wide-area 320-detector volume CT (Aquilion ONE) and 0.25 mm ultra-high-resolution CT (Precision), using AiCE/PIQE deep learning.",
+      "family": "Aquilion",
+      "memory_hook": "Hear 'Aquilion' -> ALWAYS Canon (formerly Toshiba) CT.",
+      "modality": "CT",
+      "references": "Aquilion ONE / INSIGHT Edition (320-row / 640-slice), Aquilion Precision (Ultra-High-Res), Aquilion Serve, Aquilion Prime SP, Aquilion Lightning, Aquilion Exceed LB (Large Bore)",
+      "status": "Current",
+      "tier": "Value to Flagship (Full Spectrum)"
+    },
+    {
+      "brand": "United Imaging",
+      "description": "Fast-growing CT portfolio built on Z-Detector architecture and uAI one-click positioning, offering ultra-wide 82 cm bores and single-beat cardiac imaging at competitive price points.",
+      "family": "uCT",
+      "memory_hook": "Lowercase 'u' prefix (uCT, uMR, uMI) -> ALWAYS United Imaging.",
+      "modality": "CT",
+      "references": "uCT 960+, uCT ATLAS (640-slice / 16 cm), uCT 868 (320-slice), uCT 780 / 760 (160-slice), uCT 550 / 520 (40-80 slice)",
+      "status": "Current",
+      "tier": "Value to Flagship (Full Spectrum)"
+    },
+    {
+      "brand": "GE HealthCare",
+      "description": "GE's flagship MRI umbrella powered by AIR Recon DL and lightweight AIR Coils. Covers 1.5T workhorses (Prime, Victor, Voyager, Artist), 3.0T clinical/research flagships (Hero, Architect, Premier, Bolt), helium-free designs, and 7.0T research.",
+      "family": "SIGNA",
+      "memory_hook": "Hear 'SIGNA' -> ALWAYS GE HealthCare MRI.",
+      "modality": "MRI",
+      "references": "SIGNA Prime, SIGNA Victor, SIGNA Artist, SIGNA Voyager, SIGNA Hero, SIGNA Premier, SIGNA Architect, SIGNA Bolt (3.0T), SIGNA Sprint / Freelium (Helium-Free), SIGNA 7.0T",
+      "status": "Current",
+      "tier": "Value to Ultra-High-Field (Core Active Line)"
+    },
+    {
+      "brand": "GE HealthCare",
+      "description": "Previous-generation 1.5T workhorse MRI systems (especially the wide-bore MR450w). Many remain in active clinical use and are upgradeable to SIGNA Artist Evo.",
+      "family": "Optima MR",
+      "memory_hook": "Optima MR450w = one of the most traded pre-owned GE 1.5T wide-bore MRIs.",
+      "modality": "MRI",
+      "references": "Optima MR450w (1.5T 70cm), Optima MR360 (1.5T), Optima MR430s (Extremity)",
+      "status": "Legacy / Installed Base",
+      "tier": "Mid-Tier / Workhorse"
+    },
+    {
+      "brand": "GE HealthCare",
+      "description": "Legacy 3.0T high-performance (Discovery) and entry-level 1.5T (Brivo) platforms; frequently seen in hospital fleets and refurbished markets.",
+      "family": "Discovery MR / Brivo MR",
+      "memory_hook": "Discovery MR750w = legacy GE 3T; Brivo MR355 = entry GE 1.5T.",
+      "modality": "MRI",
+      "references": "Discovery MR750 / MR750w (3.0T), Brivo MR355 (1.5T)",
+      "status": "Legacy / Installed Base",
+      "tier": "High-End 3T (Discovery) & Value 1.5T (Brivo)"
+    },
+    {
+      "brand": "Siemens Healthineers",
+      "description": "Industry-leading MRI family featuring BioMatrix patient-adaptive technology, Deep Resolve AI, and DryCool virtually helium-free magnets across 0.55T, 1.5T, 3.0T, and 7.0T.",
+      "family": "MAGNETOM",
+      "memory_hook": "Hear 'MAGNETOM' (Aera, Skyra, Sola, Vida, Free.Max) -> ALWAYS Siemens MRI.",
+      "modality": "MRI",
+      "references": "MAGNETOM Free.Star / Free.Max (0.55T, 80cm bore, DryCool), MAGNETOM Flow (1.5T DryCool), MAGNETOM Altea / Sola / Sempra (1.5T), MAGNETOM Lumina / Vida / Cima.X (3.0T), MAGNETOM Terra.X (7.0T), MAGNETOM Aera / Skyra (Legacy)",
+      "status": "Current",
+      "tier": "Low-Field to Ultra-High-Field (Full Spectrum)"
+    },
+    {
+      "brand": "Philips",
+      "description": "Current-generation Philips MRI naming. MR 5300 uses sealed BlueSeal magnet technology (~7L liquid helium, vent-pipe-free); MR 7700 delivers high-gradient 3.0T and multi-nuclei capabilities.",
+      "family": "MR Series (BlueSeal)",
+      "memory_hook": "BlueSeal / MR 5300 / MR 7700 = modern helium-free & 3T Philips MRIs.",
+      "modality": "MRI",
+      "references": "MR 5300 (1.5T BlueSeal), MR 7700 (3.0T Clinical & Research)",
+      "status": "Current",
+      "tier": "Mid-Tier to Flagship 3T"
+    },
+    {
+      "brand": "Philips",
+      "description": "Philips' dStream digital broadband MRI family combining SmartSpeed AI acceleration with helium-free 1.5T operations (Ambition) and high-performance 3.0T imaging (Elition).",
+      "family": "Ingenia",
+      "memory_hook": "Ingenia (Ambition / Elition) = Philips' core digital broadband MRI.",
+      "modality": "MRI",
+      "references": "Ingenia Ambition 1.5T (BlueSeal), Ingenia Elition 3.0T, Ingenia Evolution, Ingenia Prodiva 1.5T",
+      "status": "Current",
+      "tier": "Core Digital Broadband (1.5T & 3.0T)"
+    },
+    {
+      "brand": "Philips",
+      "description": "Older-generation Philips MRI systems still widely operating globally and frequently upgraded via SmartPath digital retrofits.",
+      "family": "Achieva / Intera",
+      "memory_hook": "Achieva & Intera = legacy Philips MRIs common in secondary/export markets.",
+      "modality": "MRI",
+      "references": "Achieva 1.5T / 3.0T (dStream), Intera 1.5T",
+      "status": "Legacy / Installed Base",
+      "tier": "Legacy Workhorse"
+    },
+    {
+      "brand": "Canon Medical",
+      "description": "Patient-centric MRI family (formerly Toshiba) known for Pianissimo acoustic noise reduction, compact footprints, and AiCE / PIQE deep-learning reconstruction.",
+      "family": "Vantage",
+      "memory_hook": "Hear 'Vantage' (Orian, Galan, Titan, Elan) -> ALWAYS Canon/Toshiba MRI.",
+      "modality": "MRI",
+      "references": "Vantage Orian (1.5T), Vantage Fortian (1.5T), Vantage Galan 3T / Supreme Edition, Vantage Elan (1.5T Legacy)",
+      "status": "Current",
+      "tier": "Value to Flagship (1.5T & 3.0T)"
+    },
+    {
+      "brand": "United Imaging",
+      "description": "AI-native MRI line (uAIFI platform) notable for the 75 cm ultra-wide-bore 3.0T Omega and the world's first clinical whole-body 5.0T MRI (Jupiter).",
+      "family": "uMR",
+      "memory_hook": "uMR = United Imaging MRI (famous for 75 cm Omega & 5.0T Jupiter).",
+      "modality": "MRI",
+      "references": "uMR 580 / 670 / 680 (1.5T), uMR 780 / Astra / Ultra (3.0T), uMR Omega (3.0T 75cm ultra-wide bore), uMR Jupiter (5.0T whole-body)",
+      "status": "Current",
+      "tier": "Mid-Tier to Ultra-High-Field (1.5T, 3.0T, 5.0T)"
+    },
+    {
+      "brand": "GE HealthCare",
+      "description": "GE's newest all-digital BGO-based PET/CT platform with ultra-high sensitivity, scalable axial FOV, Precision DL deep learning, and Theranostics readiness.",
+      "family": "Omni Legend",
+      "memory_hook": "Omni Legend = GE's flagship modern all-digital PET/CT.",
+      "modality": "PET/CT",
+      "references": "Omni Legend 16 cm, Omni Legend 21 cm, Omni Legend 32 cm, Omni Legend 64 cm / Mobile",
+      "status": "Current",
+      "tier": "Flagship / All-Digital High-Sensitivity"
+    },
+    {
+      "brand": "GE HealthCare",
+      "description": "Established digital SiPM Time-of-Flight (Discovery MI) and scalable high-sensitivity (Discovery IQ) PET/CT family widely used in oncology, neurology, and cardiology.",
+      "family": "Discovery PET/CT",
+      "memory_hook": "Discovery MI / IQ / 710 = GE's widely installed PET/CT family.",
+      "modality": "PET/CT",
+      "references": "Discovery MI (Gen 2 / 3-6 Ring), Discovery MI DR, Discovery IQ (Gen 2), Discovery 710 / 690 / 610 (Legacy)",
+      "status": "Current",
+      "tier": "Mid-Tier to High-End Digital & Analog"
+    },
+    {
+      "brand": "Siemens Healthineers",
+      "description": "Market-leading molecular imaging portfolio using LSO digital detectors and ultra-fast Time-of-Flight (down to <180 ps on Vision X), from compact air-cooled (Trinion) to extended axial FOV (Vision Quadra).",
+      "family": "Biograph",
+      "memory_hook": "Hear 'Biograph' (mCT, Horizon, Vision, Trinion) -> ALWAYS Siemens PET/CT.",
+      "modality": "PET/CT",
+      "references": "Biograph Vision Quadra (106 cm LAFOV), Biograph Vision (450 / 600 / X), Biograph Trinion (Air-Cooled Digital), Biograph Horizon (Legacy/Value), Biograph mCT (Legacy)",
+      "status": "Current",
+      "tier": "Value to Total-Body Flagship"
+    },
+    {
+      "brand": "Philips",
+      "description": "First commercially available fully digital PET/CT utilizing Digital Photon Counting (DPC) 1:1 crystal-to-sensor coupling for sharp small-lesion detectability and quantitation.",
+      "family": "Vereos",
+      "memory_hook": "Vereos = Philips' fully digital PET/CT.",
+      "modality": "PET/CT",
+      "references": "Vereos Digital PET/CT",
+      "status": "Current",
+      "tier": "High-End Fully Digital"
+    },
+    {
+      "brand": "Philips",
+      "description": "Previous-generation analog Time-of-Flight PET/CT systems still present in many hospital nuclear medicine departments.",
+      "family": "Ingenuity TF / Gemini TF",
+      "memory_hook": "Gemini TF & Ingenuity TF = legacy Philips analog PET/CTs.",
+      "modality": "PET/CT",
+      "references": "Ingenuity TF PET/CT, Gemini TF 16/64, Gemini TF Big Bore",
+      "status": "Legacy / Installed Base",
+      "tier": "Legacy Time-of-Flight"
+    },
+    {
+      "brand": "Canon Medical",
+      "description": "Air-cooled SiPM digital Time-of-Flight PET/CT paired with an Aquilion Prime SP CT, featuring a 27 cm axial FOV, 78 cm wide bore, and no water chiller requirement.",
+      "family": "Cartesion Prime",
+      "memory_hook": "Cartesion Prime = Canon's air-cooled digital PET/CT.",
+      "modality": "PET/CT",
+      "references": "Cartesion Prime (SP Edition)",
+      "status": "Current",
+      "tier": "High-End Digital Air-Cooled"
+    },
+    {
+      "brand": "United Imaging",
+      "description": "Digital SiPM PET/CT portfolio combining ultra-fast TOF (~190 ps), fine 2.76 mm crystal resolution, wide bores, and scalable axial FOVs including mobile-ready air-cooled units.",
+      "family": "uMI",
+      "memory_hook": "uMI = United Imaging's digital PET/CT lineup.",
+      "modality": "PET/CT",
+      "references": "uMI Panorama / Panorama GS (Scalable AFOV), uMI Panvivo (Air-Cooled), uMI 780, uMI 550",
+      "status": "Current",
+      "tier": "Mid-Tier to Ultra-Premium Digital"
+    },
+    {
+      "brand": "United Imaging",
+      "description": "World's first total-body PET/CT scanner capturing the entire human body simultaneously in a single bed position for ultra-low dose, ultra-fast, and whole-body dynamic pharmacokinetic imaging.",
+      "family": "uEXPLORER",
+      "memory_hook": "uEXPLORER = United Imaging's famous 2-meter total-body PET/CT.",
+      "modality": "PET/CT",
+      "references": "uEXPLORER Total-Body PET/CT (194 cm AFOV)",
+      "status": "Current",
+      "tier": "Total-Body Research & Clinical Flagship"
+    },
+    {
+      "brand": "GE HealthCare",
+      "description": "Industry benchmark mobile surgical fluoroscopy family. Covers compact all-in-one (One), extremity mini C-arms (MiniView), full-size flat-detector surgical/vascular (Elite CFD), and intraoperative 3D (OEC 3D).",
+      "family": "OEC",
+      "memory_hook": "Hear 'OEC' (9900, Elite, One, 3D) -> ALWAYS GE C-Arms (#1 US brand).",
+      "modality": "C-Arms",
+      "references": "OEC 3D (Mobile 3D CBCT), OEC Elite CFD (Super-C / Vascular / Ergo-C), OEC One CFD (All-in-One), OEC Elite MiniView (Mini C-Arm), OEC 9900 Elite / 9800 (Legacy)",
+      "status": "Current",
+      "tier": "Mini to Premium Mobile Surgical"
+    },
+    {
+      "brand": "Siemens Healthineers",
+      "description": "Comprehensive mobile C-arm family featuring Retina CMOS flat-panel detectors, CARE dose reduction, high-power vascular capability (Alpha), and intraoperative 3D spine/ortho imaging (Spin).",
+      "family": "Cios",
+      "memory_hook": "Hear 'Cios' (Select, Fusion, Alpha, Spin) -> ALWAYS Siemens C-Arms.",
+      "modality": "C-Arms",
+      "references": "Cios Select, Cios Fit, Cios Fusion, Cios Flow, Cios Alpha (Vascular/High-Power), Cios Spin (Mobile 3D), Cios MindMotion",
+      "status": "Current",
+      "tier": "Value to Premium Mobile 3D"
+    },
+    {
+      "brand": "Philips",
+      "description": "Unified modern surgical C-arm platform built for fast positioning, tablet-like usability, MetalSmart artifact reduction, and high-power vascular/endovascular guidance (Zenition 70/90).",
+      "family": "Zenition",
+      "memory_hook": "Zenition (10/30/50/70/90) = Philips' modern surgical C-Arm line.",
+      "modality": "C-Arms",
+      "references": "Zenition 10, Zenition 30, Zenition 50, Zenition 70, Zenition 90 Motorized",
+      "status": "Current",
+      "tier": "Value to High-End Surgical & Vascular"
+    },
+    {
+      "brand": "Philips",
+      "description": "Previous-generation Philips mobile C-arms widely installed in outpatient surgery centers, pain management clinics, and hospital ORs.",
+      "family": "Veradius / Pulsera / Endura",
+      "memory_hook": "BV Pulsera / Endura / Veradius = very common pre-owned Philips C-Arms.",
+      "modality": "C-Arms",
+      "references": "Veradius Unity (Flat Detector), BV Pulsera, BV Endura, BV Libra",
+      "status": "Legacy / Installed Base",
+      "tier": "Legacy Mobile C-Arms"
+    },
+    {
+      "brand": "Ziehm Imaging",
+      "description": "Dedicated C-arm specialist flagship line known for liquid cooling (SmartCooling), high-power mobile hybrid-OR performance, and motorized 3D intraoperative imaging for spine and vascular.",
+      "family": "Ziehm Vision",
+      "memory_hook": "Ziehm Vision RFD = German C-Arm specialist (liquid-cooled & 3D).",
+      "modality": "C-Arms",
+      "references": "Ziehm Vision RFD 3D (CMOS 3D), Ziehm Vision RFD Hybrid Edition (25-30 kW), Ziehm Vision RFD, Ziehm Vision FD",
+      "status": "Current",
+      "tier": "Mid-Tier to Hybrid-OR Mobile 3D"
+    },
+    {
+      "brand": "Ziehm Imaging",
+      "description": "Compact, single-unit mobile C-arm with integrated monitor and small footprint, designed for orthopedics, pain management, urology, and space-constrained ORs.",
+      "family": "Ziehm Solo",
+      "memory_hook": "Ziehm Solo = compact all-in-one C-Arm for tight ORs & pain clinics.",
+      "modality": "C-Arms",
+      "references": "Ziehm Solo FD",
+      "status": "Current",
+      "tier": "Compact / All-in-One"
+    },
+    {
+      "brand": "OrthoScan",
+      "description": "Leading specialist family of mini C-arms (Ziehm-Orthoscan group) dedicated to hand, wrist, elbow, foot, and ankle orthopedic and podiatric surgeries with pediatric-certified low dose.",
+      "family": "TAU / Mobile DI (Mini C-Arms)",
+      "memory_hook": "OrthoScan TAU / Mobile DI = #1 Mini C-Arm for hands, wrists & feet.",
+      "modality": "C-Arms",
+      "references": "OrthoScan TAU 2020, OrthoScan TAU 1515, OrthoScan TAU 1512, OrthoScan VERSA Mini, OrthoScan Mobile DI",
+      "status": "Current",
+      "tier": "Specialty Extremity Mini C-Arm"
+    },
+    {
+      "brand": "GE HealthCare",
+      "description": "GE's general imaging and radiology ultrasound family for abdominal, vascular, MSK, breast, and interventional exams, spanning flagship cSound architecture (E10) to portable cart/laptop systems.",
+      "family": "LOGIQ",
+      "memory_hook": "LOGIQ = GE General Imaging / Radiology Ultrasound.",
+      "modality": "Ultrasound",
+      "references": "LOGIQ E10 / E10s, LOGIQ Fortis, LOGIQ Totus, LOGIQ P10 / P9, LOGIQ e (Portable)",
+      "status": "Current",
+      "tier": "General Imaging & Shared Service"
+    },
+    {
+      "brand": "GE HealthCare",
+      "description": "Global market-leading OB/GYN and maternal-fetal medicine ultrasound family renowned for Lyric/HDlive 3D/4D fetal rendering and automated AI fetal biometry.",
+      "family": "Voluson",
+      "memory_hook": "Voluson = GE Women's Health / OB-GYN Ultrasound (#1 in 4D baby imaging).",
+      "modality": "Ultrasound",
+      "references": "Voluson Expert 22 / 20 / 18, Voluson Signature 20 / 18, Voluson Swift, Voluson P8, Voluson E10 / E8 (Legacy)",
+      "status": "Current",
+      "tier": "Specialty Women's Health / OB-GYN"
+    },
+    {
+      "brand": "GE HealthCare",
+      "description": "Dedicated echocardiography and cardiovascular ultrasound family offering 4D TEE/TTE, automated strain quantification (AFI), and structural heart interventional guidance.",
+      "family": "Vivid",
+      "memory_hook": "Vivid = GE Cardiology / Echo Ultrasound.",
+      "modality": "Ultrasound",
+      "references": "Vivid E95 (4D Flagship), Vivid E90, Vivid S70N / S60N, Vivid T9 / T8, Vivid iq (Portable)",
+      "status": "Current",
+      "tier": "Specialty Cardiovascular"
+    },
+    {
+      "brand": "GE HealthCare",
+      "description": "Purpose-built point-of-care ultrasound family for Emergency Medicine, ICU, and Anesthesia featuring cleanable touchscreens and real-time AI tools (Auto VTI, Auto IVC, Auto B-lines).",
+      "family": "Venue",
+      "memory_hook": "Venue = GE Point-of-Care (ER / ICU / Anesthesia) Ultrasound.",
+      "modality": "Ultrasound",
+      "references": "Venue, Venue Go, Venue Fit, Venue Sprint",
+      "status": "Current",
+      "tier": "Point-of-Care (POCUS) / Critical Care"
+    },
+    {
+      "brand": "GE HealthCare",
+      "description": "Wireless, pocket-sized dual-probe handheld ultrasound devices connecting to iOS/Android smartphones and tablets for rapid bedside triage and physical exams.",
+      "family": "Vscan",
+      "memory_hook": "Vscan Air = GE wireless pocket handheld ultrasound.",
+      "modality": "Ultrasound",
+      "references": "Vscan Air CL (Curved/Linear), Vscan Air SL (Sector/Linear), Vscan Extend (Legacy)",
+      "status": "Current",
+      "tier": "Handheld / Pocket POCUS"
+    },
+    {
+      "brand": "GE HealthCare",
+      "description": "Accessible, reliable ultrasound family designed for primary care, private clinics, and emerging markets needing broad everyday clinical versatility at a lower price point.",
+      "family": "Versana",
+      "memory_hook": "Versana = GE budget / primary-care clinic ultrasound.",
+      "modality": "Ultrasound",
+      "references": "Versana Premier, Versana Balance, Versana Active (Portable), Versana Essential",
+      "status": "Current",
+      "tier": "Value / Primary Care & Clinic"
+    },
+    {
+      "brand": "Philips",
+      "description": "Philips' flagship premium ultrasound platform with nSIGHT beamforming, PureWave transducers, TrueVue 3D/4D, and advanced AI quantification for radiology and cardiology.",
+      "family": "EPIQ",
+      "memory_hook": "EPIQ (Elite / CVx) = Philips' flagship top-tier ultrasound.",
+      "modality": "Ultrasound",
+      "references": "EPIQ Elite (General Imaging/OB), EPIQ CVx (Cardiovascular), EPIQ CVxi (Interventional Echo)",
+      "status": "Current",
+      "tier": "Flagship / Ultra-Premium"
+    },
+    {
+      "brand": "Philips",
+      "description": "High-throughput workhorse shared-service ultrasound line inheriting EPIQ's interface and PureWave probes for busy hospital departments and outpatient clinics.",
+      "family": "Affiniti",
+      "memory_hook": "Affiniti 70/50 = Philips' high-volume workhorse ultrasound.",
+      "modality": "Ultrasound",
+      "references": "Affiniti 70, Affiniti 50, Affiniti 30, Affiniti CVx",
+      "status": "Current",
+      "tier": "Mid-to-High Shared Service"
+    },
+    {
+      "brand": "Philips",
+      "description": "Portable laptop-style systems (Compact 5000) sharing EPIQ/Affiniti transducers for bedside/ICU use, plus budget-friendly cart systems (ClearVue).",
+      "family": "Compact / ClearVue",
+      "memory_hook": "CX50 / Compact 5000 = Philips portable; ClearVue = Philips budget cart.",
+      "modality": "Ultrasound",
+      "references": "Compact 5000 Series (5500 / 5500CV / 5300), CX50 (Legacy Portable), ClearVue 850 / 650 / 550",
+      "status": "Current",
+      "tier": "Portable & Value Cart"
+    },
+    {
+      "brand": "Philips",
+      "description": "App-based handheld ultrasound transducers plugging directly into compatible mobile devices, featuring integrated Reacts live tele-ultrasound collaboration.",
+      "family": "Lumify",
+      "memory_hook": "Lumify = Philips smartphone plug-in handheld ultrasound.",
+      "modality": "Ultrasound",
+      "references": "Lumify S4-1 (Phased), Lumify C5-2 (Curved), Lumify L12-4 (Linear)",
+      "status": "Current",
+      "tier": "Handheld / Tele-Ultrasound"
+    },
+    {
+      "brand": "Siemens Healthineers",
+      "description": "Unified ultrasound brand covering deep-penetration BioAcoustic general imaging (Sequoia), AI-first structural heart/cardiology (Origin), and compact shared-service systems (Juniper, Redwood, Maple).",
+      "family": "ACUSON",
+      "memory_hook": "Hear 'ACUSON' (tree names: Sequoia, Juniper, Redwood, Maple) -> ALWAYS Siemens Ultrasound.",
+      "modality": "Ultrasound",
+      "references": "ACUSON Sequoia (Flagship General), ACUSON Origin (AI Cardiovascular), ACUSON Juniper (Compact Shared), ACUSON Redwood (Value Shared), ACUSON Maple (Entry/Multi-purpose), ACUSON SC2000 (Legacy Echo), ACUSON Freestyle (Wireless POCUS)",
+      "status": "Current",
+      "tier": "Value to Flagship (Full Spectrum)"
+    },
+    {
+      "brand": "Canon Medical",
+      "description": "Flagship and high-end ultrasound family known for Superb Micro-vascular Imaging (SMI), liver attenuation/shear-wave elastography, and ultra-wideband iBeam transducers.",
+      "family": "Aplio",
+      "memory_hook": "Aplio (i800/i900/a550) = Canon/Toshiba premium ultrasound.",
+      "modality": "Ultrasound",
+      "references": "Aplio i-series / Prism Edition (i900, i800, i700), Aplio a-series (a550, a450), Aplio me, Aplio flex",
+      "status": "Current",
+      "tier": "Mid-High to Flagship"
+    },
+    {
+      "brand": "Canon Medical",
+      "description": "Compact, battery-capable routine diagnostic ultrasound carts balancing maneuverability with high-resolution general imaging and vascular performance.",
+      "family": "Xario",
+      "memory_hook": "Xario = Canon mid-tier compact cart ultrasound.",
+      "modality": "Ultrasound",
+      "references": "Xario 200G, Xario 100G",
+      "status": "Current",
+      "tier": "Mid-Tier / Compact Shared Service"
+    },
+    {
+      "brand": "Canon Medical",
+      "description": "Ultra-portable tablet and laptop-style ultrasound systems designed for bedside, emergency, and MSK point-of-care diagnostics.",
+      "family": "Viamo",
+      "memory_hook": "Viamo = Canon portable / POCUS ultrasound.",
+      "modality": "Ultrasound",
+      "references": "Viamo sv7, Viamo c100",
+      "status": "Current",
+      "tier": "Portable / Point-of-Care"
+    },
+    {
+      "brand": "Mindray",
+      "description": "Premium cart-based ultrasound family powered by ZST+ (Zone Sonography Technology) for software-based beamforming, high-end radiology, elastography, and cardiovascular imaging.",
+      "family": "Resona",
+      "memory_hook": "Resona = Mindray's flagship premium ultrasound line.",
+      "modality": "Ultrasound",
+      "references": "Resona A20, Resona I9, Resona 7, Resona R9",
+      "status": "Current",
+      "tier": "Flagship / Premium"
+    },
+    {
+      "brand": "Mindray",
+      "description": "High-value shared-service cart systems bringing ZST+ image quality and automated workflows to community hospitals, clinics, and private practices.",
+      "family": "Consona / DC Series",
+      "memory_hook": "Consona & DC Series = Mindray's high-value clinic/hospital carts.",
+      "modality": "Ultrasound",
+      "references": "Consona N9 / N8 / N7 / N6, DC-80 / DC-70 / DC-60 (Legacy/Value)",
+      "status": "Current",
+      "tier": "Value to Mid-Tier Shared Service"
+    },
+    {
+      "brand": "Mindray",
+      "description": "Dedicated point-of-care touchscreen carts (TE/TEX), rugged laptop units (M series), and wireless handheld probes (TE Air) built for anesthesia, ER, and critical care.",
+      "family": "TE / TEX / M Series",
+      "memory_hook": "TE / TEX / M9 = Mindray POCUS & portable ultrasounds.",
+      "modality": "Ultrasound",
+      "references": "TEX20, TE X, TE7 Max, TE9, M9 / M8 (Laptop), TE Air (Wireless Handheld)",
+      "status": "Current",
+      "tier": "Point-of-Care (POCUS) & Portable"
+    },
+    {
+      "brand": "Samsung Medison",
+      "description": "General imaging and shared-service ultrasound line powered by Crystal Architecture, MV-Flow microvascular imaging, and S-Shearwave liver diagnostics.",
+      "family": "RS / V Series",
+      "memory_hook": "RS85 & V8/V7 = Samsung radiology & shared-service ultrasound.",
+      "modality": "Ultrasound",
+      "references": "RS85 Prestige, V8, V7, V6, V5",
+      "status": "Current",
+      "tier": "Mid-Tier to Flagship Radiology & Shared"
+    },
+    {
+      "brand": "Samsung Medison",
+      "description": "Premium OB/GYN ultrasound platform featuring CrystalVue 3D/4D rendering, Live ViewAssist AI, and ergonomic chair-integrated designs (I10).",
+      "family": "HERA",
+      "memory_hook": "HERA = Samsung's premium Women's Health / OB-GYN ultrasound.",
+      "modality": "Ultrasound",
+      "references": "HERA Z20, HERA W10 Elite, HERA W9, HERA I10",
+      "status": "Current",
+      "tier": "Specialty Women's Health / OB-GYN"
+    },
+    {
+      "brand": "Fujifilm SonoSite",
+      "description": "Gold-standard ruggedized point-of-care ultrasound family built to withstand drops and harsh bedside environments in ER, trauma, ICU, anesthesia, and military medicine.",
+      "family": "SonoSite",
+      "memory_hook": "SonoSite (PX, LX, Edge II) = Fujifilm's ultra-rugged ER/ICU POCUS.",
+      "modality": "Ultrasound",
+      "references": "SonoSite LX (Large-Screen POCUS), SonoSite PX (Hybrid POCUS), SonoSite ST, SonoSite ZX, SonoSite Edge II, SonoSite SII, SonoSite iViz",
+      "status": "Current",
+      "tier": "Rugged Point-of-Care (POCUS) Specialist"
+    },
+    {
+      "brand": "GE HealthCare",
+      "description": "GE's flagship ceiling-mounted Overhead Tube Suspension (OTS) and floor-mounted fixed digital radiography rooms featuring Helix AI processing and FlashPad wireless detectors.",
+      "family": "Definium",
+      "memory_hook": "Definium = GE fixed hospital Digital X-Ray rooms.",
+      "modality": "X-Ray / DR",
+      "references": "Definium Tempo, Definium 656 HD, Definium Pace, Discovery XR656 (Legacy)",
+      "status": "Current",
+      "tier": "Mid-Tier to Flagship Fixed DR Rooms"
+    },
+    {
+      "brand": "GE HealthCare",
+      "description": "Iconic motorized mobile digital X-ray line built for rapid bedside imaging in ER, ICU, and NICU with zero-force telescoping columns and wireless FlashPad detectors.",
+      "family": "Optima / AMX Mobile",
+      "memory_hook": "AMX / XR240amx = GE's iconic mobile bedside X-Ray carts.",
+      "modality": "X-Ray / DR",
+      "references": "AMX Navigate, Optima XR240amx (AMX 240), Optima XR220amx (Legacy)",
+      "status": "Current",
+      "tier": "Mobile Bedside Digital X-Ray"
+    },
+    {
+      "brand": "Siemens Healthineers",
+      "description": "Premium ceiling-suspended digital radiography rooms featuring myExam 3D camera-assisted collimation, automated tracking, and wireless MAX detectors.",
+      "family": "Ysio",
+      "memory_hook": "Ysio (X.pree / Max) = Siemens' flagship automated ceiling X-Ray room.",
+      "modality": "X-Ray / DR",
+      "references": "YSIO X.pree, Ysio Max",
+      "status": "Current",
+      "tier": "Flagship Automated Ceiling DR Rooms"
+    },
+    {
+      "brand": "Siemens Healthineers",
+      "description": "Versatile, high-throughput floor- and ceiling-mounted DR rooms designed for everyday hospital radiology, orthopedics, and outpatient imaging centers.",
+      "family": "Multix",
+      "memory_hook": "Multix Impact / Fusion = Siemens' workhorse fixed X-Ray rooms.",
+      "modality": "X-Ray / DR",
+      "references": "Multix Impact, Multix Impact C (Ceiling), Multix Fusion Max, Multix Select DR (Legacy)",
+      "status": "Current",
+      "tier": "Value to Mid-High Fixed DR Rooms"
+    },
+    {
+      "brand": "Siemens Healthineers",
+      "description": "Highly maneuverable motorized mobile DR systems with antimicrobial coatings, articulated arms, and seamless hospital Wi-Fi security.",
+      "family": "Mobilett",
+      "memory_hook": "Mobilett (Elara / Impact / Mira) = ALWAYS Siemens mobile X-Ray.",
+      "modality": "X-Ray / DR",
+      "references": "MOBILETT Elara Max, MOBILETT Impact, MOBILETT Mira Max (Legacy)",
+      "status": "Current",
+      "tier": "Mobile Bedside Digital X-Ray"
+    },
+    {
+      "brand": "Philips",
+      "description": "Configurable hospital DR rooms built on the Eleva user interface and lightweight SkyPlate wireless detectors with live camera beam alignment.",
+      "family": "DigitalDiagnost",
+      "memory_hook": "DigitalDiagnost = Philips fixed X-Ray rooms (uses SkyPlate detectors).",
+      "modality": "X-Ray / DR",
+      "references": "DigitalDiagnost C90, DigitalDiagnost C50, DuraDiagnost (Value)",
+      "status": "Current",
+      "tier": "Mid-High to Flagship Fixed DR Rooms"
+    },
+    {
+      "brand": "Philips",
+      "description": "High-power mobile DR carts bringing DigitalDiagnost room-grade Eleva workflow and SkyPlate detectors to the patient's bedside.",
+      "family": "MobileDiagnost",
+      "memory_hook": "MobileDiagnost wDR = Philips mobile bedside DR X-Ray.",
+      "modality": "X-Ray / DR",
+      "references": "MobileDiagnost wDR, MobileDiagnost M50",
+      "status": "Current",
+      "tier": "Mobile Bedside Digital X-Ray"
+    },
+    {
+      "brand": "Canon Medical",
+      "description": "Robust, cost-effective general radiography rooms pairing high-frequency generators with Canon's industry-leading lightweight CXDI wireless flat-panel detectors.",
+      "family": "Radrex",
+      "memory_hook": "Radrex + CXDI detectors = Canon fixed X-Ray rooms.",
+      "modality": "X-Ray / DR",
+      "references": "Radrex i5 / Flex Edition (with CXDI Wireless Detectors)",
+      "status": "Current",
+      "tier": "Value to Mid-Tier Fixed DR Rooms"
+    },
+    {
+      "brand": "Carestream",
+      "description": "Massive US installed base in both hospital mobile X-ray (the famous collapsible-column DRX-Revolution) and universal wireless DRX retrofit panels.",
+      "family": "DRX Series",
+      "memory_hook": "DRX-Revolution (mobile) & DRX-Evolution (room) = Carestream X-Ray.",
+      "modality": "X-Ray / DR",
+      "references": "DRX-Revolution (Mobile), DRX-Evolution Plus (Room), DRX-Compass, DRX Plus Detectors",
+      "status": "Current",
+      "tier": "Fixed Rooms, Mobiles & Retrofit Panels"
+    },
+    {
+      "brand": "Fujifilm",
+      "description": "Widely adopted DR rooms, compact mobile carts (FDR Go), and ultra-lightweight waterproof D-EVO wireless flat-panel detectors.",
+      "family": "FDR Series",
+      "memory_hook": "FDR (Go / Visionary / D-EVO) = Fujifilm Digital X-Ray.",
+      "modality": "X-Ray / DR",
+      "references": "FDR Go PLUS (Mobile), FDR Visionary Suite (Room), FDR D-EVO III Wireless Panels",
+      "status": "Current",
+      "tier": "Fixed Rooms, Mobiles & D-EVO Detectors"
+    },
+    {
+      "brand": "Shimadzu",
+      "description": "Ultra-reliable Japanese X-ray engineering heavily deployed across US hospitals and orthopedic clinics, especially the collapsible MobileDaRt mobile DR line.",
+      "family": "RADspeed / MobileDaRt",
+      "memory_hook": "MobileDaRt & RADspeed = Shimadzu X-Ray.",
+      "modality": "X-Ray / DR",
+      "references": "RADspeed Pro / Fit (Rooms), MobileDaRt Evolution MX8 (Mobile)",
+      "status": "Current",
+      "tier": "Fixed Rooms & High-Volume Mobile DR"
+    },
+    {
+      "brand": "GE HealthCare",
+      "description": "Next-generation 3D ring SPECT/CT using 12 contouring Cadmium Zinc Telluride (CZT) digital detectors for ultra-fast whole-body imaging and Theranostics.",
+      "family": "StarGuide",
+      "memory_hook": "StarGuide = GE's futuristic 3D ring CZT SPECT/CT flagship.",
+      "modality": "Nuclear / SPECT-CT",
+      "references": "StarGuide (12-Detector Digital CZT Ring)",
+      "status": "Current",
+      "tier": "Flagship 3D Ring Digital CZT SPECT/CT"
+    },
+    {
+      "brand": "GE HealthCare",
+      "description": "GE's core general-purpose dual-head gamma camera and hybrid SPECT/CT portfolio ranging from standalone NaI SPECT (NM 830) to digital CZT + diagnostic CT (870 CZT).",
+      "family": "NM / NM-CT 800 Series",
+      "memory_hook": "NM/CT 800 (and legacy 640/670/Infinia) = GE general SPECT/CT.",
+      "modality": "Nuclear / SPECT-CT",
+      "references": "NM/CT 870 CZT, NM/CT 870 DR, NM/CT 860, NM 830, Optima NM/CT 640 (Legacy), Discovery NM/CT 670 (Legacy), Infinia Hawkeye (Legacy)",
+      "status": "Current",
+      "tier": "Mid-Tier to Flagship General SPECT & SPECT/CT"
+    },
+    {
+      "brand": "GE HealthCare",
+      "description": "Dedicated compact solid-state CZT cardiac gamma camera designed specifically for high-throughput cardiology stress-test clinics.",
+      "family": "MyoSPECT",
+      "memory_hook": "MyoSPECT / NM 530c = GE's dedicated cardiac CZT camera.",
+      "modality": "Nuclear / SPECT-CT",
+      "references": "MyoSPECT, Discovery NM 530c (Legacy)",
+      "status": "Current",
+      "tier": "Dedicated Cardiac CZT SPECT"
+    },
+    {
+      "brand": "Siemens Healthineers",
+      "description": "Industry-dominant dual-head SPECT and SPECT/CT family covering standalone cameras (Evo), quantitative xSPECT/CT (Intevo), and modern automated diagnostic SPECT/CT (Pro.specta).",
+      "family": "Symbia",
+      "memory_hook": "Hear 'Symbia' (Evo, Intevo, Pro.specta, T16) -> ALWAYS Siemens Nuclear / SPECT-CT.",
+      "modality": "Nuclear / SPECT-CT",
+      "references": "Symbia Pro.specta (Modern SPECT/CT), Symbia Intevo / Intevo Bold (xSPECT Quant), Symbia Evo / Evo Excel (Standalone SPECT), Symbia T2 / T6 / T16 / S / E (Legacy)",
+      "status": "Current",
+      "tier": "Value to Flagship SPECT & SPECT/CT (Full Spectrum)"
+    },
+    {
+      "brand": "Philips",
+      "description": "Modular dual-head gamma camera and flat-panel cone-beam SPECT/CT line widely present in US hospital nuclear medicine departments and secondary markets.",
+      "family": "BrightView",
+      "memory_hook": "BrightView (XCT) = Philips' widely installed legacy SPECT camera.",
+      "modality": "Nuclear / SPECT-CT",
+      "references": "BrightView, BrightView XCT, Forte / Skylight (Legacy)",
+      "status": "Legacy / Installed Base",
+      "tier": "General SPECT & Flat-Panel XCT"
+    },
+    {
+      "brand": "Spectrum Dynamics",
+      "description": "Innovative 360-degree contouring 12-arm digital CZT hybrid SPECT/CT system built for ultra-high sensitivity whole-body oncology, neuro, cardiac, and theranostics.",
+      "family": "VERITON",
+      "memory_hook": "VERITON-CT = Spectrum Dynamics' 360° digital CZT SPECT/CT.",
+      "modality": "Nuclear / SPECT-CT",
+      "references": "VERITON-CT 200 / 400 Series",
+      "status": "Current",
+      "tier": "Flagship 360° Digital CZT SPECT/CT"
+    },
+    {
+      "brand": "Spectrum Dynamics",
+      "description": "High-speed upright/reclining solid-state CZT cardiac gamma camera heavily favored by outpatient cardiology offices for rapid myocardial perfusion scans.",
+      "family": "D-SPEC",
+      "memory_hook": "D-SPEC = Spectrum Dynamics' famous upright cardiac CZT camera.",
+      "modality": "Nuclear / SPECT-CT",
+      "references": "D-SPEC Cardio",
+      "status": "Current",
+      "tier": "Dedicated Cardiac Digital CZT SPECT"
+    },
+    {
+      "brand": "Hologic",
+      "description": "Dominant US mammography platform featuring Genius 3D Tomosynthesis, C-View synthetic 2D, and Clarity HD high-resolution detectors. Note: Hologic enforces strict service-key policies.",
+      "family": "Selenia Dimensions / 3Dimensions",
+      "memory_hook": "Hear 'Selenia' or '3Dimensions' -> ALWAYS Hologic Mammography (#1 US brand).",
+      "modality": "Mammography",
+      "references": "3Dimensions (Clarity HD), Selenia Dimensions 6000 / 9000 (Genius 3D), Selenia (Legacy 2D)",
+      "status": "Current",
+      "tier": "Market Leader — 2D & 3D Tomosynthesis"
+    },
+    {
+      "brand": "GE HealthCare",
+      "description": "Patient-centric digital mammography and 3D tomosynthesis family featuring ergonomic rounded detector edges, patient-assisted compression (Dueta), and contrast-enhanced spectral mammography.",
+      "family": "Senographe",
+      "memory_hook": "Hear 'Senographe' (Pristina / Essential) -> ALWAYS GE HealthCare Mammography.",
+      "modality": "Mammography",
+      "references": "Senographe Pristina (3D DBT / Dueta), Senographe Essential (Legacy), Senographe Crystal Nova",
+      "status": "Current",
+      "tier": "Value to Flagship 2D / 3D DBT"
+    },
+    {
+      "brand": "Siemens Healthineers",
+      "description": "Siemens' wide-angle (50°) 3D breast tomosynthesis and digital mammography family offering high depth resolution, automated breast density assessment, and low-dose Prime technology.",
+      "family": "MAMMOMAT",
+      "memory_hook": "Hear 'MAMMOMAT' (Revelation / B.brilliant / Inspiration) -> ALWAYS Siemens Mammography.",
+      "modality": "Mammography",
+      "references": "MAMMOMAT B.brilliant, MAMMOMAT Revelation, MAMMOMAT Fusion, MAMMOMAT Inspiration (Legacy)",
+      "status": "Current",
+      "tier": "Mid-Tier to Flagship Wide-Angle 3D DBT"
+    },
+    {
+      "brand": "Fujifilm",
+      "description": "Digital mammography and 3D tomosynthesis platform using hexagonal close-pattern (HCP) detectors and flexible Comfort Paddles for lower-dose, higher-comfort exams.",
+      "family": "ASPIRE Cristalle",
+      "memory_hook": "ASPIRE Cristalle / AMULET = Fujifilm Digital Mammography.",
+      "modality": "Mammography",
+      "references": "ASPIRE Cristalle (with DBT), AMULET Sophinity / Innovality",
+      "status": "Current",
+      "tier": "Mid-High 2D / 3D DBT"
+    },
+    {
+      "brand": "Siemens Healthineers",
+      "description": "Industry-leading dynamic flat-panel R&F room family spanning tableside (Agile), remote 2-in-1 DR+Fluoro (dRF), and modular Q.namix systems with MAX wireless detector sharing.",
+      "family": "Luminos",
+      "memory_hook": "Hear 'Luminos' (Agile, dRF, Q.namix, Fusion) -> ALWAYS Siemens Fluoroscopy / R&F.",
+      "modality": "Fluoroscopy / R&F",
+      "references": "Luminos Q.namix (R / T), Luminos Agile Max (Tableside), Luminos dRF Max (2-in-1 Remote), Luminos Fusion, Luminos Lotus Max",
+      "status": "Current",
+      "tier": "Mid-Tier to Flagship Dynamic FPD R&F"
+    },
+    {
+      "brand": "GE HealthCare",
+      "description": "Widely installed US hospital R&F room family (especially the Precision 500D II-based workhorse and flat-panel 600FP), frequently encountered in hospital replacements and export markets.",
+      "family": "Precision",
+      "memory_hook": "Precision 500D / 600FP = GE's classic hospital Fluoroscopy / R&F room.",
+      "modality": "Fluoroscopy / R&F",
+      "references": "Precision 500D, Precision RXi, Precision MPi, Precision 600FP (Flat Panel)",
+      "status": "Legacy / Installed Base",
+      "tier": "Workhorse Hospital R&F Rooms"
+    },
+    {
+      "brand": "Philips",
+      "description": "High-utilization 2-in-1 remote-controlled DR + Fluoroscopy rooms combining Dynamic UNIQUE processing, Grid-Controlled Fluoroscopy (GCF) dose reduction, and Eleva workflow.",
+      "family": "CombiDiagnost / ProxiDiagnost",
+      "memory_hook": "CombiDiagnost R90 / ProxiDiagnost = Philips Fixed Fluoroscopy / R&F.",
+      "modality": "Fluoroscopy / R&F",
+      "references": "CombiDiagnost R90 (Fluoroscopy 7000 R), ProxiDiagnost N90, EasyDiagnost Eleva (Legacy)",
+      "status": "Current",
+      "tier": "2-in-1 Remote & Compact Dynamic FPD R&F"
+    },
+    {
+      "brand": "Canon Medical",
+      "description": "Ultimax-i is a unique multipurpose C-arm R&F room providing oblique/lateral angulation for GI, ortho, and routine angiography; Kalare is Canon/Toshiba's widely installed legacy R&F room.",
+      "family": "Ultimax-i / Kalare",
+      "memory_hook": "Ultimax-i & Kalare = Canon (ex-Toshiba) Fixed Fluoroscopy / R&F.",
+      "modality": "Fluoroscopy / R&F",
+      "references": "Ultimax-i (Multipurpose C-Arm FPD), Kalare (Legacy II/FPD R&F)",
+      "status": "Current",
+      "tier": "Multipurpose C-Arm R&F & Classic R&F"
+    },
+    {
+      "brand": "Shimadzu",
+      "description": "Universal hospital R&F platform renowned for ultra-low table height, 17x17\" dynamic FPD, slot radiography (full-spine/long-leg), and built-in digital tomosynthesis.",
+      "family": "Sonialvision",
+      "memory_hook": "Sonialvision G4 = Shimadzu's flagship universal Fluoroscopy / R&F room.",
+      "modality": "Fluoroscopy / R&F",
+      "references": "Sonialvision G4 (LX Edition), Sonialvision Safire (Legacy)",
+      "status": "Current",
+      "tier": "Flagship Universal FPD R&F + Tomosynthesis"
+    },
+    {
+      "brand": "Philips",
+      "description": "Global market-leading Cath Lab and Interventional Radiology platform (~70% US share with Allura) featuring FlexArm ceiling mobility, FlexVision large display, and StentBoost Live.",
+      "family": "Azurion",
+      "memory_hook": "Azurion = Philips' #1 modern Cath Lab / Interventional suite.",
+      "modality": "Cath / Angio Labs",
+      "references": "Azurion 7 (B20/15 Biplane, C20 FlexArm, M20, M12), Azurion 5, Azurion 3 (M12/M15)",
+      "status": "Current",
+      "tier": "Market Leader — Flagship Interventional Suite"
+    },
+    {
+      "brand": "Philips",
+      "description": "The single most traded pre-owned Cath/Angio family in the US secondary market — heavily prized by outpatient vascular OBLs (FD20) and cardiac cath labs (FD10).",
+      "family": "Allura Xper",
+      "memory_hook": "Allura Xper FD10 / FD20 = #1 pre-owned Philips Cath/Vascular Lab.",
+      "modality": "Cath / Angio Labs",
+      "references": "Allura Xper FD20 (Vascular/IR), Allura Xper FD10 (Cardiac), Allura Xper FD20/10 Biplane, AlluraClarity",
+      "status": "Legacy / Installed Base",
+      "tier": "Workhorse Pre-Owned Cath & Vascular OBL"
+    },
+    {
+      "brand": "Siemens Healthineers",
+      "description": "Comprehensive interventional cardiology, neuro, and vascular angiography family spanning budget OBL labs (ARTIS one), workhorse installed base (ARTIS zee), and robotic hybrid ORs (pheno / icono).",
+      "family": "ARTIS",
+      "memory_hook": "Hear 'ARTIS' (zee, Q, pheno, icono) -> ALWAYS Siemens Cath / Angio Lab.",
+      "modality": "Cath / Angio Labs",
+      "references": "ARTIS icono (Floor / Ceiling / Biplane), ARTIS pheno (Robotic), ARTIS Q / Q.zen, ARTIS zee (Legacy Floor/Ceiling/Biplane), ARTIS one",
+      "status": "Current",
+      "tier": "Value to Robotic Hybrid-OR Flagship"
+    },
+    {
+      "brand": "GE HealthCare",
+      "description": "GE's interventional image-guided systems (IGS) covering floor/ceiling cardiac & vascular labs (Innova) and modern personalized-workflow / laser-guided mobile-gantry suites (Allia IGS 7).",
+      "family": "Allia / Innova",
+      "memory_hook": "Allia & Innova (IGS 520/540/4100) = GE HealthCare Cath / Angio Labs.",
+      "modality": "Cath / Angio Labs",
+      "references": "Allia IGS 5 / IGS 7 (Mobile-Gantry Hybrid), Innova IGS 520 / 530 / 540, Innova IGS 630 (Biplane), Innova 2100 / 3100 / 4100 (Legacy)",
+      "status": "Current",
+      "tier": "Mid-Tier to Flagship Cardiac & Vascular IGS"
+    },
+    {
+      "brand": "Canon Medical",
+      "description": "High-definition interventional angiography family featuring 76-micron Hi-Def detectors for neuro/cardiac micro-devices and seamless CT-angio hybrid pairing.",
+      "family": "Alphenix",
+      "memory_hook": "Alphenix (and legacy Infinix-i) = Canon/Toshiba Cath & Angio Labs.",
+      "modality": "Cath / Angio Labs",
+      "references": "Alphenix Core+, Alphenix Sky+, Alphenix Biplane, Alphenix 4D CT, Infinix-i (Legacy)",
+      "status": "Current",
+      "tier": "High-Def Interventional & Hybrid 4DCT"
+    },
+    {
+      "brand": "Shimadzu",
+      "description": "Compact-footprint cardiac and vascular angiography systems featuring AI-powered SCORE StentView and low-dose SCORE PRO Advance imaging.",
+      "family": "Trinias",
+      "memory_hook": "Trinias = Shimadzu Cath / Angio Lab.",
+      "modality": "Cath / Angio Labs",
+      "references": "Trinias Unity Edition (F12 / C12 / C16 / B12 Biplane), Trinias Opera",
+      "status": "Current",
+      "tier": "Compact High-Efficiency Interventional"
+    },
+    {
+      "brand": "Dornier MedTech",
+      "description": "Industry benchmark electromagnetic (EMSE) shock wave lithotripsy family featuring OptiCouple optical coupling, integrated flat-panel fluoroscopy/ultrasound targeting, and high stone-free rates.",
+      "family": "Delta Series (Delta III / II)",
+      "memory_hook": "Hear 'Dornier Delta' -> #1 global/US Shock Wave Lithotripter (ESWL).",
+      "modality": "Lithotripsy (ESWL)",
+      "references": "Dornier Delta III Pro, Dornier Delta III, Dornier Delta II (Legacy), Dornier Gemini (Urology Workstation)",
+      "status": "Current",
+      "tier": "Market Leader — Flagship Stationary & Mobile ESWL"
+    },
+    {
+      "brand": "Dornier MedTech",
+      "description": "Modular, highly transportable electromagnetic lithotripters built for ASCs, space-constrained ORs, and mobile lithotripsy route vans; pairs seamlessly with mobile C-arms and ultrasound.",
+      "family": "Compact Series (Sigma / Delta II)",
+      "memory_hook": "Dornier Compact Sigma / Delta = top mobile/modular ESWL for ASCs & route vans.",
+      "modality": "Lithotripsy (ESWL)",
+      "references": "Dornier Compact Sigma, Dornier Compact Delta II, Dornier Compact Delta (Legacy)",
+      "status": "Current",
+      "tier": "Mobile / Modular Shared-Route ESWL"
+    },
+    {
+      "brand": "Storz Medical",
+      "description": "Swiss-engineered electromagnetic cylindrical-coil lithotripters renowned for dual-focus depth, high-res flat-panel X-ray + inline ultrasound (SLX-F2), and compact mobile versatility (SLK).",
+      "family": "MODULITH",
+      "memory_hook": "Hear 'MODULITH' (SLX-F2 / SLK) -> ALWAYS Storz Medical Lithotripsy.",
+      "modality": "Lithotripsy (ESWL)",
+      "references": "MODULITH SLX-F2 (connect / FD21), MODULITH SLK (inline / intelli)",
+      "status": "Current",
+      "tier": "Premium Swiss Stationary & Mobile ESWL"
+    },
+    {
+      "brand": "Richard Wolf",
+      "description": "Piezoelectric double-layer shock wave lithotripter delivering quiet, ultra-precise triple-focus stone fragmentation often performed on an outpatient basis with minimal or no anesthesia.",
+      "family": "PiezoLith",
+      "memory_hook": "PiezoLith = Richard Wolf's quiet piezoelectric lithotripter.",
+      "modality": "Lithotripsy (ESWL)",
+      "references": "PiezoLith 3000Plus, PiezoLith 3000",
+      "status": "Current",
+      "tier": "Piezoelectric Low-Anesthesia ESWL"
+    },
+    {
+      "brand": "EDAP TMS",
+      "description": "Electro-conductive shock wave lithotripsy family offering flexible modular positioning (i-move) and integrated Visio-Track infrared ultrasound stone localization.",
+      "family": "Sonolith",
+      "memory_hook": "Sonolith (i-move / i-sys) = EDAP TMS Lithotripsy.",
+      "modality": "Lithotripsy (ESWL)",
+      "references": "Sonolith i-move, Sonolith i-sys, Sonolith Praktis (Legacy)",
+      "status": "Current",
+      "tier": "Electro-Conductive Compact & Stationary ESWL"
+    },
+    {
+      "brand": "Siemens Healthineers",
+      "description": "Widely installed legacy Siemens electromagnetic lithotripsy systems still encountered in hospital urology suites, mobile routes, and international export markets.",
+      "family": "MODULARIS / Lithoskop",
+      "memory_hook": "MODULARIS & Lithoskop = legacy Siemens Lithotripsy (ESWL).",
+      "modality": "Lithotripsy (ESWL)",
+      "references": "MODULARIS Variostar, MODULARIS Uro Plus, Lithoskop",
+      "status": "Legacy / Installed Base",
+      "tier": "Legacy Hospital & Mobile ESWL"
+    }
+  ],
+  "oem_metadata": {
+    "urls": {
+      "Canon Medical": "https://us.medical.canon/",
+      "Carestream": "https://www.carestream.com/",
+      "Dornier MedTech": "https://www.dornier.com/",
+      "EDAP TMS": "https://www.edap-tms.com/",
+      "Fujifilm": "https://www.fujifilm.com/us/en/healthcare",
+      "Fujifilm SonoSite": "https://www.sonosite.com/",
+      "GE HealthCare": "https://www.gehealthcare.com/",
+      "Hologic": "https://www.hologic.com/",
+      "Mindray": "https://www.mindray.com/na/",
+      "OrthoScan": "https://www.orthoscan.com/",
+      "Philips": "https://www.usa.philips.com/healthcare",
+      "Richard Wolf": "https://www.richard-wolf.com/",
+      "Samsung Medison": "https://www.samsunghealthcare.com/",
+      "Shimadzu": "https://www.shimadzu-usa.com/",
+      "Siemens Healthineers": "https://www.siemens-healthineers.com/",
+      "Spectrum Dynamics": "https://spectrum-dynamics.com/",
+      "Storz Medical": "https://www.storzmedical.com/",
+      "United Imaging": "https://usa.united-imaging.com/",
+      "Ziehm Imaging": "https://www.ziehm.com/"
+    },
+    "colors": {
+      "Canon Medical": "#bc0024",
+      "Carestream": "#f36f21",
+      "Dornier MedTech": "#003a70",
+      "EDAP TMS": "#0077b6",
+      "Fujifilm": "#009944",
+      "Fujifilm SonoSite": "#009944",
+      "GE HealthCare": "#6022a6",
+      "Hologic": "#0072ce",
+      "Mindray": "#d91e2a",
+      "OrthoScan": "#0077b6",
+      "Philips": "#0b5ed7",
+      "Richard Wolf": "#005596",
+      "Samsung Medison": "#1428a0",
+      "Shimadzu": "#e60012",
+      "Siemens Healthineers": "#ec6602",
+      "Spectrum Dynamics": "#0082c8",
+      "Storz Medical": "#004b93",
+      "United Imaging": "#00529b",
+      "Ziehm Imaging": "#004b93"
+    }
+  },
+  "dealers": {
+    "entities": [
+      {
+        "category": "Major Pre-Owned Dealer",
+        "description": "One of the largest US secondary-market players (~$100M scale), recently acquired by Siemens primarily for its parts and service division. Grew from broker-only to a 50k+ email subscriber base. Note: Uses a lean staff engineer team (<20) and subcontracts heavily on piecemeal installs.",
+        "focus": "Full-Line Refurb, Parts, Service & Mobile Rentals",
+        "hq": "Holt, Michigan (160,000 sq ft)",
+        "name": "Block Imaging",
+        "relationship": "Direct Competitor (Owned by Siemens)"
+      },
+      {
+        "category": "Major Pre-Owned Dealer",
+        "description": "Founded by Rob Manetta with a massive NJ warehouse and strong monthly inventory/pricing email engine; acquired by Merry X-Ray (a huge US X-ray distributor/service player). Well-connected across US cryo farms and European MRI sourcing.",
+        "focus": "MRI, CT, Multi-Modality Stock & X-Ray Distribution",
+        "hq": "New Jersey (Acquired by Merry X-Ray)",
+        "name": "Nationwide Imaging / Merry X-Ray",
+        "relationship": "Competitor & Industry Peer"
+      },
+      {
+        "category": "Major Pre-Owned Dealer",
+        "description": "Major national medical imaging provider competing alongside Block and Nationwide in pre-owned fixed systems, mobile coach leases, and interim clinical solutions.",
+        "focus": "Mobile & Fixed MRI, CT, PET/CT Sales & Rentals",
+        "hq": "Streamwood, Illinois",
+        "name": "Shared Imaging",
+        "relationship": "Direct Competitor"
+      },
+      {
+        "category": "Major Pre-Owned Dealer",
+        "description": "Long-standing Florida-based refurbished imaging dealer active in both US outpatient sales and international export across Latin America and emerging markets.",
+        "focus": "Refurbished CT, MRI, PET/CT, C-Arms & Export",
+        "hq": "Orlando, Florida",
+        "name": "Amber Diagnostics",
+        "relationship": "Direct Competitor"
+      },
+      {
+        "category": "Major Pre-Owned Dealer",
+        "description": "PE-backed national consolidator offering refurbished diagnostic imaging, surgical/patient monitoring equipment, OEM-alternative parts, and nationwide field service.",
+        "focus": "Multi-Modality Imaging, Cath/Angio, Parts & Service",
+        "hq": "Louisville, Kentucky (National)",
+        "name": "Avante Health Solutions",
+        "relationship": "Direct Competitor"
+      },
+      {
+        "category": "Major Pre-Owned Dealer",
+        "description": "Established Florida pre-owned imaging dealer focused on hospital liquidations, refurbishing, and global export of heavy diagnostic modalities.",
+        "focus": "Pre-Owned CT, MRI, Nuclear, PET/CT & Export",
+        "hq": "Fort Myers, Florida",
+        "name": "Integrity Medical Systems",
+        "relationship": "Direct Competitor"
+      },
+      {
+        "category": "Backend ISO & Cryo Farm",
+        "description": "Premier independent technical backend house operating a California cryo farm and remote MRI magnet monitoring. Strongly recommended as a non-competing engineering partner that protects JYC's customer relationships.",
+        "focus": "MRI, CT & PET/CT Technical Backend + Cryo Farm + Remote Monitoring",
+        "hq": "California (National Coverage)",
+        "name": "Southwest Medical Resources",
+        "relationship": "Trusted Non-Competing Partner"
+      },
+      {
+        "category": "Backend ISO & Cryo Farm",
+        "description": "Led by Marshall Shannon — widely regarded as one of the sharpest independent Philips engineers in the US. Operates a large Texas warehouse and cryo farm storing magnets and mobile units.",
+        "focus": "Independent Philips CT/MRI Specialist & Texas Cryo Farm",
+        "hq": "Texas",
+        "name": "Image Technology Consulting (ITC)",
+        "relationship": "Trusted Technical Partner"
+      },
+      {
+        "category": "Backend ISO & Cryo Farm",
+        "description": "Led by Larry Knight — top independent Siemens technical specialist in Texas, closely aligned with Image Technology Consulting for cryo storage, troubleshooting, and field installs.",
+        "focus": "Independent Siemens MRI/CT Specialist",
+        "hq": "Texas",
+        "name": "Ultima Diagnostic",
+        "relationship": "Trusted Technical Partner"
+      },
+      {
+        "category": "Regional Dealers",
+        "description": "Consolidating regional dealers (CMI in Carolinas, PMI in Northeast, AMI nationwide) handling Konica/Fuji X-ray and trade-ins, plus MedLab (independent Siemens dealer in South Florida open to trade-in deals).",
+        "focus": "Regional X-Ray, Multi-Modality & Trade-In Channels",
+        "hq": "Carolinas / Northeast / National / South FL",
+        "name": "CMI / PMI / AMI & MedLab",
+        "relationship": "Trade-In & Regional Channel Peers"
+      },
+      {
+        "category": "Parts & Salvage",
+        "description": "Major imaging parts companies that buy salvaged OEM MRI/CT components (e.g., harvesting parts from running legacy Siemens systems for up to $250k over time when whole-system resale is dead).",
+        "focus": "OEM Replacement Parts & End-of-Life Salvage",
+        "hq": "Milwaukee, WI (Technical Prospects)",
+        "name": "Technical Prospects & Triangene",
+        "relationship": "Parts Buyer / Exit Channel"
+      },
+      {
+        "category": "OEM Refurb Programs",
+        "description": "OEM certified pre-owned programs set the top-end price ceiling (e.g., GE GoldSeal at ~$550k with 1-yr warranty). JYC wins end-user deals by right-sizing clinical specs $100k–$150k below GoldSeal with reliable independent service.",
+        "focus": "Factory-Refurbished Systems with OEM Warranty",
+        "hq": "Global OEM Divisions",
+        "name": "GE GoldSeal / Siemens ecoline / Philips Diamond Select",
+        "relationship": "Price Anchor Competitor"
+      },
+      {
+        "category": "Marketplaces & Associations",
+        "description": "DOTmed is the #1 daily benchmark for secondary-market pricing and dealer vetting. IAMERS connects vetted international remanufacturers/dealers. RSNA (Chicago) is best used Monday–Tuesday for 1-on-1 relationship meetings.",
+        "focus": "Pricing Discovery, Vetting & Global Dealer Network",
+        "hq": "Global / Chicago (RSNA)",
+        "name": "DOTmed, IAMERS & RSNA",
+        "relationship": "Essential Industry Infrastructure"
+      }
+    ],
+    "urls": {
+      "Amber Diagnostics": "https://www.amberusa.com/",
+      "Avante Health Solutions": "https://avantehs.com/",
+      "Block Imaging": "https://www.blockimaging.com/",
+      "DOTmed, IAMERS & RSNA": "https://www.iamers.org/",
+      "Image Technology Consulting (ITC)": "https://www.itcimaging.com/",
+      "Integrity Medical Systems": "https://www.integritymed.com/",
+      "Nationwide Imaging / Merry X-Ray": "https://www.nationwideimaging.com/",
+      "Shared Imaging": "https://www.sharedimaging.com/",
+      "Southwest Medical Resources": "https://www.swmedical.com/",
+      "Technical Prospects & Triangene": "https://www.technicalprospects.com/",
+      "Ultima Diagnostic": "https://ultimadiagnostic.com/"
+    },
+    "geographic_strategy_text": "Dealers — JYC Medical Knowledge Base \n US Medical Imaging Dealers \n Study the major US pre-owned imaging dealers and competitors, trusted non-competing cryo farms and backend ISOs, parts salvage outlets, and OEM refurbishment programs.\n 13 Key Players \n 6 Categories \n Dealers, Competitors, Cryo Farms & Industry Players\n Filter by role to study direct competitors, trusted backend engineering partners, parts buyers, and OEM refurb programs.\n All Categories \n Reset \n Geographic & Sourcing Strategy \n Where to Hunt vs. Where to Avoid\n Avoid saturated broker hubs when selling to end users: Miami (~40 brokers), Dallas, Houston, Chicago, NY, LA, and Orlando.\n Target underserved secondary & non-metro US markets (e.g., Gainesville FL, Sherman TX, Oklahoma/OKC, rural regional hospitals) where few reps call.\n Export outlet via Laredo, TX -> Mexico is ideal for US 'charge-to-pull' systems, beat-up used X-rays, and budget $2k ultrasounds bundled for Mexican dealers."
+  },
+  "home_raw_text": "Knowledge Base Home — JYC Medical Knowledge Base \n ☎ +1 (336) 791-7263 \n ✉ jp@jycmedical.com \n ● Aventura, FL · Internal Sales Enablement Portal \n jycmedical.com ↗ \n [JYC Medical Logo] \n Knowledge Base Sales & Market Playbook \n Home Modalities 101 OEMs & Lines Dealers US Market \n Study Quiz \n JYC Medical Knowledge Base \n Your structured study and onboarding portal to learn medical imaging modalities, recognize OEM product lines, understand competitors and hospital buyers, and master JYC Medical's deal fundamentals.\n 11 Modalities \n 19 OEMs \n 96 Product Lines \n 55 Eval Questions \n Start Here — Knowledge Base Modules\n Choose a module below to study each pillar of the pre-owned medical imaging business.\n Module 1 \n Modalities 101 & Purchase Questions\n Start with a 1-page visual table of all 11 modalities (CT, MRI, PET/CT, C-Arms, US, X-Ray, Nuclear, Mammo, R&F, Cath & Lithotripsy), then dive deep into how each works and what to ask sellers.\n Explore all 11 modalities → \n Module 2 \n OEMs & Product Lines\n Study the full product tree by Modality → OEM or OEM → Modality , compare Current vs. Legacy families, and practice with the Equipment Study Quiz.\n Browse by Modality, OEM or Quiz → \n Module 3 \n Dealers\n Directory of major US pre-owned imaging dealers (Block, Nationwide/Merry X-Ray, Shared Imaging, Amber, Avante), trusted cryo farms & ISOs, and industry platforms.\n Explore US dealers, ISOs & cryo farms → \n Module 4 \n US Market\n JYC's 3-segment US market framework (Hospitals by size, Imaging Centers & consolidation, Mobile Rental businesses), decision-makers, and 2026 AHA hospital stats.\n Explore US markets, decision-makers & mobiles → \n The \"Big 4\" OEM Study Cheat Sheet\n Memorize these four umbrella brand patterns first — they cover 80%+ of the equipment you will encounter.\n [GE HealthCare] \n CT: Revolution / Optima · MRI: SIGNA · PET/CT: Omni Legend / Discovery · C-Arms: OEC · US: LOGIQ / Voluson / Vivid · X-Ray: Definium / AMX · Mammo: Senographe · R&F: Precision · Cath: Allia / Innova\n [Siemens Healthineers] \n CT: SOMATOM / NAEOTOM · MRI: MAGNETOM · PET/CT: Biograph · C-Arms: Cios · US: ACUSON · X-Ray: Ysio / Multix / Mobilett · Nuc: Symbia · Mammo: MAMMOMAT · R&F: Luminos · Cath: ARTIS\n [Philips] \n CT: Spectral CT / Incisive / Brilliance · MRI: Ingenia / BlueSeal · PET/CT: Vereos · C-Arms: Zenition / Pulsera · US: EPIQ / Affiniti · X-Ray: DigitalDiagnost · R&F: CombiDiagnost · Cath: Azurion / Allura (#1 US)\n [Canon Medical] \n CT: Aquilion · MRI: Vantage · PET/CT: Cartesion Prime · US: Aplio / Xario · X-Ray: Radrex · R&F: Ultimax-i / Kalare · Cath: Alphenix · (Formerly Toshiba Medical)\n Visual OEM Directory (19 Manufacturers)\n Build visual memory for every OEM logo you will see on equipment plates, quotes, and hospital floors.\n [GE HealthCare] \n 25 families · C-Arms, CT, Cath / Angio Labs, Fluoroscopy / R&F, MRI, Mammography, Nuclear / SPECT-CT, PET/CT, Ultrasound, X-Ray / DR\n View Product Lines → \n [Siemens Healthineers] \n 14 families · C-Arms, CT, Cath / Angio Labs, Fluoroscopy / R&F, Lithotripsy (ESWL), MRI, Mammography, Nuclear / SPECT-CT, PET/CT, Ultrasound, X-Ray / DR\n View Product Lines → \n [Philips] \n 21 families · C-Arms, CT, Cath / Angio Labs, Fluoroscopy / R&F, MRI, Nuclear / SPECT-CT, PET/CT, Ultrasound, X-Ray / DR\n View Product Lines → \n [Canon Medical] \n 9 families · CT, Cath / Angio Labs, Fluoroscopy / R&F, MRI, PET/CT, Ultrasound, X-Ray / DR\n View Product Lines → \n [United Imaging] \n 4 families · CT, MRI, PET/CT\n View Product Lines → \n [Ziehm Imaging] \n 2 families · C-Arms\n View Product Lines → \n OrthoScan \n 1 family · C-Arms\n View Product Lines → \n [Mindray] \n 3 families · Ultrasound\n View Product Lines → \n [Samsung Medison] \n 2 families · Ultrasound\n View Product Lines → \n [Fujifilm SonoSite] \n 1 family · Ultrasound\n View Product Lines → \n [Carestream] \n 1 family · X-Ray / DR\n View Product Lines → \n [Fujifilm] \n 2 families · Mammography, X-Ray / DR\n View Product Lines → \n [Shimadzu] \n 3 families · Cath / Angio Labs, Fluoroscopy / R&F, X-Ray / DR\n View Product Lines → \n [Spectrum Dynamics] \n 2 families · Nuclear / SPECT-CT\n View Product Lines → \n [Hologic] \n 1 family · Mammography\n View Product Lines → \n [Dornier MedTech] \n 2 families · Lithotripsy (ESWL)\n View Product Lines → \n [Storz Medical] \n 1 family · Lithotripsy (ESWL)\n View Product Lines → \n Richard Wolf \n 1 family · Lithotripsy (ESWL)\n View Product Lines → \n EDAP TMS \n 1 family · Lithotripsy (ESWL)\n View Product Lines → \n JYC Pre-Owned OEM Risk & Strategy Matrix\n Distilled from 42+ years of field engineering experience — know which OEMs are safest to buy, install, and support in the secondary market.\n [GE HealthCare] \n Green Light (Safest US Bet) \n Safest US brand for pre-owned MRI and CT (~60% CT share; ~80% C-Arm share via OEC). GE's South Carolina magnet shell has been consistent for 20+ years (12x+/16x/23x share interchangeable parts), and GE CTs use air-cooled tubes (much easier for outpatient centers). Watch out for fee-per-scan leases with remote disable switches.\n [Siemens Healthineers] \n Strong — Know the Parts Rule \n Top-tier engineering (Avanto, Espree, Aera, Skyra; SOMATOM CTs), but parts are NOT interchangeable across models. Avoid legacy Symphony/Harmony (water-cooled, OEM support ended) and Concerto 0.2T. Siemens offers a free 24-hour install service key; never touch illegal keys.\n [Philips] \n Selective (Great Cath/US, Caution CT/MR) \n Market leader in Cath Labs (~70% US share) and strong in cardiac ultrasound (EPIQ/Affiniti), plus quiet mini-chillers — but avoid modern Philips CT/MRI unless supported by an elite Philips specialist (like Image Technology Consulting) due to cryptic error logs and key lockouts.\n [Canon Medical] \n High Caution (Legacy Keys & Parts) \n After Canon acquired Toshiba, legacy support/keys became difficult and parts can be scarce or expensive, turning 2-week installs into 10-week headaches. Confirm parts/key path before bidding on older Vantage/Aquilion systems.\n Fujifilm / Hitachi & Hologic \n Niche / Specialist Only \n Hitachi open MRIs are mostly limited to veterinary/niche use and require dedicated specialists after the Fuji acquisition. Hologic (mammography/US) is notorious for strict service key lockouts.\n JYC Deal Playbook & Commercial Fundamentals\n Core valuation terms, OEM key rights, and deal-structure basics distilled from JYC's internal knowledge base.\n Valuation Decoder \n FMV · OLV · RV · IPV\n FMV (Fair Market Value): Average asking price of equivalent systems today.\n OLV (Orderly Liquidation Value): Wholesale \"as-is / where-is\" value where buyer handles removal.\n RV (Replacement Value): Cost to replace with equivalent or better system.\n IPV (In-Place Valuation): Tax/acquisition value including full room installation.\n Seller Tip: Warn sellers not to shop 1 unit to 6+ brokers — it creates fake oversupply and crashes their price.\n Passwords, Codes & Keys \n PCKs & FDA AIAT (21 CFR 1020.30)\n Know Your Site ID: OEMs track machines by Site ID / Functional Location — verify it on the console sticker before calling tech support.\n Protect Room Assets: Never let manuals, backup disks, phantoms, or USB dongles leave the equipment room.\n FDA AIAT Right: Under 21 CFR 1020.30, OEMs must provide service info/codes needed to Assemble, Install, Adjust & Test ionizing-radiation systems.\n Sales & Deal Terms \n How JYC Wins & Protects Margin\n Cash-Flow Terms: 50–60% down, 20–30% pre-shipment, 10% holdback after install.\n Sell on Spec: Focus on commoditized ~7-year-old models (6–9 mo end-user cycle); avoid holding MRIs unpowered in storage.\n Hold Silence: Ask \"Who are we competing against & where are they at?\" — then stay silent until they answer.\n Service Continuity Letter: Request OEM/ISO proof of continuous PM visits to maximize resale value.\n How JYC Medical Makes Deals Happen\n Operating in the secondary diagnostic imaging market since 2003 (US nationwide & global export).\n Buy Side \n Acquisition & Liquidation\n We purchase surplus, trade-in, and decommissioned imaging systems directly from hospitals, imaging networks, and clinics — valuing tubes, magnets, probes, and software accurately.\n Sell Side \n Pre-Owned Equipment Sales\n We connect outpatient imaging centers, ASCs, hospitals, and international buyers with reliable pre-owned systems at a fraction of new OEM capital cost.\n Execution \n Turnkey De-Install & Logistics\n We manage complex removals: MRI helium ramp-downs & cryo-preservation, heavy rigging/cranes, climate-controlled nuclear transport, containerization, and customs export.\n Ready to Test Your Equipment Knowledge ?\n Practice brand-to-modality recall with real OEM logos or review JYC Medical's modality-by-modality study guide.\n Launch Study Quiz → Open Modalities 101 \n [JYC Medical Logo] \n Pre-Owned Medical Imaging Equipment — Global Sales, Acquisition & Turnkey Logistics. Internal knowledge base built to help JYC Medical sales reps and agents master modalities, OEMs, competitors, and US market dynamics.\n Imaging Modalities\n CT Scanners \n MRI Systems \n PET/CT Systems \n Mobile C-Arms \n Diagnostic Ultrasound \n X-Ray / Digital Radiography \n Nuclear / SPECT-CT \n Mammography (2D / 3D) \n Fluoroscopy / R&F Rooms \n Cath / Interventional Angio \n Lithotripsy (ESWL) \n Knowledge Base\n Knowledge Base Home \n Modalities 101 & Purchase Q&A \n OEMs & Product Lines \n Equipment Study Quiz \n Dealers \n US Market \n Direct Contact\n Aventura, FL 33180, United States\n Phone: +1 (336) 791-7263\n Email: jp@jycmedical.com\n Web: jycmedical.com \n &copy; JYC Medical · Internal Sales & Market Knowledge Base \n Pre-Owned Diagnostic Imaging · US Nationwide & Global Export",
+  "us_market_raw_text": "US Market — JYC Medical Knowledge Base \n US Medical Imaging Market \n Understand how JYC Medical segments the US market across Hospitals , Outpatient Imaging Centers , and Mobile Imaging Rental Businesses — and learn to recognize the biggest players and decision-makers in each.\n 6,100 \n Total U.S. Hospitals \n AHA 2026 Official Survey \n 5,121 \n Community Hospitals \n 3,324 Urban · 1,797 Rural \n 3,567 \n In Multi-Hospital Systems \n 69.7% of community hospitals \n 907,216 \n Total Staffed Beds \n 35.66M annual admissions \n ~2,500 \n US Outpatient Imaging Centers \n ~1,200–1,250 run MRI/CT \n How JYC Conceptualizes the US Market (3 Core Segments)\n Size and ownership structure determine whether purchasing is corporate/OEM-controlled or autonomous — and where JYC's sourcing niche lives.\n 1. The Hospital Market\n Divided by Hospital Size \n Hospitals are segmented primarily by scale and ownership structure, which directly dictates how equipment is bought, maintained, and disposed of.\n Large Multi-Hospital Chains & Corporate Systems \n Corporate-Controlled / OEM-Entrenched \n Operate many locations with purchasing and replacement decisions concentrated at the corporate level. They maintain strong entrenched OEM relationships for trade-in desks and multi-year maintenance programs.\n Smaller Regional & Independent Hospitals \n JYC's Primary Sourcing Niche \n Underserved by big dealers and far more autonomous in capital and equipment disposal decisions. This is the core hospital niche JYC currently serves for sourcing pre-owned imaging equipment.\n 2. The Outpatient Imaging Center Market\n Divided by Size · Consolidating \n Outpatient centers split into corporate nationwide chains vs. physician-owned clinics — with a strong ongoing industry trend toward M&A consolidation.\n Large Nationwide Chains (e.g., RadNet, SimonMed, Akumin, RAYUS) \n Corporate-Style Purchasing \n Behave much like large corporate hospital systems, with centralized corporate purchasing, standardized OEM fleets, and multi-layer approval processes.\n Smaller Independent Physician-Owned Centers \n Owner / CEO-Led (Watch Consolidation) \n Faster, direct decisions led by the physician-owner or CEO depending on site count. Important trend: many independent centers are being acquired by larger groups and transitioning toward corporate-style procurement.\n 3. Mobile Imaging Rental Businesses\n Hospital Bridge & JYC Sourcing Channel \n Specialized companies that own fleets of mobile MRI, CT, and PET/CT trailers and rent them to hospitals and health systems.\n Why Hospitals Rent Mobile Equipment \n Peaks · Testing · Asset Sharing \n Hospitals use mobile rentals to handle seasonal/referral demand peaks, test a new clinical service line before committing to fixed construction, or share a scanner across multiple hospitals when single-site scan volume isn't high enough.\n Strategic Opportunity for JYC Medical \n Used Mobile Sourcing Channel \n Beyond serving hospitals, mobile rental operators regularly rotate and retire fleet trailers — making them a valuable channel where JYC can source and buy used mobile imaging equipment.\n Decision-Makers & \"Little Kingdoms\" by Facility Type\n From regional independent hospitals (where Radiology leads the capital cycle) to corporate chains (where Finance/Asset Disposition manages the fleet).\n Regional & Independent Hospitals \n Radiology Director / Imaging Manager\n Main Point of Contact & Primary Decision-Maker \n Role in the process: Oversees the entire capital lifecycle of imaging equipment — evaluates when a replacement is needed, requests capital budget, and leads the process end-to-end (while prioritizing 'do no harm' and zero clinical disruption).\n  JYC Approach: Primary relationship to build. Arm your champion with a clean 1-page summary covering fair value, timeline, and safe removal so they can easily align executive leadership and facilities.\n Regional & Independent Hospitals \n CEO / Executive Leadership\n High-Capital Sign-Off \n Role in the process: Because replacing an MRI, CT, or Cath Lab is a major capital expenditure for an independent hospital, the CEO or CFO participates in final budget and disposal approval.\n  JYC Approach: Frame offers clearly around Fair Market Value (FMV), Orderly Liquidation Value (OLV), and capital-cost offset vs. OEM trade-in desks.\n Regional & Independent Hospitals \n Materials Management / Supply Chain / Purchasing\n Negotiation & Disposal Execution \n Role in the process: Often delegated by hospital leadership to handle commercial negotiation of both the new equipment purchase and the disposal/sale of the outgoing used equipment.\n  JYC Approach: Deliver clean, transparent contracts with clear as-is/where-is removal terms, insurance certificates, and fast turnaround.\n Regional & Independent Hospitals \n Facility Manager / Project Manager\n Site Execution & Building Safety \n Role in the process: Steps in during physical execution (e.g., removing or installing an MRI) to oversee building facilities, rigging paths, crane access, security, and protecting walls/floors.\n  JYC Approach: Collaborate early on de-install logistics; for MRI wall knockouts, let the hospital use its own approved building contractor so JYC is never blamed for facility damage.\n Large Corporate Hospital Chains \n Corporate Imaging Director + Capital Disposition Partner\n Fleet-Wide Asset & Disposal Control \n Role in the process: In big systems, a corporate imaging leader pairs with a Finance / Asset Disposition partner who tracks the entire multi-site fleet (serial numbers, ages, and lifespans) and runs the formal process for selling used equipment.\n  JYC Approach: Position JYC as a reliable, turnkey liquidation partner capable of handling multi-site removals, helium ramp-downs, and consistent nationwide reporting.\n Outpatient Imaging Centers \n Corporate Procurement vs. Physician-Owner / CEO\n Direct Decision vs. Consolidation Shift \n Role in the process: Nationwide chains operate with centralized corporate decisions, while smaller pher physician-owned centers are led directly by the owner or CEO — though ongoing M&A consolidation is shifting more independent centers into corporate groups.\n 🎯 JYC Approach: Build direct owner/CEO relationships at independent and 2–10 site groups while staying nimble before consolidation locks them into corporate OEM contracts.\n Biggest U.S. Hospital Chains & Health Systems\n Recognize the largest corporate hospital networks — centralized purchasing, entrenched OEM trade-in desks, and dedicated capital disposition teams.\n [HCA Healthcare] \n HCA Healthcare\n 📍 Nashville, TN\n For-Profit (Largest US Chain) \n 185+ Hospitals · 2,400+ Care Sites · 20 States\n America's largest for-profit hospital operator. Runs highly centralized corporate purchasing and OEM trade-in contracts through its GPO subsidiary HealthTrust, with dedicated corporate capital asset management.\n [CommonSpirit Health] \n CommonSpirit Health\n 📍 Chicago, IL\n Nonprofit Catholic System \n 140+ Hospitals · 2,200+ Care Sites · 24 States\n One of the largest nonprofit health systems in the US (formed by merging Dignity Health and Catholic Health Initiatives). Strong regional divisions paired with corporate imaging & supply-chain governance.\n [Ascension] \n Ascension\n 📍 St. Louis, MO\n Nonprofit Catholic System \n 135+ Hospitals · 19 States & DC\n Massive national Catholic health system operating centralized procurement (The Resource Group) and standardized multi-year OEM imaging fleet replacement cycles.\n [Trinity Health] \n Trinity Health\n 📍 Livonia, MI\n Nonprofit Catholic System \n 90+ Hospitals · 25+ States\n Major multi-state nonprofit health system spanning the Midwest, Northeast, and West. Manages capital equipment lifecycles centrally while relying on regional imaging directors for clinical evaluation.\n [Community Health Systems (CHS)] \n Community Health Systems (CHS)\n 📍 Franklin, TN\n For-Profit Regional Chain \n 70+ Hospitals · 15 States\n Large for-profit operator concentrated in non-urban and mid-sized suburban markets across the South and Midwest — actively divests and consolidates facilities, creating periodic surplus equipment opportunities.\n [Advocate Health] \n Advocate Health\n 📍 Charlotte, NC\n Nonprofit Multi-Region System \n 68+ Hospitals · 6 States (IL, WI, NC, SC, GA, AL)\n Third-largest US nonprofit integrated health system (merger of Advocate Aurora Health and Atrium Health), combining major academic medical centers with large community hospital fleets.\n [Tenet Healthcare] \n Tenet Healthcare\n 📍 Dallas, TX\n For-Profit Hospital + ASC Giant \n 50+ Acute Hospitals · 500+ USPI Surgery Centers\n Major for-profit acute-care hospital chain AND the largest US Ambulatory Surgery Center (ASC) operator via United Surgical Partners International (USPI) — huge footprint in C-Arms, CT, and MRI.\n [Kaiser Permanente] \n Kaiser Permanente\n 📍 Oakland, CA\n Nonprofit Integrated Payer-Provider \n 40 Hospitals · 600+ Medical Offices (West Coast & Mid-Atlantic)\n America's largest integrated managed-care consortium. Highly standardized corporate imaging fleet with strict OEM service agreements and formal corporate asset-disposition channels.\n Largest U.S. Outpatient Imaging Center Networks & Consolidation\n Recognize the major nationwide chains (with their logos) vs. independent physician-owned clinics as the industry continues consolidating.\n [RadNet] \n RadNet\n Corporate Chain (Centralized) \n 350+ Outpatient Centers (Largest US Network)\n Operates like a large corporate hospital system with ~5% annual fleet turnover, centralized purchasing, and entrenched vendor contracts.\n [SimonMed Imaging] \n SimonMed Imaging\n Corporate Chain (Tough Negotiator) \n 170+ Centers (Phoenix HQ, Multi-State)\n Major national outpatient chain. Known in JYC's direct experience for demanding top dollar when selling used equipment while offering low bids and heavy warranty requirements when buying.\n [Akumin] \n Akumin\n Corporate Chain + Mobile Fleet \n 150+ Fixed Sites + Massive Mobile Fleet\n Combines one of America's largest fixed outpatient imaging chains with the former Alliance HealthCare Services nationwide mobile MRI/CT/PET-CT fleet.\n [RAYUS Radiology] \n RAYUS Radiology\n Corporate Chain \n 150+ Centers Nationwide\n Formerly Center for Diagnostic Imaging (CDI); major national outpatient imaging network focused on high-field MRI, CT, and subspecialty radiology.\n [Shields Health Solutions] \n Shields Health Solutions\n Hospital-JV Specialist \n 50+ Hospital-JV Imaging Centers (New England)\n Dominant New England outpatient MRI and PET/CT joint-venture partner working directly alongside major regional hospitals.\n [Solis Mammography] \n Solis Mammography\n Specialty Mammography Chain \n 120+ Breast Imaging Centers Nationwide\n Largest specialized breast-imaging and 3D mammography network in the United States, heavily standardized on 3D Tomosynthesis platforms.\n [Radiology Partners] \n Radiology Partners\n Largest US Radiology Consolidator \n 3,600+ Radiologists · 3,300+ Hospitals & Outpatient Sites (All 50 States)\n America's largest radiology physician practice and outpatient/hospital imaging consolidator — prime example of corporate consolidation reshaping independent radiology groups.\n [Touchstone Medical Imaging] \n Touchstone Medical Imaging\n Corporate Chain (US Radiology) \n 70+ Outpatient Centers (TX, CO, FL, OK, AR, NE)\n Major multi-state outpatient diagnostic imaging chain (part of US Radiology Specialists) offering high-field MRI, CT, ultrasound, X-ray, and 3D mammography.\n [American Health Imaging] \n American Health Imaging\n Regional Chain (US Radiology) \n 40+ Outpatient Centers (AL, FL, GA, SC, TX)\n Fast-growing Southeast & Texas outpatient imaging chain (owned by US Radiology Specialists) specializing in high-efficiency MRI, CT, and diagnostic imaging.\n [Envision Radiology] \n Envision Radiology\n Regional Multi-Site Chain \n 30+ Outpatient Centers (CO, TX, OK, LA)\n Prominent regional outpatient imaging operator (parent of Health Images in Colorado) running MRI, CT, mammography, and fluoroscopy centers across the South and Mountain West.\n [Clear Medical Imaging (CMI)] \n Clear Medical Imaging (CMI)\n Regional Multi-Site Network \n 11+ Outpatient Diagnostic Clinics (Ontario, Canada)\n Major independent multi-clinic outpatient diagnostic imaging network providing X-ray, ultrasound, mammography, nuclear medicine, and bone density services.\n Independent Physician-Owned & Regional Groups (2–10 Sites)\n JYC #1 Sweet Spot! \n ~1,200+ US MR/CT Centers + Veterinary Boom\n Owner/CEO-led independent centers and underserved regional hospitals offer JYC's strongest sourcing and direct-sale opportunities — though ongoing M&A consolidation means reaching them early matters.\n Main Mobile Imaging Fleet & Rental Players\n Key mobile MRI, CT & PET/CT rental companies serving US hospitals — and a direct sourcing channel for pre-owned mobile units.\n [Shared Imaging] \n Shared Imaging\n 📍 Streamwood, IL (Nationwide)\n Mobile Fleet Operator \n Mobile & Fixed MRI, CT & PET/CT Rentals & Sales\n One of the premier US mobile imaging fleet operators and pre-owned equipment providers, supplying interim coaches, long-term mobile leases, and fixed systems to hospitals nationwide.\n [Akumin (Alliance HealthCare Services)] \n Akumin (Alliance HealthCare Services)\n 📍 Plantation, FL (Nationwide)\n Mobile Fleet Operator \n Largest US Mobile MRI, CT & PET/CT Route & Interim Fleet\n Operates hundreds of mobile imaging trailers across the US, serving hospitals for shared-route scanning, demand peaks, and interim bridge coverage during fixed-room upgrades.\n [Shared Medical Services (SMS)] \n Shared Medical Services (SMS)\n 📍 Cottage Grove, WI (Midwest & National)\n Mobile Fleet Operator \n Mobile MRI, CT, PET/CT & Nuclear Shared-Route Fleet\n Major employee-owned US mobile imaging provider specializing in shared-asset routes for rural and regional hospitals that lack full-time scan volume for a dedicated fixed system.\n [Modular Devices] \n Modular Devices\n 📍 Indianapolis, IN (Nationwide)\n Mobile Fleet Operator \n Mobile & Modular MRI, CT & Cath Lab Interim Suites\n Leading US interim provider of both mobile imaging trailers and relocatable modular imaging/cath-lab buildings for hospitals undergoing room renovations or capacity expansions.\n [Block Imaging (Mobile Division)] \n Block Imaging (Mobile Division)\n 📍 Holt, MI (Nationwide · Siemens-Owned)\n Mobile Fleet Operator \n Mobile MRI, CT, PET/CT & Mammography Rentals & Sales\n Operates a large US fleet of refurbished mobile imaging coaches for interim hospital rentals and outright mobile sales alongside its core parts and refurbishment business.\n [CDL Nuclear Technologies] \n CDL Nuclear Technologies\n 📍 Pittsburgh, PA (Nationwide)\n Mobile Fleet Operator \n Mobile & Fixed-Mobile Cardiac PET/CT Trailers + Rubidium-82\n Leading US turnkey provider of mobile and fixed-mobile Cardiac PET/CT trailers (Cardiac PET 360) and Rubidium-82 isotope services — helping hospitals and cardiology groups launch PET/CT without brick-and-mortar buildouts.\n Mobile MRI / CT Trailers\n $50k–$60k / unit (+ service contract) \n Weeks (vs. 6–9 mo fixed build) \n 'Microwaves' the long fixed-room construction & RF shielding cycle. Great as a 'Permanent Mobile' parked on a concrete pad in warm states (CA, TX, FL, Puerto Rico >=50°F). Avoid permanent-mobile pitch in freezing states (MN, ID, OR at -20°F) where patients won't cross outdoors.\n Modular / Transportable Prefab Suites\n Up to $300k / unit (+ ~$40k/yr service) \n 1.5-day crane installation \n Prefab shielded building (~$100k used) + pre-owned MRI (~$250k) = ~$500k all-in, sold to busy health systems (like Yale & NYU) for ~$800k. Strictly for ambulatory walk-in outpatients (knees/necks), never critical-care inpatients.\n Interim & Shared-Route Rentals\n Hospital Peak / Test / Share Model \n Short-term bridge or recurring route \n Operated by fleet providers (Akumin/Alliance, Shared Medical Services, Modular Devices, Shared Imaging). Lets hospitals cover demand peaks, test new markets, or share assets across sites — and creates a steady used-mobile sourcing pool for JYC.\n Trailer / Coach OEM \n Oshkosh / AK Specialty Vehicles\n Heavy-Duty Mobile MRI, CT & PET/CT Trailers\n Leading North American manufacturer of custom medical imaging trailers (53-ft expandable/standard coaches) with integrated RF shielding, hydraulic lifts, and HVAC/chiller bays.\n Trailer / Coach OEM \n Medical Coaches\n Custom Mobile MRI, CT, PET/CT & Mammography Coaches\n Major US specialty coachbuilder (Oneonta, NY) widely seen across US hospital fleets, mobile rental providers, and veterinary mobile imaging.\n Trailer / Coach OEM \n Ellis & Watts\n Mobile Imaging Trailers & Relocatable Modular Suites\n Long-standing US manufacturer of both mobile imaging trailers and relocatable modular/transportable buildings for MRI, CT, and PET/CT.\n Trailer / Coach OEM \n Smit Mobile Equipment\n European & Global Mobile/Relocatable Imaging Units\n Major international coachbuilder (Netherlands) frequently encountered in European and global export mobile MRI/CT fleets.\n 2026 U.S. Hospital Breakdown (AHA Annual Survey)\n Nearly 70% of US community hospitals belong to multi-hospital systems — while 1,797 rural and independent hospitals remain underserved.\n U.S. Hospital Category (AHA 2026)\n Facilities\n Market Share / Context\n Nongovernment Not-for-Profit Community \n 2,984 \n 58.3% of community\n Investor-Owned (For-Profit) Community \n 1,224 \n 23.9% of community\n State & Local Government Community \n 913 \n 17.8% of community\n Federal Government (VA / DoD) \n 210 \n Federal network\n Nonfederal Psychiatric & Other \n 769 \n 656 psych + 113 other"
+}
